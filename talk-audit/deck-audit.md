@@ -181,3 +181,12 @@ Slide 3 animation redesigned separately (looping drops and marks), published as 
 ### Rejected after checking
 - Ch: "notes on slide 3 should cite [2], [3], not [1], [2]" — the paper cites [1], [2] for queue build-up; notes are correct.
 - Pr/St: units for C — the paper does not state them; not added.
+
+## Part 7 — Applied (deck v22)
+
+All of F1–F19 (Part 6) applied, plus a pass over every slide asking for **bigger graphs and key terms only** (the speaker says the rest):
+
+- Plots enlarged: adapt 532×600; throughput 552×360 + 564×360 (side column removed); latency 712×460 + FCT 412×460; system 514/508/497×322; Kiviat 476/476/424×370.
+- Text cut to key terms on most slides, and pipeline cards, threshold equations and the takeaway lines were enlarged to fill the empty space.
+- The router slide gets a Little’s-law column (eq. for average cwnd, key row: Λ(t), T_B = 2.1 s, τ̄(t), N) and an "MD parameter varies" card [16].
+- Mechanical checks: no text under 26 px, no typed sub/superscripts, click counts match the notes, every slide clears the footer. Budget 11:10; spoken ≈1,216 words ≈ 8.7 min.

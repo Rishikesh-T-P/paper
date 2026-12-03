@@ -1,218 +1,197 @@
 
 === 01 cover
-~0:15 · Slot: 9 min talk + 3 min Q&A
-• Say aloud: “Good morning. I am Rishikesh from IIT Mandi; this is joint work with Dr Sreelakshmi Manjunath. I will show how a router can learn a hidden TCP parameter with a small echo state network and use it to tune queue management.”
-• The diagram is the setting for the whole talk: many senders share one bottleneck link; the router in front of it (orange ring) is where our AQM runs.
-• Slot: 12 min talk + 3 min Q&A; plan 11:35. If time is short, skip in this order: the Kiviat slide (say “largest Kiviat area at both RTTs” on the queue-delay slide); then the throughput slide (one sentence on the latency slide); then the outline.
-• Link → Why do queues matter at all?
+~0:20 · no clicks · slot: 12 min talk + 3 min Q&A · plan 11:20 (spoken ≈ 9–10 min)
+• Say: “I am Rishikesh, from IIT Mandi, with Dr Sreelakshmi Manjunath. We show how a router can estimate a TCP parameter it cannot read, and use it to set its queue threshold.”
+• The router (orange box) is where our AQM runs.
+• Checkpoints: be on the set-up slide (12) by 6:20; leave the queue-delay slide (16) by 10:10.
+• Live cuts if behind, in order: outline; Kiviat (say “largest Kiviat area at both RTTs” on the queue-delay slide); throughput (one sentence on the latency slide).
+• Link → Outline.
 
 === 02 outline
-~0:25 · no clicks
-• Plain: four parts. Why queues and AQMs need TCP information; how a router can learn it; whether it works in ns-3; what we take away.
-• Say aloud: “The one idea to keep: the router learns a TCP parameter it cannot read, and uses it to set a threshold from a stability condition.”
-• Link → Start with why queues matter.
+~0:20 · no clicks · live cut 1 if behind
+• Say: “Four parts: why AQMs need a TCP parameter, how the router estimates it, how the proposed AQM performs in ns-3, and what we take from it.”
+• Link → Queues and latency.
 
-=== 03 problem
-~0:50 · 2 clicks
-• Plain: most of the latency we see in networks comes from packets queuing in routers and switches [1], [2]. With DropTail the buffer fills to the brim, so every packet waits. That is bufferbloat.
-• Animation (5 s, plays once): the top buffer fills slot by slot; at ~5 s an arriving packet is dropped (grey cross). Say: “DropTail only reacts when the buffer is already full.”
-• Bottom: an AQM drops or marks early, at a threshold (orange dashed line), so the queue stays short and the link stays busy.
-• Click 1 (three cards): classical AQMs need hand tuning; CoDel and PIE self-tune but around a fixed operating point; learning-based AQMs like ACC, PET and HAECN train online over a multi-dimensional queue state, which is costly and hard to deploy.
-• Click 2 (gap): in TCP-AQM networks, performance is tied to stability, and stability needs the AQM co-designed with TCP parameters that the network cannot see.
-• Expert hook: a survey of learning-based AQMs is [6].
-• Link → What did the earlier TCP-aware AQM do?
+=== 03 queues
+~0:25 · no clicks · 5 s buffer animation on arrival
+• Say: “Much of the empirically observed latency in networks is attributed to the build-up of queues in routers and switches [1], [2]. With DropTail the buffer fills up, so every packet waits; this is bufferbloat. An AQM drops or marks packets early, at a threshold, so the queue stays short and the link stays busy.”
+• Check once in Present that the buffer animation starts when the slide opens; if it does not, skip the timing cue.
+• Link → Existing AQMs.
 
-=== 04 prior
+=== 04 problem
+~0:25 · 1 click
+• Say: “Classical AQMs need precise tuning; CoDel and PIE self-tune around a static operating point; learning-based AQMs train a policy online, with significant computational overhead.”
+• Click: “Stability, and with it performance, needs the AQM co-designed with TCP parameters that are opaque to the network.”
+• Link → The earlier TCP-aware AQM.
+
+=== 05 prior
 ~0:40 · 1 click
-• Plain: our group’s earlier mechanism [13] already made the router TCP-aware, but under two assumptions: the router can estimate an individual host’s cwnd, and TCP parameters never change.
-• Why it matters: when senders adapt their congestion response to network feedback (DCTCP is one example), or the traffic mix changes, the effective decrease factor moves, so a one-time estimate goes stale.
-• Click (this work): an echo state network estimates the decrease factor from what the router can see and repeats it periodically. Unlike learning-based AQMs, the goal is a stability guarantee, not an empirical reward; and the ESN is trained only once, offline.
-• Expert hook: the estimate feeds a known stability condition, so the learning part never decides the threshold by trial and error.
-• Link → What exactly must be co-designed?
+• Say: “Our group’s earlier mechanism [13] made the router TCP-aware, but it assumed that the network can estimate each host’s congestion window, and that TCP parameters stay fixed over time. The second need not hold when senders adapt their congestion response to network feedback.”
+• Click: “In this work, an echo state network estimates the MD parameter from what the router can see, every 50 s. Unlike learning-based AQMs, our framework is aimed at a stability guarantee rather than an empirical reward.”
+• If asked: the network is trained only once, offline, on synthetic data.
+• Link → What must be co-designed.
 
-=== 05 codesign
-~1:05 · 2 clicks
-• Plain: TCP senders grow their window a little each RTT and cut it sharply on a congestion signal. The fluid model (1) captures this with two functions: i(w) for the additive increase and d(w) for the multiplicative decrease.
-• Technical: w is the average cwnd, p the drop/mark probability, τ the average RTT. The MD function is d(w) = βw with β in (0, 1); β is central to the co-design needed for stability [10], [14], [15].
-• The AQM we use has a single parameter: drop or mark a packet if and only if the queue is at or above q_th [14].
-• Click 1: the fluid-model analysis in [14] shows this policy stabilises the network while keeping delay low if condition (2) holds.
-• Click 2: τ can be sampled at the router; w* can be reconstructed from the arrival rate; β sits in the end host and is not readable by any network device. So β must be estimated.
-• Why: with β known, we can pick q_th to satisfy (2) and get stability by design.
-• Tip (if asked): (2) guarantees stability for long-lived AIMD traffic, which is what the fluid model describes.
-• Expert hook: d(w) = βw is the form shared by any MD-based TCP variant, which is why one parameter β is enough to co-design with.
-• Link → What does the router actually see?
-
-=== 06 router
-~0:45 · 1 click · dots loop for ever
-• Plain: from inside the router we never see a host’s congestion window. We only see packets arriving.
-• Technical: the RTT can be estimated by ack-clocking (match each data packet to its ACK); N is the number of distinct source/destination address and port pairs. Little’s law then gives the average cwnd c_s(t) = Λ(t) τ̄(t)/N, where Λ is the arrival rate averaged over the last T_B seconds.
-• Click: earlier work [13] assumed β is fixed. That fails when traffic composition changes, or when the TCP variant itself changes its decrease: DCTCP cuts by 1 − α_D/2, so β = α_D/2 depends on how much marking it sees.
-• So the router must estimate a hidden, time-varying parameter from a partial observation: the same setting as reservoir-based parameter tracking in [16].
-• Expert hook: ECN = Explicit Congestion Notification: the router marks instead of dropping, and DCTCP scales its cut to the fraction of marks.
-• Link → That is exactly what an echo state network is good at.
-
-=== 07 esn
-~1:00 · 1 click · dots loop through the reservoir
-• Plain: an echo state network is a recurrent network whose inside is random and never trained. Only the small output layer is learned.
-• Technical: the reservoir has N_R = 875 nodes, a sparse recurrent matrix A scaled to spectral radius ρ = 0.9, leak rate α_L = 0.2. State update (5); readout (6) is ridge regression in closed form, λ = 0.00055. The input is a window of average-cwnd samples (Takens embedding), because β shows up as the trough-to-peak ratio of the cwnd trace, not in a single sample.
-• Why ESN, not LSTM or transformer (say it, no click): little training, simple regression, modest corpus, little risk of overfitting, so it suits a router.
-• Click (numbers): tested on 100 unseen segments from the fluid model with a different seed: MAE 0.046, RMSE 0.093, almost no bias; redrawing the reservoir under five seeds changes the error by less than 0.001. Training takes about 28 s once, offline; each estimate takes under 40 ms.
-• Expert hook: these errors are on fluid-model traces; in ns-3 the router cannot observe DCTCP’s β, so the evidence there is the network performance that follows.
-• Link → How is it trained, and how is it used at the router?
-
-=== 08 pipeline
-~1:00 · 4 clicks (B, C, D, SDN)
-• Plain: we never need real labelled traffic. We generate it from the TCP fluid model, train once, and then the router only runs inference.
-• Phase A: β drawn from 25 equally spaced values in [0.05, 0.95]; the fluid model (1) is integrated with Δt = 0.01 s using the Compound TCP forms i(w) = αw^(k−1), d(w) = βw; congestion events are random because p is not modelled. RTT, initial window and signal interval are random (Table I). S = 600 segments, downsampled by D = 25.
-• Why it generalises: β only sets the trough-to-peak ratio of cwnd, and d(w) = βw covers any AIMD variant, so a wide β range covers them all.
-• Click B: embedding m = 9, ℓ = 1; normalise with training mean and std; drive the reservoir; fit the readout.
-• Click C: at the router, average cwnd c_s from Little’s law; discard the first T_w = 20 s; mean-scale to the training data; downsample, embed, normalise with the stored statistics; the ESN gives β̂(t); keep values inside [β_min, β_max] and average to one β̂_trial.
-• Click D: put β̂_trial, w*, C and τ into (2); for w* ≥ Cτ it becomes f(q_th) = q_th β̂_trial Cτ κ^(q_th+1), κ = 0.9 [13]; take the smallest integer q_th with f ≤ π/2, searching up from 5, bounded by the buffer. First update at t0 = 40 s, then every T = 50 s on the last H = 50 s.
-• Click SDN: controller computes, data plane only drops/marks; no interruption of forwarding.
-• Link → Does it work in a realistic network?
-
-=== 09 threshold
-~0:45 · 3 clicks
-• Plain: the router keeps a running record of the average cwnd. Every 50 s it looks back at the last 50 s, asks the ESN for the decrease factor, and picks the smallest threshold that satisfies the stability condition.
-• Step 1: c_s(t) = Λ(t) τ̄(t)/N; Λ is the arrival rate of data packets averaged over T_B = 2.1 s; τ̄ the mean RTT by ack-clocking; N from distinct address/port pairs.
-• Click 1 (step 2): mean-scale c_s to the training data (s_f = mean(Y_raw)/mean(c_s)); downsample, embed, normalise with the stored statistics; the ESN gives β̂(t); values outside [β_min, β_max] are dropped and the rest averaged into β̂_trial, because (2) takes a single parameter.
-• Click 2 (step 3): put β̂_trial, w* (mean of c_s), C (per-flow capacity) and τ (minimum RTT averaged across flows) into (2). For w* ≥ Cτ it becomes f(q_th) = q_th β̂_trial Cτ κ^(q_th+1), κ = 0.9, as in [13].
-• Click 3 (step 4): the smallest integer q_th with f ≤ π/2; search from a floor of 5 up to the buffer size B.
-• Timeline: discard the first T_w = 20 s as transient; at t0 = 40 s compute the first q_th (queue still DropTail, no ECN yet), then enable marking; every T = 50 s recompute from the last H = 50 s of c_s, recorded under the deployed policy. Why periodic: traffic changes, and DCTCP’s decrease itself depends on the threshold.
-• Expert hook: the only thing pushed to the data plane is one integer every 50 s.
-• Link → Does it work in a realistic network?
-
-=== 10 setup
-~0:50 · 1 click · dots loop for ever
-• Topology: single-bottleneck dumbbell in ns-3.43. 65 sender-receiver pairs share a 100 Mbps link with 2 ms one-way delay. Each sender has a 2 Mbps access link, so the offered 130 Mbps exceeds capacity: congestion by design. The router before the bottleneck has a 2084-packet buffer (BDP rule, 1500 B packets, 250 ms RTT).
-• Traffic: 55 long-lived DCTCP file transfers (Pareto, mean 45 MB, gaps mean 3.5 s); 5 UDP constant-bit-rate sources at 2 Mbps, which surge to 4–10 Mbps for 100–300 s two or three times; 5 senders of short Cubic flows (mean 12.5 KB, start gaps mean 75 ms) as web-like churn. The mix means no single kind of sender drives the bottleneck. The fluid model does not describe UDP or short flows: this is harder than the model.
-• Why DCTCP: its decrease depends on the ECN marks it sees, so β varies over time. Exactly the case we want to test.
-• Metrics are measured over 50–1000 s, after the first threshold; 1000 s runs; curves show the mean with one-standard-deviation whiskers.
-• Baselines: DropTail; ARED (Linux, ns-3 defaults); CoDel (RFC defaults); DCTCP-K (fixed marking threshold of BDP/7 at each RTT [1]). All except DropTail mark with ECN. Colours are the paper’s: grey, blue, teal, amber; ours is red-orange.
-• Click: RTT is varied from 30 to 300 ms in 30 ms steps through the access-link propagation delay.
-• Link → First, does the threshold actually adapt?
-
-=== 11 adapt
-~0:45 · 3 clicks
-• Axes: threshold q_th in packets against time (0–1000 s), for three RTTs, one seed. Black 30 ms, purple 150 ms, brown 300 ms. Grey bands are the UDP surges, labelled with each UDP source’s rate (7, 9, 7 Mbps).
-• What you see: the line steps every 50 s, the update interval.
-• Click 1: during the 9 Mbps surge the 30 ms threshold falls to about 5 packets, then comes back up after the surge.
-• Click 2: at 300 ms the settled value sits higher (mid-40s) than at 30 ms (high teens).
-• Click 3 (honest point): the first threshold is computed while the queue is still DropTail, before ECN marking starts; DCTCP responds differently to loss and to ECN, so the value changes after a few updates.
-• Expert hook: the threshold is never told about the surge; it reacts only through the cwnd trace the router measures.
-• Link → What does that adaptation buy the user?
-
-=== 12 tput
-~0:35 · 1 click
-• Axes: per-flow throughput and goodput in Mbps against RTT, 30–300 ms. Higher is better. Mean of 5 seeds, whiskers one standard deviation.
-• Colours (the paper’s): ours red-orange solid with diamonds; ARED blue; DCTCP-K amber; CoDel teal; DropTail grey.
-• What you see: throughput counts all packets including headers; goodput counts application bytes delivered to the receiving socket. Ours sits on top with ARED and DCTCP-K.
-• Click: CoDel is lower and has the largest spread across seeds; DropTail is lowest at all RTTs.
-• Why it matters: the short queue we keep (next slides) does not cost throughput.
-• Link → Now latency and completion time.
-
-=== 13 latency
-~0:40 · 1 click
-• Axes: end-to-end latency (ms) and flow completion time (·10² s) against RTT. Lower is better.
-• Latency spans transmission to ACK receipt, so it absorbs propagation, queueing and retransmission. Ours is lowest at all RTTs; CoDel and DropTail are clearly higher.
-• Why: our threshold keeps the shortest queue (next slide), so packets wait least.
-• Click: FCT is recorded for the completed long-lived file transfers. Ours, ARED and DCTCP-K record nearly the same FCT. DropTail cannot mark, so senders must retransmit, giving the highest FCT.
-• Expert hook: end-to-end latency absorbs propagation, queueing and retransmission, so it rises with RTT for every policy.
-• Link → What happens at the bottleneck queue itself?
-
-=== 14 system
-~0:50 · 1 click · be honest here
-• Axes: all against RTT. Link utilisation (higher is better), queue delay on a log scale (lower), packet loss (lower).
-• Queue delay is the ns-3 sojourn time of each packet. Ours (red-orange, bottom of the middle plot) is lowest at all RTTs, around 1–2 ms, while CoDel and DropTail sit near 50–100 ms. Why: the threshold comes from the estimated MD parameter, not from RTT alone (DCTCP-K) or a fixed setpoint.
-• A short queue does not starve the link: utilisation stays near 100 % for ours, ARED and DCTCP-K; DropTail uses the link least.
-• Click (trade-off): our loss is slightly higher than ARED, CoDel and DCTCP-K at most RTTs. The extra loss is in UDP and the short Cubic flows, which do not respond to marking; the DCTCP flows had negligible loss. So the lower delay costs only a slight increase in loss.
-• Expert hook: queue delay is on a log scale, so read the gaps between policies as ratios.
-• Link → How do we weigh all six metrics together?
-
-=== 15 kiviat
-~0:35 · 1 click · skip first if time is short
-• Kiviat charts combine the six metrics (throughput, goodput, latency, queue delay, utilisation, loss) at the smallest (30 ms) and largest (300 ms) RTT. UO = user-oriented, SO = system-oriented. Larger polygon = better.
-• Each metric is normalised to the best policy at that RTT, so the outer ring is 1.0.
-• Click: at 30 ms ours shows a small system-side deficit because of the slightly higher loss, but its relative performance improves with RTT. This matters because large RTTs are known to hurt networks.
-• Bar chart (c): ours encloses the largest area at both RTTs: the best overall across the six metrics.
-• Link → To wrap up.
-
-=== 16 takeaways
+=== 06 model
 ~0:35 · no clicks
-• Say aloud: “To sum up: the router learns the decrease factor with a small echo state network, trained once on synthetic data, and uses it to set a threshold that comes from a stability condition, not from trial and error.”
-• Unlike learning-based AQMs, the design is grounded in TCP-AQM theory rather than relying only on learned network attributes, and it is lightweight because training is offline.
-• Points 04 and 05 together are the honest summary: best delay and latency, similar throughput and utilisation, slightly more loss for unresponsive and short flows.
-• Next: benchmarking against ACC, PET and HAECN is future work (from the paper’s conclusion).
-• Expert hook: the same pipeline fits SDN; the controller does the learning, the data plane only compares the queue with one integer.
-• Link → Thank you; questions.
+• Say: “TCP senders grow their window each round-trip time and cut it on a congestion signal. Fluid model (1) captures this with an additive-increase function i(w) and a multiplicative-decrease function d(w) = βw. The AQM we consider has one parameter: an arriving packet is dropped or marked if and only if the queue is at or above q_th.”
+• If asked: d(w) = βw is the form for any TCP variant that cuts multiplicatively [10], [14], [15]; (1) has the fixed point i(w*)(1 − p*) = d(w*)p*.
+• Link → The stability condition.
 
-=== 17 thanks
+=== 07 codesign
+~0:30 · 1 click
+• Say: “The analysis in [14] shows that this policy stabilises the network, with low queueing delay, provided condition (2) holds. The guarantee is for long-lived AIMD traffic, which (1) models.”
+• Click: “Of these parameters, τ is sampled at the router and w* is rebuilt from the arrival rate, but β is maintained at the end host and is not readable by any network device. So β must be estimated.”
+• Link → What the router can see.
+
+=== 08 router
+~0:50 · 1 click · dots loop
+• Say: “From the router we never see a host’s congestion window, only packets arriving. We estimate the RTT by ack-clocking, matching each packet to its acknowledgement, count N from address and port pairs, and Little’s law gives the average cwnd c_s as Λ times τ̄ over N.”
+• Click: “But the MD parameter is not fixed. DCTCP cuts its window by 1 − α_D/2, so β = α_D/2 depends on the marking it sees, and a changing traffic mix shifts it too. So the router must learn an effective, time-varying value β̄, as in reservoir-based parameter tracking [16].”
+• If asked: Λ is averaged over T_B = 2.1 s, a few multiples of the largest RTT, chosen by a simulation sweep (slide 20).
+• Link → The echo state network.
+
+=== 09 esn
+~0:55 · 1 click · dots loop
+• Say: “An echo state network is a recurrent network whose internal weights are random and frozen; only a linear readout is trained, once, by ridge regression, with no back-propagation. The input is a short window of the average cwnd, because β shows in the trough-to-peak ratio of the trace, not in one sample. This needs little training and a modest corpus, which suits a router.”
+• Click: “On 100 unseen fluid-model segments, the mean absolute error is 0.046 and the RMS error 0.093; redrawing the reservoir changes the error by less than 0.001. Training takes about 28 s once; each estimate takes under 40 ms.”
+• If asked: N_R = 875, ρ = 0.9, α_L = 0.2, λ = 0.00055 (slide 20); state update (5) and readout (6) on slide 21; in ns-3 the router cannot observe DCTCP’s β, so the evidence there is the network performance.
+• Link → Training and threshold updates.
+
+=== 10 pipeline
+~0:40 · 3 clicks (B, C, D)
+• Say (A): “We never need labelled real traffic. We integrate the Compound TCP fluid model for 25 values of β with random congestion events, which gives 600 labelled segments.”
+• Click 1 (B): “We embed each trace as a window of past samples and fit the ridge readout, once, offline.”
+• Click 2 (C): “At the router, the average cwnd from Little’s law is scaled to the training data, and the ESN estimate is averaged over time.”
+• Click 3 (D): “That estimate goes into condition (2), and we take the smallest threshold that satisfies it.”
+• If asked: 600 segments and the embedding were chosen by a staged sweep scored by MAE (slide 20).
+• Link → How the threshold is updated.
+
+=== 11 threshold
+~0:40 · 1 click (timeline)
+• Say: “We insert the time-mean estimate β̂_trial into condition (2). For w* ≥ Cτ it takes this form, with κ = 0.9 from [13], and we take the smallest q_th that satisfies it, searched upward from 5 packets.”
+• Click: “The first 20 s are skipped; the first threshold is computed at 40 s under DropTail, then marking starts, and every 50 s we recompute from the last 50 s. An SDN controller can do this and push one integer to the data plane.”
+• If asked: T = 50 s and T_B by a simulation sweep; the floor of 5 is a heuristic; the paper gives no reason for the 20 s skip or H = 50 s (slide 20). τ here is the measured minimum RTT averaged across flows, not the average RTT of (1).
+• Link → The ns-3 set-up.
+
+=== 12 setup
+~0:55 · 1 click · dots loop
+• Say: “We simulate in ns-3 a dumbbell where 65 sender–receiver pairs share a 100 Mbps bottleneck. 55 senders run DCTCP file transfers, whose MD parameter varies with marking; 5 send unresponsive UDP traffic with surges; 5 send short Cubic flows. This mix goes beyond what fluid model (1) describes. We compare with DropTail, Adaptive RED, CoDel and DCTCP-K, and record user- and system-oriented metrics against RTT.”
+• Click: “Given that RTT is an uncontrollable network parameter, and large RTTs are detrimental to performance, we use RTT as the primary variable factor, from 30 to 300 ms.”
+• If asked: workload details on slide 23; baseline settings on slide 24; the 2084-packet buffer follows the BDP rule for 1500 B packets at 250 ms RTT [11].
+• Link → How the threshold adapts.
+
+=== 13 adapt
+~0:45 · 2 clicks
+• Say: “This plot shows the threshold our AQM sets over time, for three RTTs, in one run; all three lines are our AQM. ARED and DCTCP-K, by design, keep a fixed threshold; ours is updated every 50 s.”
+• Click 1: “During the strong 9 Mbps UDP surge, the 30 ms threshold falls to about 5 packets, and it recovers after the surge.”
+• Click 2: “The settled value is larger at larger RTT.”
+• If asked: the first value, at 40 s, is computed under DropTail before marking starts; DCTCP responds differently to loss and to ECN, so it shifts after a few updates (slide 22).
+• Link → Throughput and goodput.
+
+=== 14 tput
+~0:35 · 1 click · live cut 3 if behind
+• Say: “Throughput counts all packets, headers included; goodput counts application bytes. The axes start at 1 Mbps. Our AQM tracks ARED and DCTCP-K at every RTT.”
+• Click: “CoDel is lower, with the largest spread across seeds, and DropTail is lowest.”
+• Link → Latency and completion time.
+
+=== 15 latency
+~0:40 · 1 click
+• Say: “End-to-end latency runs from transmission to ACK receipt. Our AQM has the lowest mean latency at every RTT, close to ARED and DCTCP-K, because it keeps the shortest queue, as the queue-delay slide shows.”
+• Click: “Completion time of the long transfers is nearly the same for our AQM, ARED and DCTCP-K; DropTail is highest, as it cannot mark and senders must retransmit.”
+• If asked: is the gap to ARED real? The paper reports the lowest mean latency at all RTTs; the margin over ARED and DCTCP-K is small, and the clear gap is to CoDel and DropTail.
+• Link → The bottleneck queue.
+
+=== 16 system
+~0:55 · 1 click · be honest here
+• Say: “Utilisation stays near full for our AQM, ARED and DCTCP-K; DropTail uses the link least. Queue delay, on a log scale, is lowest for our AQM at every RTT, because the threshold is computed from the estimated MD parameter, rather than set from the RTT alone or tuned around a fixed set-point.”
+• Click: “The trade-off is slightly higher loss than ARED, CoDel and DCTCP-K at most RTTs, largest at 30 ms. It falls on UDP and short Cubic flows, which do not respond to marking; the DCTCP flows were observed to have negligible loss. Hence, the lower queue delay comes with only a slight increase in packet loss.”
+• If asked: DCTCP loss is reported in the paper’s text, not plotted.
+• Link → All six metrics together.
+
+=== 17 kiviat
+~0:35 · 1 click · live cut 2 if behind
+• Say: “These Kiviat, or radar, charts put the six metrics in one picture at 30 and 300 ms, each normalised to the best policy, so the outer ring is best.”
+• Click: “At 30 ms our AQM loses a little on packet loss, but its relative performance improves from 30 to 300 ms, and it encloses the largest area at both RTTs.”
+• If asked: the area depends on the order of the axes; the paper reads it as the best overall performance across the six metrics.
+• Link → Takeaways.
+
+=== 18 takeaways
+~0:35 · no clicks
+• Say: “In this work, we showed that a router can estimate TCP’s MD parameter with an echo state network trained once on synthetic data, and use it to set a threshold from a stability condition. In ns-3 this gives the lowest queue delay and latency, with a slight increase in loss. The guarantee holds for long-lived AIMD flows, and benchmarking against learning-based AQMs remains future work.”
+• Link → Thank you and questions.
+
+=== 19 thanks
 Q&A · 3 min · this slide stays up
-Likely questions (one-line answers; backups in brackets):
-• Why an ESN, not an LSTM or transformer? Only the linear readout is trained in closed form; little data, little overfitting, fast inference (echo state network slide).
-• You train on Compound TCP fluid traces. Why does it work for DCTCP? β only sets the trough-to-peak ratio of cwnd and d(w) = βw covers any MD-based variant; a wide β range covers them (Backup: DCTCP and β).
-• Where does the extra loss come from? UDP and short Cubic flows that ignore marking; DCTCP flows see negligible loss (queue-delay slide).
-• How is this different from your earlier work [13]? [13] assumed a fixed β and per-host cwnd estimation; here β is time-varying and estimated from aggregate data (earlier TCP-aware AQM slide).
-• Overhead? Training ≈ 28 s once offline; each estimate < 40 ms; runs in the SDN controller every 50 s; data plane only compares q with q_th (threshold-updates slide).
-• How does the router know N and the RTT? Distinct address/port pairs; ack-clocking (“Every 50 s, the threshold is recomputed…” slide).
-• What if the traffic is not AIMD at all? The stability guarantee is for long-lived AIMD flows; the evaluation deliberately adds UDP and short flows, and it still performs well, but no guarantee is claimed for them.
-• Why not compare with ACC, PET, HAECN? Planned as future work.
-• Parameter values? Table I (Backup: configuration), chosen by MAE-scored sweeps or a simulation sweep.
-• Why DCTCP-K at BDP/7? The recommended DCTCP marking threshold [1] (Backup: baselines).
+Backups: configuration 20 · ESN equations 21 · DCTCP 22 · workload 23 · baselines 24 · Fig. 1 25 · comparison 26 · references 27–30.
+Top 4:
+1. How accurate is the estimate for DCTCP in ns-3? The router cannot observe DCTCP’s β in ns-3; the 0.046 error is on fluid-model traces, and the evidence in ns-3 is the network performance (slides 9, 22).
+2. Why does training on Compound TCP carry over to DCTCP? β only sets the trough-to-peak ratio of cwnd, and d(w) = βw is the form for any variant that cuts multiplicatively; this is argued, not measured separately (slide 22).
+3. Where does the extra loss come from? UDP and short Cubic flows that ignore marking; the DCTCP flows were observed to have negligible loss (slide 16).
+4. How does this differ from [13]? [13] assumed a fixed β and per-host cwnd estimation; here β is time-varying and estimated from aggregate data (slide 5).
+More:
+• Why an ESN, not an LSTM or transformer? Only the linear readout is trained in closed form; a modest corpus suffices, with little risk of overfitting (slide 9).
+• Is 50 s fast enough for 100–300 s surges? T = 50 s was chosen by a simulation sweep (slide 20); the threshold follows the strong surge (slide 13).
+• Why a floor of 5 packets? The paper calls it a heuristic floor.
+• Is CoDel fairly configured? ns-3.43 CoDelQueueDisc at its RFC defaults; its high delay here was not investigated (slide 24).
+• The corpus uses RTTs of 1–2 s, the evaluation 30–300 ms? The router trace is mean-scaled to the training data before the ESN (slide 10).
+• What if the traffic is not AIMD? The stability guarantee is for long-lived AIMD flows; the evaluation adds UDP and short flows, and no guarantee is claimed for them.
+• Overhead? About 28 s of training, once; under 40 ms per estimate; an SDN controller can run it every 50 s.
+• Why DCTCP-K at BDP/7? It is the recommended DCTCP marking threshold [1] (slide 24).
 
-=== 18 ref1
-References as in the paper. Not presented; for questions only.
-
-=== 19 ref2
-References as in the paper. Not presented; for questions only.
-
-=== 20 ref3
-References as in the paper. Not presented; for questions only.
-
-=== 21 ref4
-References as in the paper. Not presented; for questions only.
-
-=== 22 b1-table
+=== 20 b1-table
 Backup · use when asked “how were the parameters chosen?”
-• ESN hyper-parameters (a) were chosen by a staged sweep scored by MAE on the test corpus.
+• ESN hyper-parameters (a) were chosen by a staged sweep scored by MAE.
 • Router-side settings (b): averaging window T_B = 2.1 s, first update t0 = 40 s, update interval T = 50 s, chosen by a simulation sweep. T_B is generally a few multiples of the largest RTT; it was fixed once by a sweep that brings c_s(t) closest to the hosts’ cwnd.
 • Synthetic corpus: 600 segments, β on 25 points in [0.05, 0.95], Δt = 0.01 s, τ ~ U(1, 2) s, α = 0.125, k = 0.75 (Compound TCP), initial cwnd U(0.4, 0.9), signal interval U(3, 5) s.
+• Corpus RTT is 1–2 s while ns-3 uses 30–300 ms: the router trace is mean-scaled to the training data (9) before the ESN; the paper gives no further reason.
 • Robustness: redrawing the reservoir under five seeds changes the error by less than 0.001.
 
-=== 23 b2-embed
+=== 21 b2-embed
 Backup · use when asked “what exactly goes into the ESN?”
 • β governs the trough-to-peak ratio of the cwnd trace, so one sample is not enough: the input stacks m = 9 past samples spaced ℓ = 1 apart (Takens embedding).
-• The raw corpus Y_raw is the concatenation of downsampled segments; the label vector P_raw repeats β for every sample a segment contributed.
-• After embedding, the labels are aligned by discarding the first mℓ entries; inputs are normalised with the training mean μ and standard deviation σ, which are stored for deployment.
+• The raw corpus Y_raw is the concatenation of downsampled segments; the label vector P_raw repeats β for every sample a segment contributed. After embedding, the labels are aligned by discarding the first mℓ entries; inputs are normalised with the training mean μ and standard deviation σ, which are stored for deployment.
+• State update (5): A is a sparse random matrix scaled to spectral radius ρ = 0.9; leak rate α_L = 0.2; N_R = 875 nodes.
 • State matrix R holds the reservoir states as rows; with a bias column it becomes R̃, and the readout W_out from (6) gives β̂ = R̃ W_out.
 • Test: 100 segments from the same fluid model with a different random seed.
 
-=== 24 b4-dctcp
+=== 22 b4-dctcp
 Backup · use when asked “why does a model trained on Compound TCP work for DCTCP?”
 • DCTCP keeps α_D, a running estimate of the fraction of ACKs carrying ECN marks, and cuts cwnd by the factor 1 − α_D/2. Hence β = α_D/2 depends on the congestion currently encountered.
 • Training uses the Compound TCP forms i(w) = αw^(k−1), d(w) = βw. Since β only influences the trough-to-peak ratio, and d(w) = βw is the form for any MD-based variant, covering β ∈ [0.05, 0.95] covers them all.
 • Short Cubic flows in the evaluation use ns3::TcpCubic (default in Linux and Windows); long flows use ns3::TcpDctcp.
 
-=== 25 b5-workload
+=== 23 b5-workload
 Backup · use when asked about the traffic or the statistics.
 • The fluid model (1) does not describe UDP or short flows; the mix is chosen for a realistic setting where the bottleneck is never driven by one kind of sender.
 • UDP surges: the rate of each UDP source and of its access link rises from 2 Mbps to a value between 4 and 10 Mbps, two or three times, for 100–300 s each.
 • Short flows arrive and depart before congestion feedback takes effect: web-like churn.
 • Five seeds per RTT; same surges for every policy and RTT of a given seed, so comparisons are fair.
 
-=== 26 b6-baselines
+=== 24 b6-baselines
 Backup · use when asked “are the baselines fair?”
-• Each baseline runs at its standard or recommended settings in ns-3.43; DCTCP-K is given the RTT-specific BDP/7 threshold, so it is tuned to each RTT, unlike ours which only sees traffic.
+• Each baseline runs at its standard or recommended settings in ns-3.43; DCTCP-K is given the RTT-specific BDP/7 threshold, so it is tuned to each RTT, unlike our AQM, which only sees traffic.
 • All but DropTail use ECN marking, the same as the proposed AQM.
 • Colours on the left edge are those used in the plots.
 
-=== 27 b7-fig1
+=== 25 b7-fig1
 Backup · the original Fig. 1, for anyone who wants the equation numbers per step.
 • Solid arrows: flow; dashed arrows: artefacts passed between phases (Y_raw and P_raw; W_out, μ, σ and the reservoir weights; β̂_trial).
 • The loop at the top repeats phases C and D on the last H s of c_s.
 
-=== 28 b8-compare
+=== 26 b8-compare
 Backup · a plain side-by-side if someone asks “what is really new?”
 • Classical AQMs need precise tuning; CoDel and PIE self-tune around a predefined static operating point; DCTCP-K sets its threshold from RTT; ACC, PET and HAECN train a policy online, with significant computational overhead.
 • [13] assumed the network can estimate a host’s cwnd and that TCP parameters stay fixed.
-• Ours aims at a stability guarantee rather than an empirical reward, trains once offline, and re-estimates a time-varying β.
+• Our AQM aims at a stability guarantee rather than an empirical reward, trains once offline, and re-estimates a time-varying β.
+
+=== 27 ref1
+References as in the paper. Not presented; for questions only.
+
+=== 28 ref2
+References as in the paper. Not presented; for questions only.
+
+=== 29 ref3
+References as in the paper. Not presented; for questions only.
+
+=== 30 ref4
+References as in the paper. Not presented; for questions only.

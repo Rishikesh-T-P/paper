@@ -11,10 +11,11 @@ Receivers
 Router (AQM)
 Bottleneck
 Reservoir computing-based AQM · MINDS 2027
+[images: Indian Institute of Technology Mandi logo | NetSys Research Group logo]
 
 === 02 outline
 Outline
-From a hidden TCP parameter to a short, stable queue
+From a TCP parameter opaque to the network to a stability-based threshold
 01
 Introduction
 Queues and AQMs · earlier TCP-aware AQM · the gap
@@ -29,58 +30,67 @@ Close
 Takeaways · what’s next · questions
 Reservoir computing-based AQM · MINDS 2027
 
-=== 03 problem
+=== 03 queues
 01 · Introduction
-Queues cause latency, and today’s AQMs either stay fixed or learn at a high cost
-DropTail: the buffer fills up
-Every packet waits behind a full buffer: bufferbloat [2], [3].
-Active queue management (AQM): drop/mark early
+Much of the observed latency in networks comes from queues in routers and switches
+DropTail: the buffer fills up, so every packet waits (bufferbloat [2], [3])
+Active queue management (AQM): drop or mark early, at a threshold
 threshold
-Short queue, low delay, and the outgoing link stays busy.
-Existing AQMs [6]
-Classical: fixed parameters that need precise tuning.
-CoDel [4], PIE [5]: self-tuning, but around a static operating point.
-ACC [7], PET [8], HAECN [9]: learn a policy online; heavy computation, hard to deploy.
-The gap
-Stability, and with it performance [10]–[12], needs the AQM co-designed with TCP parameters that live in the end hosts, hidden from the network.
+Mark: set the Explicit Congestion Notification (ECN) bit instead of dropping.
 Reservoir computing-based AQM · MINDS 2027
 
-=== 04 prior
+=== 04 problem
 01 · Introduction
-The earlier TCP-aware AQM assumed a fixed decrease factor; this work learns a time-varying one
-Earlier TCP-aware AQM [13]
-Learns the TCP parameter, but assumes:
-(i) the network can estimate a TCP host’s congestion window, and
-(ii) TCP parameters stay fixed over time.
-Neither need hold: senders adapt their congestion response to network feedback, and the traffic mix changes with time.
-This work
-An echo state network estimates TCP’s decrease factor from router-side observations, and keeps re-estimating it.
-The threshold comes from a stability condition, not from an empirical reward.
-Trained once, offline, on synthetic data: lightweight to deploy.
+Most AQMs need co-design with TCP parameters that are opaque to the network
+Classical AQMs · fixed parameters that need precise tuning
+CoDel [4], PIE [5] · self-tuning, but around a static operating point
+Learning-based: ACC [7], PET [8], HAECN [9] · online training with significant computational overhead
+The gap
+Stability, and with it performance [10]–[12], needs the AQM co-designed with TCP parameters that are maintained at the end hosts and opaque to the network.
+CoDel: Controlled Delay · PIE: Proportional Integral controller Enhanced · survey of learning-based AQMs: [6]
 Reservoir computing-based AQM · MINDS 2027
 
-=== 05 codesign
-02 · Method · TCP-AQM co-design
-Stability needs the drop threshold co-designed with a TCP parameter the network cannot read
-Fluid model of AIMD TCP [10]
-w: average congestion window (cwnd) · p: drop/mark probability · τ: average RTT
-: additive increase (AI)
-: multiplicative decrease (MD)
-Threshold policy [14]
+=== 05 prior
+01 · Introduction
+The earlier TCP-aware AQM assumed a fixed multiplicative-decrease (MD) parameter; this work estimates a time-varying one
+Earlier TCP-aware AQM [13]
+Estimates the TCP parameter, but assumes:
+(i) the network can estimate each host’s congestion window, and
+(ii) TCP parameters stay fixed over time.
+(ii) need not hold when senders adapt their congestion response to network feedback.
+This work
+An echo state network estimates the MD parameter from router-side observations, and re-estimates it every 50 s.
+Unlike learning-based AQMs, our framework is aimed at a stability guarantee rather than an empirical reward.
+Trained once, offline, on synthetic data.
+Reservoir computing-based AQM · MINDS 2027
+
+=== 06 model
+02 · Method · Model
+Fluid model (1) captures AIMD TCP; the AQM has a single threshold
+Fluid model of AIMD TCP [10], [15]
+(1)
+: additive-increase (AI) function
+: multiplicative-decrease (MD) function
+Threshold-based queue policy [14]
 Drop/mark an arriving packet if and only if
-q(t): instantaneous queue size · one tunable parameter
-Stable if [14]
-C: per-flow bottleneck capacity · holds for long-lived AIMD traffic, as (1) models
-: steady-state cwnd
-Who knows what?
+w: average congestion window (cwnd) · p: drop/mark probability · τ: average round-trip time (RTT) · q(t): instantaneous queue size
+Reservoir computing-based AQM · MINDS 2027
+[images: w dot of t equals, open bracket, i of w times one minus p of t minus tau, minus d of w times p of t minus tau, close bracket, times w of t minus tau over tau | i of w | d of w equals beta times w of t, beta between 0 and 1 | q of t greater than or equal to q th]
+
+=== 07 codesign
+02 · Method · TCP-AQM co-design
+Stability needs the threshold co-designed with the MD parameter, which no network device can read
+(2)
+Condition (2) [14] · C: per-flow bottleneck capacity · w*: steady-state cwnd · holds for long-lived AIMD traffic, which (1) models
 sampled at the router
 rebuilt from the arrival rate
-hidden in the end host: must be estimated
+not readable by any network device: must be estimated
 Reservoir computing-based AQM · MINDS 2027
+[images: q th times beta times w star times, open paren, w star over C tau, close paren, to the power q th, less than or equal to pi over 2 | tau | w star | beta]
 
-=== 06 router
+=== 08 router
 02 · Method · Partial observation
-The router must infer a hidden, time-varying decrease factor from aggregate traffic
+The router must estimate a time-varying MD parameter from aggregate traffic alone
 TCP host
 cwnd,
 hidden
@@ -94,82 +104,70 @@ Router / switch
 queue + AQM
 Bottleneck link
 Router measures: arrival rate, RTT, number of flows
-Only the aggregate arrival rate is visible, not each host’s cwnd.
-RTT by ack-clocking, N from distinct address/port pairs; Little’s law gives the average cwnd:
-But the decrease factor moves
-Under Data Center TCP (DCTCP),
-changes with the Explicit Congestion Notification (ECN) marks each sender sees.
-A changing traffic mix shifts it too: the router must learn an effective, time-varying value [16].
+The router sees only the aggregate arrival rate. Little’s law gives the average cwnd:
+: arrival rate over the last
+s ·
+: mean RTT (ack-clocking) · N: flows
+The MD parameter varies with time
+Data Center TCP (DCTCP):
+,
+: fraction of ECN-marked ACKs.
+The router learns an effective value
+[16].
 Reservoir computing-based AQM · MINDS 2027
+[images: beta | beta | beta | c s of t equals Lambda of t times tau bar of t, over N | Lambda of t | T B | tau bar of t | beta equals alpha D over 2 | alpha D | beta bar]
 
-=== 07 esn
+=== 09 esn
 02 · Method · Echo state network
-An echo state network estimates the decrease factor with a mean absolute error of 0.046, in under 40 ms
+The echo state network (ESN) has a mean absolute error of 0.046 on unseen fluid-model traces
 Input
 window of avg. cwnd
 Linear readout
 (trained)
-Random, frozen reservoir; only the readout is trained
-State update [17]
-state ·
-input ·
-frozen recurrent ·
-input weights ·
-leak rate
-Readout: ridge regression, closed form
-states + bias ·
-ridge penalty ·
-training labels
-On 100 unseen synthetic segments
+Frozen random reservoir; readout trained
+Reservoir · recurrent, with random, frozen weights
+Input · a short window of the average cwnd
+Readout · linear, fitted once by ridge regression; no back-propagation
+On 100 unseen fluid-model test segments
 0.046
-mean abs. error
+mean absolute error
 0.093
 RMS error
 < 0.001
-change, 5 seeds
+MAE change over 5 reservoir seeds
 28 s
 training, 1 core
 < 40 ms
 per estimate
 Reservoir computing-based AQM · MINDS 2027
+[images: beta hat of t]
 
-=== 08 pipeline
+=== 10 pipeline
 02 · Method · Proposed pipeline
-Train once offline on synthetic traces, then re-tune the threshold every 50 s
+Train once offline on synthetic traces; estimate and set the threshold at the router
 This work
 Offline, once
 At the router or SDN controller, every 50 s
-Phase A
+A
 Data generation
-β from 25 values in [0.05, 0.95]
-Fluid model with random congestion events; 600 segments
-Phase B
+Compound TCP fluid model [18]; 25 values of β; 600 labelled segments
+B
 ESN training
-Embed and normalise the traces
-Drive the frozen reservoir; fit the ridge readout
-Phase C
-Trace inference
-Average cwnd by Little’s law, mean-scaled
-ESN estimate, averaged over time
-Phase D
+Embed and normalise the traces; fit the ridge readout
+C
+Estimation
+Average cwnd, scaled to the training data; ESN estimate averaged over time
+D
 Threshold
-Smallest
-with
-f: stability condition with the estimate inserted
-Fits SDN
-Software-defined networking: the controller runs the ESN and the search, and pushes each threshold through an OpenFlow meter or P4 register; the data plane only drops/marks.
+Smallest threshold that satisfies condition (2)
 Reservoir computing-based AQM · MINDS 2027
 
-=== 09 threshold
+=== 11 threshold
 02 · Method · Threshold updates
 Every 50 s, the threshold is recomputed from the last 50 s of router history
-1 · Average cwnd (Little’s law)
-Arrival rate over a 2.1 s window; RTT by ack-clocking
-2 · One estimate per update
-Mean-scale to the training data; run the ESN; drop values outside [0.05, 0.95]; average the rest.
-3 · Condition (2), regime
-4 · New threshold
-Search upward from 5 packets, bounded by the buffer.
+where, for
+,
+, κ = 0.9 [13]
 0 s
 20
 40
@@ -177,16 +175,20 @@ Search upward from 5 packets, bounded by the buffer.
 140
 190
 240 s
-transient skipped
-last 50 s of history → threshold at 90 s
-First threshold at 40 s, under DropTail; then marking starts, and updates follow every 50 s
+skipped
+last 50 s → update at 90 s
+first threshold at 40 s, under DropTail; then every 50 s
+: time-mean ESN estimate ·
+: mean of the cwnd trace ·
+: minimum RTT averaged across flows · search upward from 5 packets
 Reservoir computing-based AQM · MINDS 2027
+[images: minimum q th such that f of q th is at most pi over 2 | w star greater than or equal to C tau | f of q th equals q th times beta hat trial times C tau times kappa to the power q th plus 1 | beta hat trial | w star | tau]
 
-=== 10 setup
+=== 12 setup
 03 · Evaluation · Set-up
 ns-3 set-up: DCTCP mixed with unresponsive and short flows, RTT swept from 30 to 300 ms
 55 DCTCP senders
-long file transfers
+long transfers; β varies
 5 UDP senders
 2 Mbps, with surges
 5 short-flow senders
@@ -196,193 +198,163 @@ AQM
 65
 receivers
 100 Mbps 2 ms
-Offered 130 Mbps > 100 Mbps: congestion by design
-2084-pkt buffer
+Offered 130 Mbps > 100 Mbps: emulating congestion
+2084-pkt buffer (BDP rule [11])
+Beyond fluid model (1): UDP and short flows
 Access links 2 Mbps; their delay sets the RTT
-Metrics vs RTT · 5 seeds
-User: flow completion time (FCT), throughput, goodput, latency
-System: utilisation, queue delay, loss
-Over 50–1000 s · all but DropTail mark with ECN
-Why sweep RTT?
-The network cannot control RTT, and large RTTs are known to hurt performance.
+Metrics vs RTT · flow completion time (FCT), throughput, goodput, latency; utilisation, queue delay, loss
+Compared with · DropTail, Adaptive RED (ARED) [22], CoDel, DCTCP-K [1]; all but DropTail mark with ECN
+RTT 30–300 ms · an uncontrollable network parameter, so we sweep it
+ns-3.43 [20] · 5 seeds · 30 ms steps
 Reservoir computing-based AQM · MINDS 2027
 
-=== 11 adapt
+=== 13 adapt
 03 · Evaluation · Threshold adaptation
-The threshold adapts: it drops during UDP surges and settles higher at larger RTT
-ARED and DCTCP-K keep a fixed threshold; ours moves with the traffic.
-Drops during a strong UDP surge and recovers after it, most visibly at 30 ms.
-Settles higher at larger RTT.
-The first value (t = 40 s) is computed under DropTail, before ECN is on, so it shifts after a few updates: DCTCP reacts differently to loss and to ECN.
-Shaded: UDP surges, labelled with each UDP source’s rate · one seed
+The proposed AQM lowers its threshold during a strong UDP surge and settles at a larger value at larger RTT
+ARED and DCTCP-K, by design, keep a fixed threshold; our AQM updates it every 50 s.
+It falls during the strong 9 Mbps surge and recovers after it, most visibly at 30 ms.
+It settles at a larger value at larger RTT.
+All three lines are our AQM, at three RTTs · shaded: UDP surges, labelled with each UDP source’s rate · one seed
 Reservoir computing-based AQM · MINDS 2027
+[images: Threshold q th in packets versus time from 0 to 1000 s for RTT 30, 150 and 300 ms, one seed; shaded bands mark UDP surges labelled 7, 9 and 7 Mbps]
 
-=== 12 tput
+=== 14 tput
 03 · Evaluation · User-oriented (1/2)
-Throughput and goodput on par with ARED and DCTCP-K, and above CoDel
+Throughput and goodput are similar to those of ARED and DCTCP-K, and above CoDel
 ↑ higher is better
 ↑ higher is better
-Ours tracks ARED and DCTCP-K at every RTT.
+Our AQM tracks ARED and DCTCP-K at every RTT.
 CoDel lower, with the largest seed-to-seed spread; DropTail lowest.
-Mean of 5 seeds · whiskers ±1 std
+Throughput counts all packets with headers; goodput counts application bytes.
+DropTail
+ARED
+CoDel
+DCTCP-K
+Proposed AQM
+· Mean of 5 seeds, whiskers ±1 std
 Reservoir computing-based AQM · MINDS 2027
+[images: Per-flow throughput in Mbps versus RTT from 30 to 300 ms for five policies | Per-flow goodput in Mbps versus RTT for five policies]
 
-=== 13 latency
+=== 15 latency
 03 · Evaluation · User-oriented (2/2)
-Lowest end-to-end latency at every RTT, with completion time on par with the best
+Lowest mean end-to-end latency at every RTT, close to ARED and DCTCP-K, with similar completion time
 ↓ lower is better
 ↓ lower is better
-Lowest end-to-end latency at every RTT.
-Flow completion time (FCT) of long transfers: ours, ARED and DCTCP-K nearly equal; DropTail highest, as it cannot mark and senders must retransmit.
-Mean of 5 seeds · whiskers ±1 std
+End-to-end latency: from transmission to ACK receipt.
+Flow completion time (FCT) of long transfers: nearly the same for our AQM, ARED and DCTCP-K; DropTail highest, as it cannot mark.
+DropTail
+ARED
+CoDel
+DCTCP-K
+Proposed AQM
 Reservoir computing-based AQM · MINDS 2027
+[images: End-to-end latency in ms versus RTT for five policies | Flow completion time of long file transfers, in units of 100 s, versus RTT for five policies]
 
-=== 14 system
+=== 16 system
 03 · Evaluation · System-oriented
 Lowest queue delay at near-full link utilisation, for slightly more packet loss
 ↑ higher is better
+↓ lower is better (log scale)
 ↓ lower is better
-↓ lower is better
-Mean of 5 seeds · whiskers ±1 std
-Lowest mean queue delay at every RTT; utilisation on par with ARED and DCTCP-K.
-Trade-off
-Slightly higher loss at most RTTs, carried by UDP and short Cubic flows; DCTCP flows see negligible loss.
+DropTail
+ARED
+CoDel
+DCTCP-K
+Proposed AQM
+Lowest mean queue delay at every RTT, with utilisation on par with ARED and DCTCP-K.
+Trade-off · slightly higher loss than ARED, CoDel and DCTCP-K at most RTTs, largest at 30 ms, in UDP and short Cubic flows.
 Reservoir computing-based AQM · MINDS 2027
+[images: Link utilisation in percent versus RTT for five policies; higher is better | Queue delay in ms on a log scale versus RTT for five policies; lower is better | Packet loss in percent versus RTT for five policies; lower is better]
 
-=== 15 kiviat
+=== 17 kiviat
 03 · Evaluation · Overall
 Largest Kiviat area at both the smallest and the largest RTT
 (a) RTT = 30 ms
 (b) RTT = 300 ms
 (c) Enclosed areas
-UO: user-oriented · SO: system-oriented · each metric normalised to the best policy at that RTT (outer radius 1). Small deficit at 30 ms from packet loss; relative performance improves as RTT grows.
+DropTail
+ARED
+CoDel
+DCTCP-K
+Proposed AQM
+Kiviat (radar) charts · UO: user-oriented · SO: system-oriented · each metric normalised to the best policy at that RTT (outer radius 1)
+Small deficit at 30 ms from packet loss; relative performance improves from 30 to 300 ms. Thus, the proposed AQM encloses the largest area at both RTTs.
 Reservoir computing-based AQM · MINDS 2027
+[images: Kiviat chart at RTT 30 ms over six normalised metrics for five policies | Kiviat chart at RTT 300 ms over six normalised metrics for five policies | Bar chart of enclosed Kiviat area at RTT 30 and 300 ms; Proposed AQM is tallest at both]
 
-=== 16 takeaways
+=== 18 takeaways
 04 · Close
-A router can learn a hidden TCP parameter and use it to set a stability-based threshold that keeps queues short
+A router can estimate TCP’s MD parameter and use it to set a stability-based threshold that keeps queues short
 01
-An ESN estimates TCP’s decrease factor from router data alone.
+An echo state network (ESN) estimates the MD parameter from router data alone.
 02
-Trained once, offline, on synthetic traces; under 40 ms per estimate.
+It is trained once, offline, on synthetic traces; each estimate takes under 40 ms.
 03
 The estimate sets a stability-based threshold, re-tuned every 50 s.
 04
-Lowest queue delay and latency, at similar throughput and utilisation.
+In ns-3, against four policies: lowest queue delay and latency, at similar throughput.
 05
-Cost: slightly more loss, for unresponsive and short flows.
-Next
-Benchmark against ACC, PET and HAECN.
-Publications
-This paper: MINDS @ COMSNETS 2027 · earlier mechanism [13]: COMSNETS 2026
+This comes with a slight increase in loss, of unresponsive and short flows.
+Scope: the stability guarantee holds for long-lived AIMD flows; the estimation error was measured on synthetic fluid-model traces.
 Reservoir computing-based AQM · MINDS 2027
 
-=== 17 thanks
+=== 19 thanks
 Thank you
 Questions and discussion
+Reservoir computing-based adaptive queue management for networks carrying TCP flows
 Rishikesh T P
 s25020@students.iitmandi.ac.in
 with Dr Sreelakshmi Manjunath · IIT Mandi
+Next: benchmark against ACC, PET and HAECN · Earlier mechanism [13]: COMSNETS 2026
 Reservoir computing-based AQM · MINDS 2027
+[images: Indian Institute of Technology Mandi logo | NetSys Research Group logo]
 
-=== 18 ref1
-References · 1/4
-[1]
-M. Alizadeh et al., “Data center TCP (DCTCP),” in Proc. ACM SIGCOMM, 2010, pp. 63–74.
-[2]
-A. McFillin, “Bufferbloat may be solved, but it’s not over yet,” APNIC Blog, Jan. 2020.
-[3]
-J. Gettys and K. Nichols, “Bufferbloat: dark buffers in the internet,” Commun. ACM, vol. 55, no. 1, pp. 57–65, 2012.
-[4]
-K. Nichols and V. Jacobson, “Controlling queue delay,” Commun. ACM, vol. 55, no. 7, pp. 42–50, 2012.
-[5]
-R. Pan, P. Natarajan, F. Baker, and G. White, “Proportional integral controller enhanced (PIE): A lightweight control scheme to address the bufferbloat problem,” IETF, Tech. Rep. RFC 8033, Mar. 2017.
-[6]
-M. P. Toopchinezhad and M. Ahmadi, “Machine learning approaches for active queue management: A survey, taxonomy, and future directions,” Comput. Netw., vol. 262, 2025, Art. no. 111174.
-Reservoir computing-based AQM · MINDS 2027
-
-=== 19 ref2
-References · 2/4
-[7]
-S. Yan et al., “ACC: Automatic ECN tuning for high-speed datacenter networks,” in Proc. ACM SIGCOMM, 2021, pp. 384–397.
-[8]
-K. Cheng, T. Wang, X. Du, S. Du, and H. Cai, “PET: Multi-agent independent PPO-based automatic ECN tuning for high-speed data center networks,” arXiv:2405.11956, 2024.
-[9]
-J. Hu et al., “HAECN: Hierarchical automatic ECN tuning with ultra-low overhead in datacenter networks,” in Proc. ICA3PP, 2023, pp. 324–343.
-[10]
-G. Raina, D. Towsley, and D. Wischik, “Part II: Control theory for buffer sizing,” ACM SIGCOMM Comput. Commun. Rev., vol. 35, no. 3, pp. 79–82, 2005.
-[11]
-G. Raina and D. Wischik, “Buffer sizes for large multiplexers: TCP queueing theory and instability analysis,” in Proc. NGI, 2005, pp. 173–180.
-[12]
-H. Zhang, C. V. Hollot, D. Towsley, and V. Misra, “A self-tuning structure for adaptation in TCP/AQM networks,” in Proc. IEEE GLOBECOM, 2003, pp. 3641–3646.
-Reservoir computing-based AQM · MINDS 2027
-
-=== 20 ref3
-References · 3/4
-[13]
-S. Bhunia, S. Gond, S. Manjunath, and P. Rajan, “A mechanism for TCP-aware adaptive management of queues in internet routers,” in Proc. COMSNETS, 2026, pp. 409–415.
-[14]
-S. Manjunath and G. Raina, “Stability and performance of compound TCP with a proportional integral queue policy,” IEEE Trans. Control Syst. Technol., vol. 27, no. 5, pp. 2139–2155, 2019.
-[15]
-C. V. Hollot and Y. Chait, “Nonlinear stability analysis for a class of TCP/AQM networks,” in Proc. IEEE CDC, 2001, pp. 2309–2314.
-[16]
-Z.-M. Zhai, M. Moradi, B. Glaz, M. Haile, and Y.-C. Lai, “Machine-learning parameter tracking with partial state observation,” Phys. Rev. Res., vol. 6, no. 1, 2024, Art. no. 013196.
-[17]
-H. Jaeger, “The ‘echo state’ approach to analysing and training recurrent neural networks,” GMD, Tech. Rep. 148, 2001.
-[18]
-K. Tan, J. Song, Q. Zhang, and M. Sridharan, “A compound TCP approach for high-speed and long distance networks,” in Proc. IEEE INFOCOM, 2006, pp. 1–12.
-Reservoir computing-based AQM · MINDS 2027
-
-=== 21 ref4
-References · 4/4
-[19]
-F. Takens, “Detecting strange attractors in turbulence,” in Dynamical Systems and Turbulence. Springer, 1981, pp. 366–381.
-[20]
-G. F. Riley and T. R. Henderson, “The ns-3 network simulator,” in Modeling and Tools for Network Simulation. Springer, 2010, pp. 15–34.
-[21]
-S. Bensley, D. Thaler, P. Balasubramanian, L. Eggert, and G. Judd, “Data center TCP (DCTCP): TCP congestion control for data centers,” IETF, Tech. Rep. RFC 8257, Oct. 2017.
-[22]
-S. Floyd, R. Gummadi, and S. Shenker, “Adaptive RED: An algorithm for increasing the robustness of RED’s active queue management,” ICSI, Tech. Rep., 2001.
-[23]
-K. Nichols, V. Jacobson, A. McGregor, and J. Iyengar, “Controlled delay active queue management,” IETF, Tech. Rep. RFC 8289, Jan. 2018.
-Reservoir computing-based AQM · MINDS 2027
-
-=== 22 b1-table
+=== 20 b1-table
 Backup · Configuration
 All settings of the ESN, signal processing and threshold updates
 a · chosen by a staged sweep scored by mean absolute error.
 b · chosen by a simulation sweep.
 Averaging window fixed once, before the evaluation, so the router’s cwnd estimate is closest to the hosts’ cwnd.
-Corpus parameters use the Compound TCP forms for increase and decrease.
+Corpus parameters use the Compound TCP forms for increase and decrease [18].
+𝒰: uniform distribution · α, k: Compound TCP increase parameters · γ: input scaling · δ: retained fraction · D: downsampling factor · Δt: integration step
 Reservoir computing-based AQM · MINDS 2027
+[images: Table I from the paper: reservoir size 875, spectral radius 0.9, leak rate 0.2, input scaling 0.8, retained fraction 0.6, ridge penalty 0.00055; embedding m 9, l 1; downsample factor 25; transient skip 20 s; averaging window 2.1 s; first update 40 s; update interval 50 s; history length 50 s; corpus 600 segments; beta grid 25 values on 0.05 to 0.95; integration step 0.01 s; round-trip delay uniform 1 to 2 s; TCP parameters alpha 0.125, k 0.75; initial cwnd uniform 0.4 to 0.9; signal interval uniform 3 to 5 s]
 
-=== 23 b2-embed
+=== 21 b2-embed
 Backup · ESN details
-The input is a window of past samples, because the decrease factor shows in the trough-to-peak ratio
+The ESN equations, (3) to (7)
 Takens embedding [19] (3)
-m = 9 past samples, ℓ = 1 apart; labels aligned by dropping the first mℓ entries.
+x: downsampled training samples · m = 9 past samples, ℓ = 1 apart · the window shows the trough-to-peak ratio
 Normalisation (4)
-Mean and standard deviation from the training corpus, stored for deployment.
+Training mean and standard deviation, stored for deployment
+Reservoir state update (5) [17]
+A: frozen recurrent matrix ·
+: input weights ·
+: leak rate · 1: bias
+Readout, ridge regression (6)
+R̃: reservoir states with a bias column · λ: ridge penalty · I: identity · P: training labels
 Estimate (7)
 Tested on 100 unseen segments (different seed): MAE 0.046, RMSE 0.093, almost no bias.
 Reservoir computing-based AQM · MINDS 2027
+[images: Y e of i equals the vector x i, x i minus l, x i minus 2 l, up to x i minus m minus 1 times l | Y n equals Y e minus mu, divided by sigma | r t equals one minus alpha L times r t minus 1, plus alpha L times tanh of A r t minus 1 plus W in y t plus the ones vector | W in | alpha L | W out equals, open paren, R tilde transpose R tilde plus lambda I, close paren, inverse, times R tilde transpose P | beta hat equals R tilde times W out]
 
-=== 24 b4-dctcp
-Backup · DCTCP and the decrease factor
-DCTCP’s decrease depends on marking, and the model trained on Compound TCP still covers it
+=== 22 b4-dctcp
+Backup · DCTCP and the MD parameter
+DCTCP’s MD parameter depends on marking, and a model trained on Compound TCP [18] is expected to cover it
 DCTCP [21] window cut
 : running estimate of the fraction of ACKs that carry ECN marks.
 So
 varies with the congestion each sender sees.
 A heavily marked flow cuts sharply; a lightly marked one gently.
 Why training on Compound TCP transfers
-The decrease factor only sets the trough-to-peak ratio of the cwnd trace, not when a drop occurs.
+The MD parameter only sets the trough-to-peak ratio of the cwnd trace, not when a drop occurs.
 d(w) = βw applies to any TCP that cuts multiplicatively, so a wide range of β in training covers all such variants.
 Start-up effect
 The first threshold is computed under DropTail, before ECN is on; DCTCP reacts differently to loss and ECN, so it shifts after a few updates.
 Reservoir computing-based AQM · MINDS 2027
+[images: w becomes w times one minus alpha D over 2 | alpha D | beta equals alpha D over 2]
 
-=== 25 b5-workload
+=== 23 b5-workload
 Backup · Workload
 The traffic mix is chosen so no single kind of sender drives the bottleneck
 55 long-lived DCTCP
@@ -398,7 +370,7 @@ Measurement
 1000 s runs; metrics over 50–1000 s, after the first threshold; five seeds per RTT; all policies and RTTs of one seed see the same surges; curves show the mean with one-standard-deviation whiskers.
 Reservoir computing-based AQM · MINDS 2027
 
-=== 26 b6-baselines
+=== 24 b6-baselines
 Backup · Baselines
 Four policies compared, each at its standard settings
 DropTail
@@ -406,18 +378,19 @@ FIFO, no active management; the de facto policy. Drops only when the 2084-pkt bu
 Adaptive RED (ARED) [22]
 Available in Linux routers; ns-3.43 RedQueueDisc in adaptive mode, defaults, link rate and packet size set to the network.
 CoDel [4], [23]
-Used in some third-party router firmware; ns-3.43 CoDelQueueDisc at its RFC defaults.
+Used in some third-party router firmware; ns-3.43 CoDelQueueDisc at its RFC defaults. Its high queue delay here was not investigated.
 DCTCP-K
 Fixed marking threshold of one-seventh of the bandwidth-delay product at each RTT, as recommended for DCTCP [1].
 ARED, CoDel, DCTCP-K and the proposed AQM mark packets using ECN; DropTail drops.
 Reservoir computing-based AQM · MINDS 2027
 
-=== 27 b7-fig1
+=== 25 b7-fig1
 Backup · Pipeline as in the paper
 Four-phase pipeline with equation references (Fig. 1 of the paper)
 Reservoir computing-based AQM · MINDS 2027
+[images: Fig. 1 of the paper: Phase A offline data generation, Phase B ESN training, Phase C trace inference, Phase D periodic q th derivation, with flow and artefact arrows and the loop that repeats phases C and D on the last H seconds of c s]
 
-=== 28 b8-compare
+=== 26 b8-compare
 Backup · Traditional vs proposed
 What changes when the threshold comes from an estimated TCP parameter
 Existing AQMs
@@ -426,8 +399,70 @@ Learning: none, or an online policy over a multi-dimensional queue state
 Basis: empirical reward, for learning-based AQMs
 Assumes: fixed TCP parameters, in the earlier TCP-aware mechanism [13]
 This work
-Set by: the stability condition (2), with the decrease factor estimated at the router
+Set by: the stability condition (2), with the MD parameter estimated at the router
 Learning: ESN readout trained once, offline, on synthetic data; inference under 40 ms
-Basis: stability of TCP-AQM fluid models
-Handles: a time-varying decrease factor, re-estimated every 50 s
+Basis: stability of TCP-AQM fluid models (long-lived AIMD flows)
+Handles: a time-varying MD parameter, re-estimated every 50 s
+Reservoir computing-based AQM · MINDS 2027
+
+=== 27 ref1
+References · 1/4
+[1]
+M. Alizadeh et al., “Data center TCP (DCTCP),” in Proc. ACM SIGCOMM, 2010, pp. 63–74.
+[2]
+A. McFillin, “Bufferbloat may be solved, but it’s not over yet,” APNIC Blog, Jan. 2020.
+[3]
+J. Gettys and K. Nichols, “Bufferbloat: dark buffers in the internet,” Commun. ACM, vol. 55, no. 1, pp. 57–65, 2012.
+[4]
+K. Nichols and V. Jacobson, “Controlling queue delay,” Commun. ACM, vol. 55, no. 7, pp. 42–50, 2012.
+[5]
+R. Pan, P. Natarajan, F. Baker, and G. White, “Proportional integral controller enhanced (PIE): A lightweight control scheme to address the bufferbloat problem,” IETF, Tech. Rep. RFC 8033, Mar. 2017.
+[6]
+M. P. Toopchinezhad and M. Ahmadi, “Machine learning approaches for active queue management: A survey, taxonomy, and future directions,” Comput. Netw., vol. 262, 2025, Art. no. 111174.
+Reservoir computing-based AQM · MINDS 2027
+
+=== 28 ref2
+References · 2/4
+[7]
+S. Yan et al., “ACC: Automatic ECN tuning for high-speed datacenter networks,” in Proc. ACM SIGCOMM, 2021, pp. 384–397.
+[8]
+K. Cheng, T. Wang, X. Du, S. Du, and H. Cai, “PET: Multi-agent independent PPO-based automatic ECN tuning for high-speed data center networks,” arXiv:2405.11956, 2024.
+[9]
+J. Hu et al., “HAECN: Hierarchical automatic ECN tuning with ultra-low overhead in datacenter networks,” in Proc. ICA3PP, 2023, pp. 324–343.
+[10]
+G. Raina, D. Towsley, and D. Wischik, “Part II: Control theory for buffer sizing,” ACM SIGCOMM Comput. Commun. Rev., vol. 35, no. 3, pp. 79–82, 2005.
+[11]
+G. Raina and D. Wischik, “Buffer sizes for large multiplexers: TCP queueing theory and instability analysis,” in Proc. NGI, 2005, pp. 173–180.
+[12]
+H. Zhang, C. V. Hollot, D. Towsley, and V. Misra, “A self-tuning structure for adaptation in TCP/AQM networks,” in Proc. IEEE GLOBECOM, 2003, pp. 3641–3646.
+Reservoir computing-based AQM · MINDS 2027
+
+=== 29 ref3
+References · 3/4
+[13]
+S. Bhunia, S. Gond, S. Manjunath, and P. Rajan, “A mechanism for TCP-aware adaptive management of queues in internet routers,” in Proc. COMSNETS, 2026, pp. 409–415.
+[14]
+S. Manjunath and G. Raina, “Stability and performance of compound TCP with a proportional integral queue policy,” IEEE Trans. Control Syst. Technol., vol. 27, no. 5, pp. 2139–2155, 2019.
+[15]
+C. V. Hollot and Y. Chait, “Nonlinear stability analysis for a class of TCP/AQM networks,” in Proc. IEEE CDC, 2001, pp. 2309–2314.
+[16]
+Z.-M. Zhai, M. Moradi, B. Glaz, M. Haile, and Y.-C. Lai, “Machine-learning parameter tracking with partial state observation,” Phys. Rev. Res., vol. 6, no. 1, 2024, Art. no. 013196.
+[17]
+H. Jaeger, “The ‘echo state’ approach to analysing and training recurrent neural networks,” GMD, Tech. Rep. 148, 2001.
+[18]
+K. Tan, J. Song, Q. Zhang, and M. Sridharan, “A compound TCP approach for high-speed and long distance networks,” in Proc. IEEE INFOCOM, 2006, pp. 1–12.
+Reservoir computing-based AQM · MINDS 2027
+
+=== 30 ref4
+References · 4/4
+[19]
+F. Takens, “Detecting strange attractors in turbulence,” in Dynamical Systems and Turbulence. Springer, 1981, pp. 366–381.
+[20]
+G. F. Riley and T. R. Henderson, “The ns-3 network simulator,” in Modeling and Tools for Network Simulation. Springer, 2010, pp. 15–34.
+[21]
+S. Bensley, D. Thaler, P. Balasubramanian, L. Eggert, and G. Judd, “Data center TCP (DCTCP): TCP congestion control for data centers,” IETF, Tech. Rep. RFC 8257, Oct. 2017.
+[22]
+S. Floyd, R. Gummadi, and S. Shenker, “Adaptive RED: An algorithm for increasing the robustness of RED’s active queue management,” ICSI, Tech. Rep., 2001.
+[23]
+K. Nichols, V. Jacobson, A. McGregor, and J. Iyengar, “Controlled delay active queue management,” IETF, Tech. Rep. RFC 8289, Jan. 2018.
 Reservoir computing-based AQM · MINDS 2027

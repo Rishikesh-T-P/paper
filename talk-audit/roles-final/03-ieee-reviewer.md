@@ -1,0 +1,6 @@
+### IEEE reviewer (final audit, Sonnet, deck v19)
+All numbers and all 23 references match the paper. Findings:
+Should: 05 prior title "estimates a time-varying one" — time-varying tracking not measured (test segments have constant β) → "aims to estimate…"; 07/11 τ means average RTT in (1) but measured minimum RTT in f(q_th) — add a slide footnote on 11; 09 esn add "constant β per segment" to the stat label; 11 say "heuristic floor"; 13 adapt — 30 ms dip reaches ~5 packets = the search floor, say "reaches the floor"; 7 Mbps surges show no clear drop; 18 takeaways title stronger than evidence → "estimate an effective MD parameter from router data"; 22 b4 prefix "argued, not measured"; 26 b8 "Handles" → "Aims to handle".
+Nice: 08 τ̄ is a third RTT quantity; 10 C: in-range values only, D: bounded by buffer; 12 C (per-flow capacity) not given in paper — prepare answer; 15 FCT ticks; 16 DCTCP loss text-only; 24 CoDel "not investigated" is a deck statement.
+Omissions: synthetic-corpus rationale (real captures carry no β labels); ESN-vs-LSTM reasons only in notes; OpenFlow/P4 detail; N from address/port pairs only in notes; 1–2 s training RTT vs 30–300 ms (mean-scaling) only in notes.
+Q&A attacks: ESN accuracy on DCTCP (no ablation); is the 30 ms dip just the 5-packet floor; stability in the mixed workload (scope line answers partly).

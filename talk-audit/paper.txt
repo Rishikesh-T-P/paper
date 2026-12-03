@@ -1,0 +1,473 @@
+        Reservoir computing-based adaptive queue
+       management for networks carrying TCP flows
+                                         Rishikesh T P and Sreelakshmi Manjunath
+              School of Computing and Electrical Engineering, Indian Institute of Technology Mandi, HP, India
+                               s25020@students.iitmandi.ac.in, sreelakshmi@iitmandi.ac.in
+
+
+   Abstract—Queueing delays in packet-forwarding devices have       calls for mechanisms that can learn TCP parameters from
+adverse effects on network performance. Active Queue Man-           observations in a network device, and tune AQM parameters to
+agement (AQM) policies aim to drop/mark packets to control          ensure stability regardless of the TCP variant in the end hosts.
+these queues and provide congestion feedback to end hosts. Most
+AQMs need precise co-design with congestion-control parameters      One such mechanism [13] relies on two assumptions: (i) the
+of the Transmission Control Protocol (TCP) in the end hosts,        network can estimate the congestion window of a TCP host,
+parameters that are opaque to the network. This work presents       and (ii) the TCP parameters remain fixed over time, which
+a reservoir computing-based Echo State Network (ESN) that can       need not hold when senders adapt their congestion response
+estimate a crucial TCP parameter, thus enabling adaptive co-        to network feedback.
+design of AQMs with TCP in the end hosts. We focus on one
+such AQM, a threshold-based policy that is known to ensure             In this paper, we outline a reservoir computing-based Echo
+network stability and improved performance when the packet-         State Network (ESN) that estimates a crucial TCP parameter
+dropping/marking threshold is co-designed with this parameter.      from network-level observations. The estimated parameter is
+The ESN is trained on a synthetic corpus produced numerically,      then used to tune a packet-dropping/marking threshold such
+and its estimate is used to compute the required threshold for      that the network is stabilised. Unlike the learning-based AQMs
+queue management. The proposed pipeline is implemented in
+ns-3, and evaluated on a network carrying Data Center TCP           above, our framework is aimed at a stability guarantee rather
+(DCTCP) flows, along with unresponsive and short-lived traffic.     than an empirical reward. Further, the ESN is trained only
+A comparison with four other queue policies shows that the          once, offline, making the proposed pipeline lightweight. A
+proposed scheme outperforms them across various metrics.            simulation-based performance study reveals that our scheme
+   Index Terms—TCP-aware networking, echo state network,            ensures improved performance.
+congestion control, latency, ns-3 simulations, Data Center TCP
+                                                                                          II. P RELIMINARIES
+                      I. I NTRODUCTION                              A. TCP-AQM Co-design
+   Much of the empirically observed latency in networks is             TCP senders maintain a congestion window (cwnd), a
+attributed to the buildup of queues in routers/switches [1], [2].   variable limiting the unacknowledged in-flight data at a given
+A full buffer makes every packet wait, a phenomenon known           time. In TCP variants which use Additive-Increase (AI)
+as bufferbloat [2], [3]. Network devices use the DropTail pol-      Multiplicative-Decrease (MD) congestion control, cwnd grows
+icy, which allows the buffer to fill up so that the outgoing link   linearly each round-trip time (RTT) until a congestion signal,
+is fully utilised. Active Queue Management (AQM) policies           such as a timeout or duplicate ACKs, forces a decrease. A
+aim to maintain a controlled queue, thereby reducing delay          generalised fluid model for AIMD-based TCP is [10]
+without causing link starvation.
+                                                                                                                  w(t − τ )
+   Classical AQMs have fixed parameters that require pre-
+                                                                                                
+                                                                      ẇ(t) = i(w) 1 − p(t − τ ) − d(w)p(t − τ )             ,
+cise tuning. More recent AQMs, such as Controlled Delay                                                               τ
+                                                                                                                              (1)
+(CoDel) [4] and Proportional Integral controller Enhanced
+(PIE) [5], adopt self-tuning mechanisms aimed at maintaining        where w(t) is the average cwnd of the TCP senders shar-
+the queue (or delay) at a predefined static operating point.        ing a bottleneck link, p(·) is the probability that the AQM
+A newer line of work introduces a machine-learning com-             drops/marks a packet, τ is their average RTT, and i(w) and
+ponent that lets AQMs adapt to network conditions; see [6]          d(w) are the AI and MD functions. Fluid model (1) has a
+for a survey. Notable proposals include ACC [7], PET [8]            fixed point (w∗ , p∗ ) that satisfies i(w∗ )(1 − p∗ ) = d(w∗ )p∗ ,
+and HAECN [9]. These policies train a policy online over            which enables characterising network stability in terms of
+a multi-dimensional queue state, which incurs a significant         either of the two functions i(w), d(w), in steady-state. The MD
+computational overhead and makes real-world implementation          function, generally defined as d(w) := βw(t), with β ∈ (0, 1),
+challenging.                                                        is central to the co-design required for stability in TCP-AQM
+   In TCP-AQM networks, performance is interlinked with             networks [10], [14], [15]. While most AQMs have several
+stability [10]–[12], which can be guaranteed when AQM               parameters to tune, we consider a single-parameter AQM.
+parameters are co-designed with the congestion-control pa-             Consider the threshold-based queue policy which makes a
+rameters of TCP that are not exposed to the network. This           binary decision at each packet arrival, based on the instanta-
+neous queue size q(t): an arriving packet is dropped/marked        much smaller linear output layer. The internal weights of
+if and only if q(t) ≥ qth , where qth is a tunable threshold       the reservoir stay random and frozen, and only the output
+parameter [14]. The fluid-model analysis in [14] shows that        layer is trained, using a closed-form ridge regression with
+this policy stabilises the network while keeping queueing delay    no back propagation [17]. The reservoir produces a time-
+low, provided qth satisfies                                        dependent state representation from the input sequences. Given
+                               ∗ qth                             the limited training required and the simplicity of the regres-
+                                w          π
+                     qth β w∗           ≤ ,                 (2)    sion model, an ESN is more suitable than a long short-term
+                                Cτ         2                       memory (LSTM) network or a transformer. Further, a modest
+where C is the per-flow bottleneck capacity. Of these pa-          training corpus suffices, with little risk of overfitting. Building
+rameters, τ can be sampled passively at the router/switch,         the ESN for estimating the MD parameter requires two steps:
+and w∗ can be reconstructed from the aggregate arrival rate.       (i) generating a corpus of training data and preparing it, (ii)
+Meanwhile, β is maintained at the end host and is not readable     constructing the reservoir and training it on this corpus.
+to any network device, so it must be estimated. With these,           1) Synthetic training corpus: To begin with, we require
+qth can be chosen to satisfy (2).                                  training data comprising time series of cwnd of TCP hosts
+   When a bottleneck link is shared by a homogeneous set           for which the MD parameter β is known. Given that real-
+of long-lived flows governed by the same TCP behaviour,            world packet captures do not carry this information, the ESN
+and hence have the same fixed MD parameter β, one can              must be trained using synthetic data where each cwnd trace
+estimate this parameter from an estimate of individual host’s      can be labelled with the parameter. Such synthetic data can be
+cwnd, as in [13]. However, in real-world networks, the traffic     generated using the fluid model (1), with traces corresponding
+composition varies with time and hence the reduction in the        to β values spanning the entire feasible range.
+average cwnd is governed by a time-varying MD parameter.
+                                                                      To generate the training corpus, we numerically integrate the
+This occurs in TCP variants where the MD behaviour varies
+                                                                   fluid model (1) with a time step ∆t, considering the AI func-
+over time as well. In such scenarios, an equivalent parameter,
+                                                                   tion i(w) = αw(t)k−1 and the MD function d(w) = βw(t),
+say β̄, needs to be dynamically learned so that an appropriate
+                                                                   which are the functional forms for Compound TCP [18]. As
+qth can be chosen according to (2). Since the fluid model (1)
+                                                                   we do not explicitly model p(·), which governs the congestion
+represents a single traffic type, i.e., long-lived AIMD-based
+                                                                   signals that trigger the cwnd reduction, congestion events are
+TCP flows, a design based on (2) guarantees stability in a
+                                                                   generated randomly in this numerical integration. Note that
+network carrying such traffic alone.
+                                                                   the MD parameter β only influences the trough-to-peak ratio
+B. Partial Observation Viewpoint                                   in the cwnd time series, and has no bearing on when this drop
+                                                                   occurs. Given that the d(w) functional form applies to any
+   From the vantage point of a packet-forwarding device, only
+                                                                   TCP variant that adopts MD for cwnd reduction, choosing a
+the aggregate arrival rate is known, not the cwnd maintained
+                                                                   wide range of values for β in the training data allows one
+by the end hosts. However, the RTT can be estimated us-
+                                                                   to cover all such variants. Therefore, an ESN trained with a
+ing ack-clocking methods, which match each data packet to
+                                                                   corpus built from Compound TCP fluid model can be used
+its acknowledgement. Thus, the average cwnd w(t) and its
+                                                                   regardless of the AIMD-based TCP variant at deployment.
+steady-state value w∗ can be computed using Little’s law, as
+the product of the per-flow arrival rate and the RTT. With this,      We generate a total of S segments, each segment is a time
+the router/switch is required to estimate a hidden, time-varying   series corresponding to a single value of β. Values of β are
+parameter from a partial observation of the aggregate arrival      drawn from B, a set of equally spaced points spanning the
+rate. A similar setting has been studied in [16], where the        feasible range, while the RTT τ , the initial window, and the
+authors propose a reservoir model to estimate a time-varying       interval between congestion signals are drawn at random over
+parameter of a general nonlinear dynamical system. Following       the ranges mentioned in Table I. Since β is drawn at random
+this, we outline an ESN which estimates β̄—an estimate of the      rather than allocated in equal shares, S must be large enough
+overall MD parameter of the TCP flows. The ESN takes the           for every β ∈ B to appear several times. Given the large S, it
+average cwnd computed using Little’s law as input. Once β̄         is essential to downsample each segment to lower the training
+is available, (2) is solved to obtain the qth used for queue       cost. For downsampling, a factor D is chosen so that enough
+management at the router/switch.                                   samples are retained to accurately identify the peak and trough.
+                                                                   Once downsampled, the segments are concatenated into one
+  III. P ROPOSED RESERVOIR COMPUTING - BASED AQM                   vector Yraw , alongside a label vector Praw repeating β for each
+   We now present the two components of the proposed AQM:          segment, for every sample it contributed.
+an ESN, trained offline, that estimates β̄, and a search that         Given that the MD parameter β governs the trough-to-
+finds an admissible qth using (2). Fig. 1 shows the pipeline.      peak ratio of the cwnd trace, the input to the reservoir
+                                                                   must comprise recent history of cwnd samples, rather than
+A. ESN for Parameter Estimation                                    a single instantaneous value. To that end, we use Takens’
+  An Echo State Network is a recurrent neural network which        embedding [19], which stacks m past samples of the synthetic
+comprises a randomly initialised recurrent reservoir and a         data Yraw , spaced ℓ time units apart, so that each window spans
+                                                                                                     repeat Phases C and D on the last H s of cs
+
+
+          Phase A — Offline                                                                                               Phase D — Periodic
+                                            Phase B — ESN Training               Phase C — Trace Inference
+           Data Generation                                                                                                  qth Derivation
+
+         Sample β from grid B                  Embed and normalise             Estimate average cwnd trace cs                Scan q upward;
+                                                  Eqs. (3), (4)                    by Little’s law; Eq. (8)            smallest q with f (q) ≤ π/2
+                                                                                                                                 Eq. (2)
+    Integrate the TCP fluid model at
+           step ∆t, with random            Drive frozen reservoir → R           First: skip Tw ; then: last H s;
+         congestion events; Eq. (1)                   Eq. (5)                         mean-scale; Eq. (9)              Deployed Proposed AQM
+    τ , initial window, signal interval
+        drawn at random (Table I)                 Ridge readout                Downsample by D, embed, and
+                                                                                                                       Wait T s; keep the last H s
+                                                     Eq. (6)                    normalise with stored (µ, σ);
+                                                                                                                                  of cs
+          Downsample by D;                                                     apply the ESN → β̂(t); Eq. (7)
+        concatenate S segments                    Wout , µ, σ,
+                                                 reservoir weights                 Time-mean over samples                  flow
+              Yraw ,   Praw                                                       in [βmin , βmax ] ⇒ β̂trial              artefact
+
+
+     Fig. 1. Four-phase pipeline: (A) corpus generation, (B) ESN training, (C) inference of β̂ at the router/switch, and (D) periodic qth derivation.
+
+
+
+mℓ time units. With xi the i-th sample of Yraw ,                              The trained ESN is tested on a second corpus of 100 segments,
+                                                                              built from the same TCP fluid model with a different random
+          Ye [i] = [xi , xi−ℓ , xi−2ℓ , . . . , xi−(m−1)ℓ ],           (3)    seed, so that these segments do not appear in the training
+after which the label vector Praw is aligned to Ye by discarding              corpus. It was observed that β was estimated to a mean
+its first mℓ entries. The input is then normalised with the                   absolute error (MAE) of 0.046, with a root mean square error
+training mean µ and standard deviation σ as                                   (RMSE) of 0.093 and almost no bias. Redrawing the reservoir
+                                                                              under five random seeds changes that error by less than 0.001.
+                         Yn = (Ye − µ)/σ.                              (4)    The parameter values are listed in Table I. Training is done
+                                                                              once, offline, in about 28 s on one CPU core, and each estimate
+Both statistics are computed on the training corpus and stored                of β takes under 40 ms.
+for deployment, and Yn is the input to the reservoir.
+   2) Reservoir construction: The reservoir used here is a                    B. Implementation
+recurrent matrix A of NR nodes, made sparse by retaining                         Consider a bottleneck link fed by a preceding router/switch
+only a fixed fraction δ of its entries, driven by an input                    using the DropTail policy with first-in first-out (FIFO) queue-
+matrix Win and a bias 1, the column vector of ones. With                      ing, shared by N AIMD-based TCP flows. The router/switch
+yt the embedded input at step t, which is one row of Yn , the                 estimates the average cwnd using Little’s law as
+reservoir state is updated as [17]
+                                                                                                        cs (t) = Λ(t) τ̄ (t)/N,                         (8)
+  rt = (1 − αL )rt−1 + αL tanh(Art−1 + Win yt + 1) , (5)                      where Λ(t) is the arrival rate of data packets of these flows
+                                                                              at the queue, averaged over the last TB seconds, and τ̄ (t) is
+where A is scaled to unit spectral radius then multiplied by
+                                                                              the mean RTT of these packets, estimated using ack-clocking.
+ρ, which holds the memory finite, the parameter αL sets the
+                                                                              Here, N is obtained by counting the distinct pairs of source
+rate at which the state follows the input, and Win is drawn
+                                                                              and destination addresses and ports among these packets. The
+uniformly from [−γ, γ], which sets the drive into nonlinearity.
+                                                                              window TB , generally a few multiples of the largest RTT in
+   To construct the output layer, which maps the state to the
+                                                                              the network, is fixed once, before the evaluation, through a
+required parameter estimate, the normalised training data in
+                                                                              sweep that brings cs (t) closest to the cwnd of the hosts. The
+Yn is used as the input to the reservoir, yielding a state matrix
+                                                                              resulting trace cs is first mean-scaled to make it comparable
+R with the vectors rt as rows. With a bias column R         e =
+                                                                              to the training data, as follows
+[R | 1], the output layer is modelled as [17]:
+                                    −1                                              csc := sf cs ,            sf := mean(Yraw )/mean(cs ).            (9)
+               Wout = R   e ⊤Re + λI       e ⊤ P,
+                                           R                  (6)
+                                                                              The scaled trace is downsampled by D, embedded at (m, ℓ),
+In (6), λ is the ridge-penalty and P the label column with β                  normalised with the stored µ and σ, and fed as input to the
+corresponding to each row of R. Note that P is drawn from                     trained reservoir, which returns a continuous β̂(t). Since the
+Praw after the alignment that accompanies the embedding.                      stability condition (2) takes a single MD parameter, the time
+Once fitted, the readout applied to a state matrix R
+                                                   e yields                   series β̂(t) is averaged over time, excluding any values that
+                                                                              lie outside the feasible range [βmin , βmax ], to give β̂trial , from
+                              β̂ = R
+                                   e Wout .                            (7)    which a single qth is computed.
+                            TABLE I                                                                                                                              ·102
+                                                                                                                                                           4
+
+
+
+
+                                                                                                      7 Mbps
+
+
+                                                                                                                 9 Mbps
+
+
+
+                                                                                                                           7 Mbps
+ESN, S IGNAL -P ROCESSING AND T HRESHOLD -U PDATE C ONFIGURATION
+
+
+
+
+                                                                                                                                    Flow completion time (s)
+                                                                                             60
+Parameter       Symbol / value Parameter          Symbol / value
+
+
+
+
+                                                                             qth (packets)
+Reservoir and readout
+Reservoir size NR = 875a       Input scaling     γ = 0.8a
+Spectral radius ρ = 0.9a       Retained fraction δ = 0.6a                                    30
+Leak rate        αL = 0.2a     Ridge penalty     λ = 0.00055a                                                                                              3
+Signal processing
+Embedding        m = 9, ℓ = 1a Transient skip   Tw = 20 s
+Downsample                                                                                   0
+                                                                                                  0   200 400 600 800 1000                                       30     120    210     300
+factor           D = 25a       Averaging window TB = 2.1 sb
+                                                                                                               Time (s)                                                  RTT (ms)
+Threshold updates
+First update    t0 = 40 sb     Update interval    T = 50 sb                                       30 ms        150 ms      300 ms                              DropTail   ARED     CoDel
+History length H = 50 s                                                                                                                                           DCTCP-K     Proposed
+Synthetic corpus generator                                                                        (a) Variation in qth .                                         (b) FCT versus RTT.
+Corpus size      S = 600 segsa Beta grid          |B|=25 on [0.05, 0.95]
+Integration step ∆t = 0.01 s Feasible β range     [0.05, 0.95]              Fig. 2. Plots showing (a) variation in the value of qth computed by the
+Round-trip delay τ ∼ U(1, 2) s TCP parameters     α = 0.125, k = 0.75       proposed AQM for selected RTTs for one seed, with the UDP surges shaded
+Initial cwnd     U (0.4, 0.9)  Signal interval    U (3, 5) s                and labelled with the rate of each UDP source, (b) flow completion time
+a Chosen by a staged sweep scored by MAE. b Chosen by a simulation sweep.
+                                                                            recorded for large file transfers for all queue policies across all RTTs. The
+                                                                            plots are grouped for space management rather than comparability.
+
+
+   Now, the obtained β̂trial can be substituted along with w∗ ,             the bandwidth-delay product (BDP) rule for 1500 B packets
+and network parameters C and τ , in the left-hand side of                   and the 250 ms RTT generally used for buffer sizing [11].
+inequality (2) to obtain a function f (qth ). Here, w∗ is the               Since RTT is an uncontrollable network parameter, and large
+mean of cs , C is per-flow capacity of the output link, and τ               RTTs are known to be detrimental to network performance,
+is the measured minimum RTT averaged across flows, over                     we use RTT as a primary variable factor. We vary the end-to-
+the same trace. For the regime w∗ ≥ Cτ , f (qth ) takes the                 end RTT between the hosts from 30 to 300 ms, in 30 ms steps,
+form qth β̂trial Cτ κqth +1 with the constant κ = 0.9, as in [13].          by configuring the propagation delay of the access links.
+The required threshold is then the smallest integer qth that
+                                                                               Among the senders, 55 run a file-transfer application and
+satisfies f (qth ) ≤ π/2, found by an upward search from a
+                                                                            transfer successive files with Pareto sizes of mean 45 MB
+heuristic floor of 5, bounded by the buffer size B.
+                                                                            (shape 50, scale 44.1 MB), separated by exponentially dis-
+   At deployment, the traffic composition could be dynamic,
+                                                                            tributed time gaps (mean 3.5 s). These file transfers emulate
+and the MD behaviour of the TCP could itself depend on the
+                                                                            long-lived TCP flows. Of the remaining, 5 run User Datagram
+dropping/marking threshold adopted by the packet-forwarding
+                                                                            Protocol (UDP) with a constant-bit-rate of 2 Mbps, which
+device. Thereby, qth is computed periodically rather than once.
+                                                                            emulate unresponsive traffic; and 5 run repeated short TCP
+At time t0 , the router/switch discards the first Tw seconds of
+                                                                            flows with Pareto sizes of mean 12.5 KB (shape 50, scale
+cs as the start-up transient, computes the first qth from the
+                                                                            12.25 KB) and exponential start gaps (mean 75 ms) emulating
+rest, and then enables threshold-based dropping or marking at
+                                                                            a web-like churn that arrives and departs before the congestion
+qth . Thereafter, every T seconds, β̂trial and qth are recomputed
+                                                                            feedback takes effect. Recall that fluid model (1) does not
+from the last H seconds of cs recorded under the deployed
+                                                                            describe such traffic; for a realistic setting, we choose the mix
+queue policy. The proposed pipeline fits Software-Defined
+                                                                            so that the bottleneck is never driven by one kind of sender.
+Networking (SDN) architectures, where the ESN and the qth
+computation run in the controller. The controller pushes each                  The short flows use Cubic (ns3::TcpCubic), which is
+updated qth to the data plane through an OpenFlow meter or                  the default TCP in Linux and Windows OS.
+a P4 (Programming Protocol-independent Packet Processors)                      To evaluate the proposed AQM with TCP flows whose MD
+register, without interrupting packet forwarding. The data                  behaviour varies over time, the long-lived flows use Data
+plane only drops/marks packets at qth .                                     Center TCP (DCTCP) [21] (ns3::TcpDctcp). DCTCP
+                                                                            uses Explicit Congestion Notification (ECN) to infer incipient
+               IV. P ERFORMANCE E VALUATION                                 congestion in the network. It maintains αD , a running estimate
+   We evaluate the performance of the proposed reservoir                    of the fraction of received acknowledgements carrying ECN
+computing-based AQM through packet-level simulations con-                   marks, and reduces its cwnd by the factor 1 − αD /2, so that
+ducted in ns-3.43 [20]. We consider a single-bottleneck dumb-               a heavily-marked flow reduces sharply compared to a lightly
+bell topology where 65 sender-receiver pairs share a 100 Mbps               marked one. Hence, the MD parameter, β = αD /2, varies
+link. Each sender uses a 2 Mbps access link, so the offered                 with the congestion the sender currently encounters.
+130 Mbps exceeds bottleneck capacity, emulating congestion.                    Each simulation lasts 1000 s. To emulate abrupt changes in
+The bottleneck link carries 2 ms one-way delay, and the                     traffic, the rate of each UDP source and of its access link rises
+preceding router/switch has a 2084-packet buffer, sized by                  from 2 Mbps to a value between 4 and 10 Mbps in two or three
+                                                                                                                                                    User-oriented       System-oriented
+        Per-flow throughput (Mbps)
+
+
+
+
+                                                                                            Per-flow goodput (Mbps)
+                                     1.4                                                                                                                                                           100
+
+
+
+
+                                                                                                                                                                          Link utilisation (%)
+                                                                                                                      1.3
+                                     1.3
+                                                                                                                      1.2                                                                                   95
+                                     1.2
+                                                                                                                      1.1
+                                     1.1                                                                                                                                                                    90
+                                                                                                                        1
+                                      1
+                                                                                                                                                                                                            85
+            30                                       120        210          300                                            30        120         210          300                                                                               30       120        210          300
+ Higher is better                                       RTT (ms)                                                                         RTT (ms)                                                                                                            RTT (ms)
+                                                                                                                                                                                                                                                                   Lower is better
+  End-to-end latency (ms)
+
+
+
+
+                                                                                       Queue delay (log, ms)
+                                     500                                                                                                                                                                           8
+                                                                                                                      102
+
+
+
+
+                                                                                                                                                                                                 Packet loss (%)
+                                     400
+                                                                                                                                                                                                                   6
+                                     300                                                                              101
+                                     200                                                                                                                                                                           4
+
+                                     100                                                                              100                                                                                          2
+                                           30        120        210          300                                            30        120         210          300                                                                               30       120        210          300
+                                                        RTT (ms)                                                                         RTT (ms)                                                                                                            RTT (ms)
+
+
+                                                Throughput (UO)                                                                      Throughput (UO)
+
+
+
+
+                                                                                                                                                                                                                   Enclosed area (unit radius)
+                                                                                                                                                                                                                                                 2.5
+                                                                   1.0                                                                                  1.0
+ Low packet                                                              Low latency                           Low packet                                     Low latency                                                                         2
+  loss (SO)                                                                 (UO)                                loss (SO)                                        (UO)
+                                                                                                                                                                                                                                                 1.5
+
+                                                                                                                                                                                                                                                  1
+
+    Utilisation                                                          Goodput                                      Utilisation                             Goodput                                                                            0.5
+       (SO)                                                               (UO)                                           (SO)                                  (UO)
+                                                                                                                                                                                                                                                  0
+                                                                                                                                                                                                                                                            30              300
+                                                   Low queue                                                                            Low queue
+                                                   delay (SO)                                                                           delay (SO)                                                                                                               RTT (ms)
+
+                                           (a) Kiviat Chart, RTT = 30 ms                                                       (b) Kiviat Chart, RTT = 300 ms                                                                                          (c) Enclosed areas
+                                                   DropTail                  ARED                                                   CoDel                      DCTCP-K                                                                                 Proposed AQM
+Fig. 3. Performance of the proposed AQM compared with DropTail, ARED, CoDel and DCTCP-K. The top rows present individual metrics, where the dotted
+rule separates HB metrics (above) from LB ones (below), and the dashed rule separates user-oriented metrics (left) from system-oriented ones (right). The
+bottom row shows Kiviat charts at (a) 30 ms and (b) 300 ms, and (c) their enclosed areas. The Kiviat metrics are normalised to the best policy at each RTT,
+with the outer radius set to 1.
+
+
+surges of 100 to 300 s, placed at random times after 150 s and                                                                              spends in that queue. Packet loss is the fraction of packets
+at least 150 s apart. All policies and RTTs of a given random                                                                               discarded. These metrics are measured over 50–1000 s, after
+seed see the same surges. Firstly, Flow Completion Time                                                                                     the first qth is applied. The proposed AQM is compared with
+(FCT), an important user-oriented lower-better (LB) metric, is                                                                              the following policies:
+recorded for the completed long-lived file transfers. For a more                                                                              • DropTail, FIFO queueing with no active management,
+detailed evaluation, six metrics; three higher-better (HB) and                                                                                  which is the de facto policy in packet-forwarding devices.
+three LB are recorded. Throughput (HB), goodput (HB) and                                                                                        Packets are dropped when the 2084 pkt buffer is full.
+end-to-end latency (LB) are recorded at the receiving hosts and                                                                               • Adaptive RED (ARED) [22], available in Linux-based
+constitute user-oriented metrics. Throughput accounts for all                                                                                   routers, run as the ns-3.43 RedQueueDisc in adaptive
+packet transfers, headers included, and goodput accounts for                                                                                    mode at its default parameters, with the link rate and
+the application bytes delivered by the receiving socket. End-                                                                                   packet size set to those of simulated network.
+to-end latency spans transmission to ACK receipt and absorbs                                                                                  • CoDel, used in some third-party router firmware, run as
+propagation, queueing, and retransmission. Link utilisation                                                                                     the ns-3.43 CoDelQueueDisc at its RFC defaults [23].
+(HB), queue delay (LB) and packet loss (LB) are recorded                                                                                      • DCTCP-K, a fixed marking threshold of one-seventh of
+at the bottleneck queue and are system-oriented metrics. Link                                                                                   BDP at each RTT, as recommended for DCTCP [1].
+utilisation is obtained from the bytes transmitted onto the link.
+Queue delay is the ns-3 SojournTime, the time each packet                                                                                   ARED, CoDel, DCTCP-K and the proposed AQM mark
+                                                                                                                                            packets using ECN, while DropTail drops packets. Each policy
+is run with five seeds per RTT, and the metric curves show          the lowest queue delay against DropTail, ARED, CoDel and
+the mean with whiskers at one standard deviation.                   DCTCP-K at similar throughput and link utilisation, and
+   Threshold adaptation: When deploying the proposed AQM,           adapts qth to abrupt changes in traffic. Unlike other learning-
+the first qth is computed under DropTail settings, before           based AQMs, the proposed framework is grounded in mathe-
+enabling ECN. The AQM updates qth every 50 s. The variation         matical understanding of TCP-AQM systems rather than com-
+in qth seen in simulations for three selected RTTs for one seed     pletely relying on learned network attributes. Further, since
+is shown in Fig. 2a. Since DCTCP responds differently to loss       the ESN is trained offline on synthetic data and yet provides
+and ECN, this initial threshold differs from the value reached      appropriate estimates, the proposed scheme is implementation-
+after a few updates. The settled value is larger at a larger        friendly. Benchmarking against learning-based AQMs, such as
+RTT. Unlike ARED and DCTCP-K, whose queue thresholds                ACC [7], PET [8] and HAECN [9], remains future work.
+are fixed, the proposed AQM lowers qth during a strong UDP
+                                                                                                  R EFERENCES
+surge and restores it afterwards, most visibly at 30 ms.
+   User-oriented performance: The recorded FCT for all the           [1] M. Alizadeh et al., “Data center TCP (DCTCP),” in Proc. ACM
+                                                                         SIGCOMM, 2010, pp. 63–74.
+policies is shown in Fig. 2b. Our AQM, ARED and DCTCP-               [2] A. McFillin, “Bufferbloat may be solved, but it’s not over yet,” APNIC
+K record nearly the same FCT. As DropTail cannot mark,                   Blog, Jan. 2020.
+senders must retransmit packets, so DropTail records the             [3] J. Gettys and K. Nichols, “Bufferbloat: dark buffers in the internet,”
+                                                                         Commun. ACM, vol. 55, no. 1, pp. 57–65, 2012.
+highest FCT. The throughput and goodput of the proposed              [4] K. Nichols and V. Jacobson, “Controlling queue delay,” Commun. ACM,
+AQM are similar to those of ARED and DCTCP-K, and higher                 vol. 55, no. 7, pp. 42–50, 2012.
+than those of CoDel, which shows the largest seed-to-seed            [5] R. Pan, P. Natarajan, F. Baker, and G. White, “Proportional integral
+                                                                         controller enhanced (PIE): A lightweight control scheme to address the
+standard deviation in both (Fig. 3). DropTail achieves the               bufferbloat problem,” IETF, Tech. Rep. RFC 8033, Mar. 2017.
+lowest throughput and goodput across RTTs. The proposed              [6] M. P. Toopchinezhad and M. Ahmadi, “Machine learning approaches for
+AQM has the lowest end-to-end latency at all RTTs.                       active queue management: A survey, taxonomy, and future directions,”
+                                                                         Comput. Netw., vol. 262, 2025, Art. no. 111174.
+   System-oriented performance: Our AQM holds the lowest             [7] S. Yan et al., “ACC: Automatic ECN tuning for high-speed datacenter
+mean queue delay across the range of RTTs (Fig. 3). It                   networks,” in Proc. ACM SIGCOMM, 2021, pp. 384–397.
+maintains the shortest queue as its marking threshold is             [8] K. Cheng, T. Wang, X. Du, S. Du, and H. Cai, “PET: Multi-agent
+                                                                         independent PPO-based automatic ECN tuning for high-speed data
+computed from the estimated MD parameter, rather than                    center networks,” arXiv:2405.11956, 2024.
+set from the RTT alone or tuned around a fixed setpoint.             [9] J. Hu et al., “HAECN: Hierarchical automatic ECN tuning with ultra-low
+Notably, maintaining such a small queue does not impact link             overhead in datacenter networks,” in Proc. ICA3PP, 2023, pp. 324–343.
+                                                                    [10] G. Raina, D. Towsley, and D. Wischik, “Part II: Control theory for
+utilisation, which is similar for our AQM, ARED and DCTCP-               buffer sizing,” ACM SIGCOMM Comput. Commun. Rev., vol. 35, no. 3,
+K across RTTs, whereas DropTail utilises the link least. The             pp. 79–82, 2005.
+packet loss of the proposed AQM is slightly higher than that of     [11] G. Raina and D. Wischik, “Buffer sizes for large multiplexers: TCP
+                                                                         queueing theory and instability analysis,” in Proc. NGI, 2005, pp. 173–
+ARED, CoDel and DCTCP-K at most RTTs. This additional                    180.
+loss is of the UDP and short Cubic flows, which do not respond      [12] H. Zhang, C. V. Hollot, D. Towsley, and V. Misra, “A self-tuning struc-
+to marking, whereas the DCTCP flows were observed to have                ture for adaptation in TCP/AQM networks,” in Proc. IEEE GLOBECOM,
+                                                                         2003, pp. 3641–3646.
+negligible loss. Hence, the lower queue delay of our AQM            [13] S. Bhunia, S. Gond, S. Manjunath, and P. Rajan, “A mechanism for
+comes with only a slight increase in packet loss.                        TCP-aware adaptive management of queues in internet routers,” in Proc.
+   Overall performance: Kiviat charts plotted using normalised           COMSNETS, 2026, pp. 409–415.
+                                                                    [14] S. Manjunath and G. Raina, “Stability and performance of compound
+metrics, for the smallest and largest RTT considered, are                TCP with a proportional integral queue policy,” IEEE Trans. Control
+presented in Figs. 3(a,b). Although the proposed AQM appears             Syst. Technol., vol. 27, no. 5, pp. 2139–2155, 2019.
+to exhibit a marginal deficit in system-oriented performance        [15] C. V. Hollot and Y. Chait, “Nonlinear stability analysis for a class of
+                                                                         TCP/AQM networks,” in Proc. IEEE CDC, 2001, pp. 2309–2314.
+at small RTT, owing to slightly higher packet loss, its relative    [16] Z.-M. Zhai, M. Moradi, B. Glaz, M. Haile, and Y.-C. Lai, “Machine-
+performance improves as RTT increases. This is particularly              learning parameter tracking with partial state observation,” Phys. Rev.
+noteworthy given the detrimental effects of large RTTs on                Res., vol. 6, no. 1, 2024, Art. no. 013196.
+                                                                    [17] H. Jaeger, “The ‘echo state’ approach to analysing and training recurrent
+network performance. The proposed AQM encloses the largest               neural networks,” GMD, Tech. Rep. 148, 2001.
+Kiviat area at both RTTs (Fig. 3(c)), indicating the best overall   [18] K. Tan, J. Song, Q. Zhang, and M. Sridharan, “A compound TCP
+performance across the six metrics.                                      approach for high-speed and long distance networks,” in Proc. IEEE
+                                                                         INFOCOM, 2006, pp. 1–12.
+                                                                    [19] F. Takens, “Detecting strange attractors in turbulence,” in Dynamical
+                       V. C ONCLUSION                                    Systems and Turbulence. Springer, 1981, pp. 366–381.
+   This paper outlines the construction, training and imple-        [20] G. F. Riley and T. R. Henderson, “The ns-3 network simulator,” in
+                                                                         Modeling and Tools for Network Simulation. Springer, 2010, pp. 15–34.
+mentation of an Echo State Network that can estimate the            [21] S. Bensley, D. Thaler, P. Balasubramanian, L. Eggert, and G. Judd, “Data
+multiplicative-decrease parameter β, which is a transport-layer          center TCP (DCTCP): TCP congestion control for data centers,” IETF,
+parameter set in the end hosts, from congestion window esti-             Tech. Rep. RFC 8257, Oct. 2017.
+                                                                    [22] S. Floyd, R. Gummadi, and S. Shenker, “Adaptive RED: An algorithm
+mates obtained at the router/switch. The estimate is then used           for increasing the robustness of RED’s active queue management,” ICSI,
+to periodically compute a threshold qth for dropping/marking             Tech. Rep., 2001.
+packets in the queue of a network device. With this, we arrive      [23] K. Nichols, V. Jacobson, A. McGregor, and J. Iyengar, “Controlled delay
+                                                                         active queue management,” IETF, Tech. Rep. RFC 8289, Jan. 2018.
+at an adaptive queue management mechanism which achieves
+

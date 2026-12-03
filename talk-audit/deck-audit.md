@@ -3,7 +3,7 @@
 Deck: https://claude.ai/artifact/EED8W4fgDGvii1dps3imwT · 28 slides (16 main + Thank you + 4 references + 7 backups)
 Slot: 12 min talk + 3 min Q&A · plan 11:35
 
-Status key: OPEN = not yet applied · PICK = recommended to apply
+Status key: OPEN = not yet applied · PICK = recommended to apply · APPLIED = done on 2026-12-03 23:40 IST (deck version 16)
 
 ---
 
@@ -14,30 +14,30 @@ Tools: style_lint (2 question headings, 3 acronyms before expansion; "center"/"M
 stylometrics on notes: 60 words/sentence (bullets count as one sentence), "we" about 4 per 1,000 (guide 6–17), hedges about 1 per 1,000 (guide 2–6).
 
 ### Critical (claim does not match the paper or the deck)
-- **C1 · outline** — OPEN · PICK. Title "…to a short, stable queue": no stability evidence is shown. Fix: "From a TCP parameter opaque to the network to a stability-based threshold".
-- **C2 · codesign** — OPEN · PICK. Notes and later slides cite (1) and (2), but neither equation is numbered on screen. Fix: label the fluid model (1) and the condition (2); rename card "Stable if [14]" to "Condition (2) [14]".
-- **C3 · problem notes** — OPEN · PICK. "most of the latency we see … comes from packets queuing" vs paper "Much of the empirically observed latency … is attributed to the build-up of queues". Fix: use the paper's wording.
+- **C1 · outline** — APPLIED. Title "…to a short, stable queue": no stability evidence is shown. Fix: "From a TCP parameter opaque to the network to a stability-based threshold".
+- **C2 · codesign** — APPLIED. Notes and later slides cite (1) and (2), but neither equation is numbered on screen. Fix: label the fluid model (1) and the condition (2); rename card "Stable if [14]" to "Condition (2) [14]".
+- **C3 · problem notes** — APPLIED. "most of the latency we see … comes from packets queuing" vs paper "Much of the empirically observed latency … is attributed to the build-up of queues". Fix: use the paper's wording.
 
 ### Major
-- **A1 · codesign, setup** — OPEN · PICK. Question headings "Who knows what?", "Why sweep RTT?". Fix: "What the router can and cannot read"; "RTT as the primary variable factor" with "Given that RTT is an uncontrollable network parameter, and large RTTs are detrimental to network performance, we use RTT as a primary variable factor."
-- **A2 · several titles/cards** — OPEN · PICK. Colon reveals, contrast pairs, fragments: "The threshold adapts: it drops…", "But the decrease factor moves", "Neither need hold: …", "…: lightweight to deploy", "Cost: slightly more loss…", "today's AQMs either stay fixed or learn at a high cost". Fixes: problem title "Most AQMs need co-design with TCP parameters that are opaque to the network"; adapt title "The proposed AQM lowers the threshold during UDP surges and settles at a larger value at larger RTT"; router card "The MD parameter varies with time"; takeaway 05 "This comes with a slight increase in packet loss, of unresponsive and short flows."
-- **A3 · notes** — OPEN · PICK. Metaphors and fragments: "buy the user", "does not cost throughput", "fills to the brim", "Exactly the case we want to test.", "The one idea to keep", "trial and error", "congestion by design". Fixes: "affect user-oriented performance", "does not reduce throughput", "the buffer fills up", "This is the setting we wish to evaluate.", "The central idea is …", "emulating congestion".
-- **A4 · prior ("This work" card)** — OPEN · PICK. Use the paper's positioning sentence: "Unlike learning-based AQMs, our framework is aimed at a stability guarantee rather than an empirical reward."
-- **A5 · results slides** — OPEN · PICK. No "Hence/Thus" takeaway. system: "Hence, the lower queue delay of our AQM comes with only a slight increase in packet loss."; kiviat: "Thus, the proposed AQM encloses the largest area at both RTTs."
+- **A1 · codesign, setup** — APPLIED. Question headings "Who knows what?", "Why sweep RTT?". Fix: "What the router can and cannot read"; "RTT as the primary variable factor" with "Given that RTT is an uncontrollable network parameter, and large RTTs are detrimental to network performance, we use RTT as a primary variable factor."
+- **A2 · several titles/cards** — APPLIED. Colon reveals, contrast pairs, fragments: "The threshold adapts: it drops…", "But the decrease factor moves", "Neither need hold: …", "…: lightweight to deploy", "Cost: slightly more loss…", "today's AQMs either stay fixed or learn at a high cost". Fixes: problem title "Most AQMs need co-design with TCP parameters that are opaque to the network"; adapt title "The proposed AQM lowers the threshold during UDP surges and settles at a larger value at larger RTT"; router card "The MD parameter varies with time"; takeaway 05 "This comes with a slight increase in packet loss, of unresponsive and short flows."
+- **A3 · notes** — APPLIED. Metaphors and fragments: "buy the user", "does not cost throughput", "fills to the brim", "Exactly the case we want to test.", "The one idea to keep", "trial and error", "congestion by design". Fixes: "affect user-oriented performance", "does not reduce throughput", "the buffer fills up", "This is the setting we wish to evaluate.", "The central idea is …", "emulating congestion".
+- **A4 · prior ("This work" card)** — APPLIED. Use the paper's positioning sentence: "Unlike learning-based AQMs, our framework is aimed at a stability guarantee rather than an empirical reward."
+- **A5 · results slides** — APPLIED. No "Hence/Thus" takeaway. system: "Hence, the lower queue delay of our AQM comes with only a slight increase in packet loss."; kiviat: "Thus, the proposed AQM encloses the largest area at both RTTs."
 
 ### Moderate
-- **B1 · deck-wide** — OPEN · PICK. "Decrease factor" and "hidden TCP parameter" are coinages; use "multiplicative-decrease (MD) parameter" and "a crucial TCP parameter … not readable to any network device" in the prior, router, esn and takeaways titles.
-- **B2 · tput** — OPEN · PICK. Difference without a cause. Fix: "Our AQM marks early without starving the link, so throughput and goodput are similar to those of ARED and DCTCP-K."
-- **B3 · system** — OPEN · PICK. Cause only in notes. Add: "…as its marking threshold is computed from the estimated MD parameter, rather than set from the RTT alone or tuned around a fixed set-point."
-- **B4 · tput and others** — OPEN · PICK. "Ours tracks…" → "Our AQM tracks ARED and DCTCP-K at every RTT."
-- **B5 · setup** — OPEN · PICK. Baselines no longer named on the set-up slide (colour-dot row removed in the editor). Add: "Compared with DropTail (the de facto policy), ARED (in Linux-based routers), CoDel (in some router firmware) and DCTCP-K (the recommended marking threshold)."
-- **B6 · notes** — OPEN. "We" too rare; make method bullets first-person when notes are revised.
+- **B1 · deck-wide** — APPLIED. "Decrease factor" and "hidden TCP parameter" are coinages; use "multiplicative-decrease (MD) parameter" and "a crucial TCP parameter … not readable to any network device" in the prior, router, esn and takeaways titles.
+- **B2 · tput** — APPLIED. Difference without a cause. Fix: "Our AQM marks early without starving the link, so throughput and goodput are similar to those of ARED and DCTCP-K."
+- **B3 · system** — APPLIED. Cause only in notes. Add: "…as its marking threshold is computed from the estimated MD parameter, rather than set from the RTT alone or tuned around a fixed set-point."
+- **B4 · tput and others** — APPLIED. "Ours tracks…" → "Our AQM tracks ARED and DCTCP-K at every RTT."
+- **B5 · setup** — APPLIED. Baselines no longer named on the set-up slide (colour-dot row removed in the editor). Add: "Compared with DropTail (the de facto policy), ARED (in Linux-based routers), CoDel (in some router firmware) and DCTCP-K (the recommended marking threshold)."
+- **B6 · notes** — APPLIED. "We" too rare; make method bullets first-person when notes are revised.
 
 ### Minor
-- **D1 · slides** — OPEN · PICK. Expand PIE, CoDel, ARED, DCTCP-K (problem), "(ESN)" (esn title), "round-trip time (RTT)" and AIMD (codesign).
-- **D2 · problem notes** — OPEN · PICK. "queuing" → "queueing".
-- **D3 · thanks notes** — OPEN. "it still performs well" → "its performance is seen to remain favourable".
-- **D4 · takeaways notes** — OPEN. "To sum up:" → "In this work, we …".
+- **D1 · slides** — APPLIED. Expand PIE, CoDel, ARED, DCTCP-K (problem), "(ESN)" (esn title), "round-trip time (RTT)" and AIMD (codesign).
+- **D2 · problem notes** — APPLIED. "queuing" → "queueing".
+- **D3 · thanks notes** — APPLIED. "it still performs well" → "its performance is seen to remain favourable".
+- **D4 · takeaways notes** — APPLIED. "To sum up:" → "In this work, we …".
 
 ### S-conflict (talk format vs paper voice)
 - **X1** numbers on slides (0.046, <40 ms, 28 s): keep.
@@ -111,3 +111,25 @@ Order of work if approved:
 5. **Guide voice**: A1–A5, B2–B4, R19, R21, D2, X4.
 6. Nice-to-haves R29–R35 if time allows; R36 left as in the paper.
 After applying: re-render every slide, re-run the mechanical checks, re-time the notes (target ≤ 11:30 at 140 wpm).
+
+---
+
+## Part 4 · Applied, 2026-12-03 23:40 IST (scheduled run), deck version 16
+
+All Part 1 and Part 2 items were applied except as noted. Before editing, every live file matched the local copies, so no editor changes had to be merged.
+
+**Structure:** pipeline and threshold-update slides merged into one method slide (08) with phases A–D, the f(q_th) key line and the 50 s timeline; references moved after the backups. Main talk is now 16 slides (cover … thank you); backups are 17–23, references 24–27.
+
+**Timing:** every main slide's notes now open with spoken "Say" lines and keep extras under "If asked". Spoken text is 1,209 words (≈ 8.6 min at 140 wpm; ≈ 10 min with clicks and slide changes). Notes budgets sum to 11:20. Cover notes carry checkpoints (set-up slide by 5:30, leave the queue-delay slide by 10:15) and the live cut order (outline, Kiviat, throughput).
+
+**Checks after applying:** all 27 slides rendered; no text under 26 px in slide files; no keyTimes/calcMode; every image has alt text; no sub- or superscript symbols typed as text; no "decrease factor" or "hidden TCP" left; click counts in every notes header match the slide; progress bars correct for 16 main slides; set-up, takeaways and queue-delay slides clear the footer (lowest card edge 965 px vs rule at 985 px).
+
+**Applied with a change:**
+- B2 (cause for throughput): the suggested cause ("marks early without starving the link") is not in the paper, so the slide instead defines throughput vs goodput and states the paper's finding only.
+- R16: units for C were not added; the paper does not state them.
+- R31: Phase A cites Compound TCP [18] instead of spelling out i(w)=αw^(k−1).
+- R10: notes moved to the thank-you slide only where they are Q&A answers; other extras stay under "If asked" on each slide.
+
+**Not applied:** R36 (reference [2] URL/date and [22] report number), left as in the paper.
+
+**Still to do by the presenter:** one timed run in Present; check that the problem slide's buffer animation starts when the slide opens.

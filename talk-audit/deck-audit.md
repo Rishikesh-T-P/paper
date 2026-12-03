@@ -133,3 +133,13 @@ All Part 1 and Part 2 items were applied except as noted. Before editing, every 
 **Not applied:** R36 (reference [2] URL/date and [22] report number), left as in the paper.
 
 **Still to do by the presenter:** one timed run in Present; check that the problem slide's buffer animation starts when the slide opens.
+
+---
+
+## Part 5 · Declutter pass, 2026-12-03 (deck version 19)
+
+At the user's request ("too crowded… minimalistic yet aesthetic… finish in 12 min"):
+- Split: problem → "queues" (buffer pictures only) + "existing AQMs" (three lines, gap on click); co-design → "model" (fluid model (1), i(w)/d(w), threshold rule) + "condition (2)" (large, read/not-readable row on click); method → "pipeline" (four phase cards) + "threshold updates" (rule + timeline).
+- Simplified: router (duplicate sentence removed), ESN (three short lines; state update (5) moved to backup 21 beside the readout), set-up (plain lines, no card boxes), queue delay (one takeaway line, one-line trade-off on click), takeaways (one column of five lines; "Next" and [13] moved to the thank-you slide).
+- 19 main slides; notes budgets sum to 11:20; spoken text 1,212 words ≈ 8.7 min. Backups are now slides 20–26, references 27–30; all slide-number references in notes updated. Checkpoints: set-up slide (12) by 6:20; leave queue-delay slide (16) by 10:10.
+- Checks: all slides fit above the footer; no text under 26 px; click counts and progress bars match; no symbols typed as text.

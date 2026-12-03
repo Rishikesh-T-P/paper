@@ -202,3 +202,29 @@ All of F1–F19 (Part 6) applied, plus a pass over every slide asking for **bigg
   - System: three equal plots.
 - Takeaways: Scope and Next are bullets. "Next" (benchmark against ACC, PET, HAECN [7]–[9]) moved here from the thank-you slide.
 - Checks: 0 issues. Budget 11:15; spoken ≈1,273 words ≈ 9.1 min.
+
+## Part 9 — Redundancy and flow pass (deck v27, scheduled run)
+
+Decisions:
+- **Old slide 5 (earlier mechanism [13]) dropped from the main talk.** Its two points repeated other slides: the time-varying MD parameter is on the router slide, and the [13] contrast is in the comparison backup. One line on [13] now sits in the gap card of the problem slide, so the earlier work is still credited. This saves 0:40.
+- **ESN and pipeline overlap removed.**
+  - The ESN slide no longer repeats Little's law, which is on the router slide. It now explains the inside of the ESN: input window → reservoir state update (5), which keeps part of the old state and adds a tanh response to the new input (a memory of recent samples) → linear readout (7), the only trained part, fitted by ridge regression (6).
+  - Click 1 gives the reason for training only the readout (closed form, no back-propagation, modest corpus, little risk of overfitting). Click 2 gives the MAE of 0.046 and the under-40 ms estimate time.
+  - The pipeline slide no longer restates Little's law. It carries the training cost (28 s) and the 50 s update.
+
+Other repeats removed:
+- Adaptation slide: no longer restates "every 50 s".
+- System slide: the line under the plots no longer repeats "Shortest queue" from the title.
+- Router slide: Little's law is stated once, in maths, instead of in words as well.
+
+Flow:
+- Every main slide's notes end with a spoken bridge sentence and the next slide's title.
+- Slide-number references in the notes are replaced by slide titles.
+- The cover checkpoints are rewritten for the new order.
+
+Mechanical:
+- 18 main slides; progress bars recomputed.
+- Checks: 0 issues. Budget 10:40; spoken ≈1,381 words ≈ 9.9 min.
+
+Left untouched:
+- The pipeline slide's eyebrow carries a manual drag from the editor (translate 175 px, −121 px), which lifts it above the title. Reported to the user, not reverted.

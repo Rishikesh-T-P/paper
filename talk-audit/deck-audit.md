@@ -190,3 +190,15 @@ All of F1–F19 (Part 6) applied, plus a pass over every slide asking for **bigg
 - Text cut to key terms on most slides, and pipeline cards, threshold equations and the takeaway lines were enlarged to fill the empty space.
 - The router slide gets a Little’s-law column (eq. for average cwnd, key row: Λ(t), T_B = 2.1 s, τ̄(t), N) and an "MD parameter varies" card [16].
 - Mechanical checks: no text under 26 px, no typed sub/superscripts, click counts match the notes, every slide clears the footer. Budget 11:10; spoken ≈1,216 words ≈ 8.7 min.
+
+## Part 8 — User review fixes (deck v23)
+
+- Slide 5 (prior): rebuilt as a side-by-side visual, [13] vs this work: what the router needs (each host's cwnd vs aggregate traffic) and the MD parameter (fixed line vs time-varying, re-estimated every 50 s). One click.
+- Slide 6 (model): de-cluttered. Eq. (1) is shown large, a cwnd sawtooth illustrates AI and the MD cut by βw, the threshold rule sits on the right, and the Compound TCP forms moved to the notes.
+- Slide 9 (ESN): now shows how β̂ is obtained in five steps: router data (Λ, τ̄, N) → Little's law (8) c_s → window (3) → reservoir (5) → linear readout (7) β̂(t). State update (5) and readout (7) are shown, and the accuracy stats remain on the click.
+- Slides 14–16: one-line titles, larger plots, short 26 px lines.
+  - Throughput: two equal plots.
+  - Latency: two plots at equal area and scale, with the legend at the side.
+  - System: three equal plots.
+- Takeaways: Scope and Next are bullets. "Next" (benchmark against ACC, PET, HAECN [7]–[9]) moved here from the thank-you slide.
+- Checks: 0 issues. Budget 11:15; spoken ≈1,273 words ≈ 9.1 min.

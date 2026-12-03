@@ -48,6 +48,66 @@ stylometrics on notes: 60 words/sentence (bullets count as one sentence), "we" a
 
 ---
 
-## Part 2 · Role-play audit (guide-ppt §13), one agent per role
+## Part 2 · Role-play audit (guide-ppt §13), one agent per role, 2026-12-03
 
-(added below once the role agents report)
+Seven read-only agents each walked all 28 slides (rendered images, HTML, notes, paper): Speaker, Senior professor, IEEE reviewer,
+Research student, Normal audience, Supervisor, Session chair. Full reports: `roles/01…07-*.md`.
+Below, duplicates are merged; "raised by" lists the roles (Sp, Pr, Rv, St, Au, Su, Ch). ✓ = verified by me against the files or paper.
+
+### Must fix
+- **R1 · router** ✓ · dark card ends at y=1005, over the footer rule; page number "06" hidden. Fix: shorten card text by one line or lift the card. (Sp, Pr, Rv, Au, Su, Ch)
+- **R2 · latency** ✓ · FCT plot: top of "·10²" clipped so it reads "·10⁴"; stray ")" at left. Fix: re-crop from the paper with more top margin. (Sp, Pr, Rv, St, Au, Su, Ch)
+- **R3 · esn** ✓ · caption "Random, frozen reservoir; only the readout is trained" collides with "On 100 unseen synthetic segments". Fix: one-line caption "Frozen random reservoir; only the readout is trained" and more space. (all seven)
+- **R4 · cover notes** ✓ · header still says "Slot: 9 min talk + 3 min Q&A". Fix: "12 min talk + 3 min Q&A". (Sp, Pr, Rv, Au, Su, Ch)
+- **R5 · b1-table notes** ✓ · "staged sweep scored by MAE on the test corpus": "on the test corpus" is not in the paper and implies test-set tuning. Fix: delete it. (Rv, Su)
+- **R6 · esn title** · MAE measured on synthetic fluid-model traces only; title reads as a network result (agrees C-level). Fix: "…with a mean absolute error of 0.046 on unseen fluid-model traces, in under 40 ms". (Pr, Rv, Su)
+- **R7 · takeaways** · no slide states the scope: stability guarantee holds for long-lived AIMD flows; estimation error is on synthetic traces; results are one ns-3 dumbbell. Fix: extend 05 or add a footer line with both limits; 04 → "In ns-3, against four policies: …". (Rv, Su)
+- **R8 · system** · "Slightly higher loss" has no comparator; at 30 ms ours is above every policy. Fix: paper's wording "slightly higher than that of ARED, CoDel and DCTCP-K at most RTTs"; notes admit the gap is largest at 30 ms. (Rv, Au, Pr)
+- **R9 · adapt title** · "drops during UDP surges" (plural) but a clear dip appears only in the 9 Mbps surge; "drops" also reads as packet dropping. Fix: "The threshold falls during a strong UDP surge and settles higher at larger RTT" (merges with A2). (Rv)
+- **R10 · timing** · Chair and Speaker estimate the talk as written at about 15 min (notes ≈ 2,700 words); budget says 11:35. Worst: threshold 2.6×, setup 2.1×, pipeline 1.9×. Fix: (a) merge pipeline + threshold, keeping one slide of method (−1:00); (b) mark a ~80–100-word "Say" core per slide and move Technical/Tip/Expert hook lines to the thanks notes (−1:15); (c) live cuts outline → Kiviat → throughput; (d) checkpoints in cover notes: leave method by 5:30, leave the queue-delay slide by 10:15. (Ch, Sp, Au, Pr)
+- **R11 · pipeline/threshold notes** ✓ · both end "Link → Does it work in a realistic network?"; pipeline clicks C/D repeat the threshold slide. Resolved by R10(a); otherwise link → "How is the threshold updated?". (Sp, Ch, Su)
+- **R12 · setup click note** ✓ · notes say "Click: RTT is varied … 30 ms steps", card says "The network cannot control RTT…". Fix: match the note to the card (with A1). (Sp)
+- **R13 · legends** · the cropped legend strip is ≈18 px, unreadable from the front row (tput, latency, system, kiviat). Fix: one HTML legend at ≥ 26 px in the paper's colours, reused on all four. (Pr, Au)
+
+### Should fix
+- **R14 · threshold (or merged slide)** · κ = 0.9 has no source; β̂_trial, w*, regime w* ≥ Cτ undefined; τ here is the *minimum* RTT averaged across flows, unlike "average RTT" on codesign. Fix: "κ = 0.9, as in [13]"; key line "β̂_trial: time-mean ESN estimate · w*: mean of c_s · τ: measured minimum RTT averaged across flows". (Pr, Rv, St, Su, Au)
+- **R15 · router** · Λ(t), τ̄(t), T_B, α_D undefined on the slide; the effective parameter β̄ (paper's term for what the ESN estimates) never appears. Fix: key line "Λ: data-packet arrival rate over the last T_B s · τ̄: mean RTT · α_D: fraction of ECN-marked ACKs"; "…learn an effective value β̄ [16]". (St, Su, Rv)
+- **R16 · codesign** · title "drop threshold" vs card "Threshold policy" vs q_th; i(w) shown with less detail than d(w). Fix: "…the dropping/marking threshold…"; card "Threshold-based queue policy [14]"; "i(w), d(w): AI and MD functions" with d(w)=βw; units "C: per-flow capacity (pkts/s)". Cite [15] beside [10]. (Rv, Su, Pr)
+- **R17 · prior** · "Neither need hold" goes beyond the paper, which argues only (ii); (i) also reads as contradicting slide 06. Fix: "(i) the network can estimate each host's congestion window; (ii) TCP parameters stay fixed over time, which need not hold when senders adapt their congestion response to network feedback." (Rv, Su, Au)
+- **R18 · esn** · equations heavy for one minute; tanh, **1**, **I**, ridge undefined; "< 0.001 change, 5 seeds" unclear; uses "synthetic segments" before the corpus is introduced. Fix: move the readout equation to b2; "MAE change < 0.001 when the reservoir is redrawn (5 seeds)"; say "fluid-model test traces". (Pr, St, Au, Su)
+- **R19 · latency** · three curves overlap within ±1 std above 30 ms; right-column first bullet repeats the title. Fix: "Lowest mean latency at every RTT, close to ARED and DCTCP-K"; FCT "nearly the same as ARED and DCTCP-K" (paper); delete duplicate bullet; equal panel sizes. (Rv, Pr, Au, Su)
+- **R20 · setup** · scope and context missing before results: mix goes beyond fluid model (1); why DCTCP; ns-3 [20]; 30 ms steps; 2084 pkts from the BDP rule [11]. Fix: two short lines (with B5 baselines). (Su, St, Rv, Pr)
+- **R21 · adapt** · RTT lines (black/purple/brown) can be read as policy colours; first on-screen line missing from notes. Fix: caption "all three lines are our AQM, at three RTTs"; open notes with the on-screen line. (Pr, Sp)
+- **R22 · kiviat** · UO/SO key is behind the click; "improves as RTT grows" rests on two points; spoke labels small. Fix: key visible on arrival; "improves from 30 to 300 ms"; notes explain normalisation. (Sp, Rv, Pr, Au)
+- **R23 · b4-dctcp title** · "still covers it" states an argument as a result. Fix: "…and why a model trained on Compound TCP is expected to cover it"; cite [18]. (Rv, Su)
+- **R24 · thanks notes** · backups cited by name, not slide number; 10 answers for 3 min. Fix: slide numbers (config 22, embed 23, DCTCP 24, workload 25, baselines 26, Fig. 1 27, compare 28); rank the top 4; add answers for "is 50 s fast enough?" (simulation sweep, Table I), "why a floor of 5?" (heuristic, paper), "how is β̂ checked in ns-3?" (it cannot be observed; evidence is performance), "is CoDel fairly configured?" (ns-3.43 RFC defaults; not investigated). (Sp, Ch, Rv)
+- **R25 · reference placement** · four reference slides sit between thanks and backups (5–11 presses to reach a backup). Fix: move references after the backups. (Ch)
+- **R26 · problem** · "mark" undefined before ECN; 179 words + animation in 0:50. Fix: "drop/mark (mark = set the ECN bit)"; trim notes; check in the real player that the 5 s buffer animation starts when the slide opens. (St, Sp, Ch)
+- **R27 · thanks slide** · no talk title on the slide body. Fix: small title line under "Thank you". (Ch)
+- **R28 · b6-baselines** · CoDel queue delay ≈ 70 ms vs its 5 ms target is unexplained. Fix: "as configured in ns-3.43 (RFC defaults); not investigated". (Rv)
+
+### Nice to have
+- **R29** cover notes: say-aloud ≈ 45 words; trim; router is an orange box, not ring. (Sp, Ch)
+- **R30** prior: "keeps re-estimating it every 50 s". (Pr)
+- **R31** pipeline Phase A: give the Compound TCP forms [18]; "drop values" → "discard values" (threshold, b2). (Su)
+- **R32** b1/b2: define γ, δ, D, Δt, 𝒰, k, x_i; training RTT U(1,2) s vs 30–300 ms — prepare an answer (mean-scaling); say "reason not in paper" where it isn't. (St, Pr, Au)
+- **R33** b7: shrink figure ~5 % off the footer rule. (Sp, Pr, Ch, Su)
+- **R34** b8 "Basis" row: add "(long-lived AIMD flows)". (Su)
+- **R35** tput: y-axes start at 1.0 Mbps; say so aloud. (Pr, Rv)
+- **R36** refs: [2] lacks URL/date and [22] no report number (same in the paper; leave unless the paper changes). (Rv)
+
+### Agreement with Part 1
+The role agents independently confirmed C1, C2, A1, A2, B1, B4, B5 and D1. No role disagreed with any Part 1 finding.
+
+---
+
+## Part 3 · Combined action plan (for approval)
+
+Order of work if approved:
+1. **Layout and figure defects**: R1, R2, R3, R13, R33.
+2. **Facts and scope**: C1, C2, C3, R4, R5, R6, R7, R8, R9, R17, R23, R28.
+3. **Timing**: R10 (merge pipeline + threshold; "Say" core in every note; cut list with checkpoints), R11, R12, R24, R25.
+4. **Definitions and terms**: B1, R14, R15, R16, R18, R20, R22, R26, D1, B5.
+5. **Guide voice**: A1–A5, B2–B4, R19, R21, D2, X4.
+6. Nice-to-haves R29–R35 if time allows; R36 left as in the paper.
+After applying: re-render every slide, re-run the mechanical checks, re-time the notes (target ≤ 11:30 at 140 wpm).

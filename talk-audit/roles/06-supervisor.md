@@ -1,0 +1,7 @@
+### Supervisor (role agent report, 2026-12-03)
+"The deck follows the paper closely. Where it slips, it claims a little more than we showed, or it names a symbol before saying what it is."
+
+Must: outline "stable queue" (C1); threshold: β̂_trial, w*, τ undefined and τ means minimum RTT here vs average RTT on codesign; b1 notes "on the test corpus" not in paper.
+Should: cover "9 min"; codesign i(w)/d(w) asymmetry and "drop threshold"/"Threshold policy" vs house terms; router Λ, τ̄, T_B undefined, card overflow; esn title generalises synthetic MAE, uses "synthetic segments" before the corpus is introduced; pipeline Link wrong; setup: restate that the mix goes beyond fluid model (1), say why DCTCP, name baselines; latency crop; takeaways 04 unscoped and 05 omits guarantee scope; b4 title states an argument as a result.
+Nice: prior "Neither need hold"; β̄ never named; esn seeds label; pipeline Phase A forms; "drop values" → "discard"; latency "on par with the best" vague; system negligible DCTCP loss not plotted; b1 forms; b2 "discarding"; b7 footer; b8 basis scope.
+Content rules: pass — stability motivation, proposed vs existing, evaluation slide, British spelling, no novelty claims. Fail — model symmetry (05), method before concepts (07), define where first used (06, 09), one symbol per concept (τ), precise titles (02, 07, 24, takeaway 04), house terms. Partial — conditions before results, honest trade-offs.

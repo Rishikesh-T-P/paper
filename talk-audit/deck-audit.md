@@ -143,3 +143,41 @@ At the user's request ("too crowded… minimalistic yet aesthetic… finish in 1
 - Simplified: router (duplicate sentence removed), ESN (three short lines; state update (5) moved to backup 21 beside the readout), set-up (plain lines, no card boxes), queue delay (one takeaway line, one-line trade-off on click), takeaways (one column of five lines; "Next" and [13] moved to the thank-you slide).
 - 19 main slides; notes budgets sum to 11:20; spoken text 1,212 words ≈ 8.7 min. Backups are now slides 20–26, references 27–30; all slide-number references in notes updated. Checkpoints: set-up slide (12) by 6:20; leave queue-delay slide (16) by 10:10.
 - Checks: all slides fit above the footer; no text under 26 px; click counts and progress bars match; no symbols typed as text.
+
+---
+
+## Part 6 · Final role audit (7 Sonnet agents, deck v19) and merged fix list — for approval
+
+Full reports: `roles-final/01…07-*.md`. Roles: Sp speaker, Pr professor, Rv reviewer, St student, Au audience, Su supervisor, Ch chair.
+Verified: every number and all 23 references match the paper (Rv, Su). Timing fits: ≈1,206 spoken words ≈ 8:40; realistic finish 10:05–11:00 vs 11:20 budget (Sp, Ch). Click counts and slide-number references all correct (Sp, Ch).
+Slide 3 animation redesigned separately (looping drops and marks), published as v21.
+
+### Must
+- **F1 · queues** — "Mark: set the ECN bit…" footnote sits on the footer rule (verified, row 979 vs 985). Fold it into the AQM label line. (Au, Pr)
+- **F2 · adapt** — plot too small; RTT colours read as policy colours; title generalises from one seed; the 30 ms dip reaches the 5-packet search floor. Enlarge the plot; caption "all three lines are our AQM (colours = RTT)"; title "In one run, the threshold falls during a strong UDP surge and settles higher at larger RTT"; notes "reaches the 5-packet floor". (Pr, Rv, Su)
+- **F3 · latency** — FCT panel too small to read; curves overlap, so "lowest at every RTT" looks unconvincing. Equal-size panels with "FCT (×100 s)"; title "Lowest or on-par mean latency at every RTT, with completion time similar to ARED and DCTCP-K". (Pr, Sp, Au, Rv)
+
+### Should
+- **F4 · problem, codesign** — wording turns a sufficient condition into a necessary one. "Stability … is guaranteed when the AQM is co-designed…"; codesign title "Stability holds when the threshold satisfies (2), which involves the MD parameter no network device can read". (Su)
+- **F5 · queues** — title: "Much of the empirically observed latency is attributed to queues in routers and switches [1], [2]". (Su)
+- **F6 · prior** — duplicated "(ii)"; three-line title; "estimates a time-varying one" is not measured. Merge (ii) into one line; title "Earlier TCP-aware AQM [13] assumed a fixed MD parameter; this work aims to track a time-varying one". (Pr, Sp, Au, Rv)
+- **F7 · model** — i(w) has no form, d(w) does; scope missing. Add "in training: i(w)=αw^(k−1), d(w)=βw (Compound TCP [18])"; title "…long-lived AIMD TCP flows…"; expand AIMD. (Su, St)
+- **F8 · codesign** — β column uses the orange (proposed) rule for a problem → neutral rule. (Pr)
+- **F9 · router** — busiest slide: shorten dark card to "DCTCP’s MD parameter varies with marking; the router learns one effective value β̄ [16]" (formula stays on backup 22); join symbols and glosses (no orphan colons); state Little's law (average cwnd = rate × RTT / flows); define T_B = 2.1 s averaging window. (Au, Pr, St, Su)
+- **F10 · esn** — "MAE varies < 0.001 across 5 random reservoirs"; label "fluid-model segments, each with a constant β"; "β̂(t): ESN estimate of β̄"; gloss ridge regression (least squares with a penalty). (Pr, St, Rv, Su, Au)
+- **F11 · pipeline** — expand "software-defined networking (SDN)"; C "in-range estimates only, averaged"; D "bounded by the buffer". (St, Rv)
+- **F12 · threshold** — key: "τ: measured minimum RTT averaged across flows (not the average RTT of (1))"; "heuristic floor of 5 packets"; timeline "skipped: start-up transient (20 s)"; separate the colliding timeline labels; "κ = 0.9, constant from [13]". (all)
+- **F13 · setup** — too many floating captions: keep 130 > 100 Mbps, 100 Mbps/2 ms, 2084-pkt buffer, access links; add "UDP surges 4–10 Mbps for 100–300 s · 1000 s runs"; group metrics as user-oriented (UO) / system-oriented (SO); expand BDP; "DCTCP-K: fixed threshold BDP/7". (Pr, Su, St, Au)
+- **F14 · tput** — caption "y-axes start near 1 Mbps"; "above CoDel at most RTTs". (Su, Pr, Sp)
+- **F15 · system** — put causes on the slide in one line each: short queue because the threshold follows the estimated MD parameter; extra loss from UDP and short flows that ignore marking, DCTCP loss negligible (paper text). Keep the trade-off to one line clear of the footer. (Su, Pr, Au, Ch)
+- **F16 · kiviat** — shorter caption clear of the footer; add "area depends on axis order"; enlarge (c). (Au, Pr, Su)
+- **F17 · takeaways** — title "A router can estimate an effective MD parameter and use it to set a stability-based threshold that keeps queues short"; scope line adds "β̂ itself is not measured in ns-3"; scope line larger. (Rv, Su, Au)
+- **F18 · backups** — b4: "argued, not measured"; b6: drop "its high queue delay here was not investigated" (not in the paper); b8: "Aims to handle a time-varying MD parameter (accuracy on fluid-model traces)". (Rv, Su)
+- **F19 · cover notes** — add mid-point checkpoint (slide 10 by 4:30) and hard stop (at 11:00 go to takeaways; at 12:00 go to thanks); tput budget 0:25. (Ch)
+
+### Nice
+- Gloss bufferbloat (03); add ESN-vs-LSTM line (09); define δ, ρ on b2; equal treatment of "This work" pill (10); slide 9: say only two of the five numbers (Sp).
+
+### Rejected after checking
+- Ch: "notes on slide 3 should cite [2], [3], not [1], [2]" — the paper cites [1], [2] for queue build-up; notes are correct.
+- Pr/St: units for C — the paper does not state them; not added.

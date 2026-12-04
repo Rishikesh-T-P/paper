@@ -287,3 +287,22 @@ Every title fits on one line. No other content changed.
   - The sawtooth is larger (860×420) and the AI label no longer touches the line.
   - The right column now holds i(w), d(w) with "β sets the cut", and the w, p, τ definitions that used to be the footnote line. This fills the empty right side.
   - Still no clicks; the budget is unchanged at 11:20.
+
+## Part 14 — v35 changes
+
+- **Merged the two ESN slides.**
+  - The old "Inside the ESN" slide (esn) is deleted.
+  - esn-how becomes "Inside the ESN, only the readout is trained" (eyebrow "Inside the echo state network").
+  - It keeps the four steps with their equations and the fixed-versus-trained animated diagram. The step lines are lighter: step 02 has no phrase; step 03 says "random, never trained"; step 04 says "fitted in closed form (6)".
+  - The animation is slowed (6 s → 9 s) so it is calmer.
+  - The notes now include the old slide's reasoning: why the input is a window, and why only the readout is trained (no back-propagation, modest corpus, little overfitting).
+- **Moved the accuracy result to the pipeline slide.**
+  - Card B: "Ridge readout in about 28 s · error 0.046 on unseen segments".
+  - Card C: "under 40 ms per estimate".
+  - The notes cover the error and the 40 ms, and the RMS error and the DCTCP caveat are under "If asked". The result now comes after the training data are introduced.
+- **Bookkeeping**:
+  - 18 main slides; progress bars recomputed.
+  - The outline now says "inside the ESN".
+  - Cover checkpoints: pipeline 5:15, set-up 5:55, system 9:35.
+  - Budget 10:45.
+- **Checks**: clean.

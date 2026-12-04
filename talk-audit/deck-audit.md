@@ -279,3 +279,11 @@ Every title fits on one line. No other content changed.
   - The κ form is kept in the notes, under "If asked".
 - **Budget**: 11:20, and the cover checkpoints are updated.
 - **Checks**: no fonts under 26 px, no typed sub/sup, click counts match the notes, no slide-number references, all content above the footer.
+
+## Part 13 — v34 changes
+
+- **model** (slide 5):
+  - The duplicate "Fluid model of AIMD TCP" label is gone; [10], [15] now sits next to (1), and equation (1) is centred in its bar.
+  - The sawtooth is larger (860×420) and the AI label no longer touches the line.
+  - The right column now holds i(w), d(w) with "β sets the cut", and the w, p, τ definitions that used to be the footnote line. This fills the empty right side.
+  - Still no clicks; the budget is unchanged at 11:20.

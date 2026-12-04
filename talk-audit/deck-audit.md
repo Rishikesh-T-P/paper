@@ -236,3 +236,19 @@ The title size is back at 56 px after a brief reduction to 44 px. Every slide ti
 - backups: b1, b2, b4–b8.
 
 Every title fits on one line. No other content changed.
+
+## Part 11 — v32 changes
+
+- **codesign** (slide 6): the empty space is filled. Equation (2) is 924×233; the symbol images, icons and text (34 px) are larger; the three-column row sits at the bottom of the slide.
+- **pipeline**: the eyebrow is back in its usual place at the top and the content column moved up (margin 60 → 40 px).
+- **threshold**: the timeline moved down (margin-top 50 → 120 px) so the slide looks less crowded.
+- **threshold**: the line "Why: the threshold follows the estimated MD parameter" is removed.
+- **system / kiviat**: the plots are larger (about 576 px wide, and 490/437 px). The captions are shortened to single 26 px lines that stay above the footer.
+- **New slide esn-how** ("From the cwnd trace to the estimate in four steps"), placed after esn:
+  - four steps, each with its equation from the paper: Embed (3), Normalise (4), State update (5), Readout (7) plus ridge regression (6);
+  - an animated SVG: a window slides along the cwnd trace, 8 of the 875 reservoir state bars change, and an arrow leads to the β̂(t) readout;
+  - the notes say the animation is an illustration, not data;
+  - timing ~0:50, 3 clicks.
+- **esn**: the right column now uses plain words only (no equations), and links to the next slide.
+- **Bookkeeping**: 19 main slides; progress bars recomputed; cover checkpoints and outline updated; budget 11:15.
+- **Checks**: no fonts under 26 px, no typed sub/sup, click counts match the notes, no slide-number references, all content above the footer.

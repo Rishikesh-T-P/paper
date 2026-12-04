@@ -228,3 +228,11 @@ Mechanical:
 
 Left untouched:
 - The pipeline slide's eyebrow carries a manual drag from the editor (translate 175 px, −121 px), which lifts it above the title. Reported to the user, not reverted.
+
+## Part 10 — Compact titles (deck v31)
+
+The title size is back at 56 px after a brief reduction to 44 px. Every slide title is rewritten as a short line of 5–10 words with the same message:
+- main slides: outline, queues, problem, model, codesign, router, esn, pipeline, threshold, setup, adapt, tput, latency, system, kiviat, takeaways;
+- backups: b1, b2, b4–b8.
+
+Every title fits on one line. No other content changed.

@@ -252,3 +252,30 @@ Every title fits on one line. No other content changed.
 - **esn**: the right column now uses plain words only (no equations), and links to the next slide.
 - **Bookkeeping**: 19 main slides; progress bars recomputed; cover checkpoints and outline updated; budget 11:15.
 - **Checks**: no fonts under 26 px, no typed sub/sup, click counts match the notes, no slide-number references, all content above the footer.
+
+## Part 12 — v33 changes
+
+- **outline**: the content sits lower (margin-top 60 px).
+- **problem**: "The gap" is now a light card with dark text and an orange edge, replacing the dark card with pale-blue text that was hard to read from a distance. It is split into three short lines: co-design is needed; the parameters are hidden at the end hosts; what [13] assumed.
+- **Threshold policy moved**:
+  - **queues** now shows the threshold policy [14] next to the AQM drawing, "drop or mark if q(t) ≥ q_th", and the marker in the drawing is labelled with q_th.
+  - **model** no longer shows the policy and is retitled "A fluid model of AIMD TCP".
+  - The speaker notes on both slides were updated to match.
+- **codesign**: the legend now says "τ: round-trip time (RTT)", and the notes say what τ is. The model legend spells out "round-trip time (RTT)" on first use.
+- **router**: the DCTCP card uses the same readable style (dark text on a light background) and is shortened to two lines.
+- **esn-how**:
+  - Step 04 now shows (7) and the ridge-regression equation (6) for W_out together, on an orange tint.
+  - The step lines are shorter.
+  - The new animation is an ESN diagram: a sliding window feeds the input nodes; grey fixed links (W_in, A) drive the reservoir; the node activity changes; orange trained links (W_out) lead to β̂(t). A legend reads "fixed, random" against "trained, once".
+  - The notes explain R̃, P and λ (from the paper).
+- **pipeline**:
+  - The two halves are symmetric, with centred headers and the "This work" tag removed.
+  - The cards have even padding and the block is centred vertically.
+  - A new summary row uses the space at the bottom: fluid-model traces → W_out, and the router's cwnd trace → q_th to the data plane. The second half is click 4.
+  - Timing is now 0:45.
+- **threshold**:
+  - The f(q_th)/κ form is replaced by condition (2) itself, with β̂_trial (in orange) in place of β, followed by "New q_th = smallest integer that satisfies (2)".
+  - On the timeline, each update point carries a q_th label and an orange ring that pulses at each update in turn.
+  - The κ form is kept in the notes, under "If asked".
+- **Budget**: 11:20, and the cover checkpoints are updated.
+- **Checks**: no fonts under 26 px, no typed sub/sup, click counts match the notes, no slide-number references, all content above the footer.

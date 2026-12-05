@@ -306,3 +306,32 @@ Every title fits on one line. No other content changed.
   - Cover checkpoints: pipeline 5:15, set-up 5:55, system 9:35.
   - Budget 10:45.
 - **Checks**: clean.
+
+## Part 15 — v38: story-flow pass on slides 5–10 (approved plan)
+
+- **New order**: router → pipeline (the overview) → inside the ESN (close-up of steps B and C) → threshold (close-up of step D).
+- **Titles now follow on from each other**:
+  - model: "TCP cuts its window by the MD parameter on congestion"
+  - codesign: "A stable threshold needs the hidden MD parameter"
+  - router: "The router sees aggregates; the MD parameter drifts"
+- **codesign**: a recap line sits above (2): "Threshold policy: mark if q(t) ≥ q_th · stable ⇒ short queue [10]–[12], [14]". The notes say what stability buys. Timing 0:35.
+- **router**: the closing card is now "The task": estimate a hidden, time-varying MD parameter from aggregate traffic alone; DCTCP's cut depends on marking; reservoir computing tracks such parameters [16]. The notes motivate the ESN from [16].
+- **ESN slide**:
+  - The diagram label now reads "router's cwnd trace".
+  - The notes open with the paper's definition of an ESN and frame the slide as steps B and C of the pipeline.
+- **Link sentences rewritten**:
+  - problem → model
+  - router → pipeline
+  - pipeline → ESN
+  - ESN → threshold
+- **Takeaways** (optional item, applied):
+  - 01 now includes "trained once offline".
+  - 02 says "re-tuned every 50 s: no manual tuning".
+  - 05 is "Use: short queues without losing throughput, adapting as traffic changes".
+  - The "40 ms" line is dropped, since the pipeline slide already gives it.
+- **Bookkeeping**:
+  - The outline and section 2's description follow the new order.
+  - Progress bars recomputed.
+  - Cover checkpoints: ESN 5:20, set-up 6:00, system 9:40.
+  - Budget 10:50.
+- **Checks**: clean; nothing reaches the footer.

@@ -335,3 +335,13 @@ Every title fits on one line. No other content changed.
   - Cover checkpoints: ESN 5:20, set-up 6:00, system 9:40.
   - Budget 10:50.
 - **Checks**: clean; nothing reaches the footer.
+
+## Part 16 — v39: acronyms spelled out where they first appear (no added density)
+
+- **queues**: a 26 px footnote, "ECN: Explicit Congestion Notification".
+- **problem**: the footnote now starts with "cwnd: congestion window".
+- **outline**: "inside the echo state network (ESN)".
+- **router**: "In Data Center TCP (DCTCP), the cut depends on marking".
+- **pipeline**: a 26 px footnote, "SDN: software-defined networking · ESN: echo state network".
+- **setup**: "Adaptive RED (ARED) [22]", as worded in the paper.
+- **Checks**: clean; budget 10:50; nothing reaches the footer.

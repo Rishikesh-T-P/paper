@@ -35,7 +35,7 @@
   pdfauthor={Rishikesh T P},
   pdftitle={Rishikesh T P - Resume},
   pdfsubject={\ifml ML Engineer\else Networking Software Engineer\fi},
-  pdfkeywords={TCP, congestion control, active queue management, SDN, ns-3, machine learning, PyTorch, Mamba, IIT Mandi}
+  pdfkeywords={TCP, congestion control, active queue management, ns-3, C++, Python, PyTorch, Mamba, WebRTC, IIT Mandi}
 }
 
 % ---------- placeholders still to fill (red so none is missed) ----------
@@ -72,76 +72,87 @@
 \end{center}
 \vspace{-2pt}
 \ifml
-\textbf{ML engineer for networked systems:} sequence models (Mamba, LSTM, echo state networks) on network data; 1 accepted paper; built an app used by 1 in 3 IIT Mandi students.
+\textbf{ML engineer for networked systems:} time-series sequence models (Mamba, LSTM, echo state networks) on network data, rigorous held-out evaluation; 1 accepted paper, 1 under review at ICASSP 2027.
 \else
-\textbf{Networking software engineer:} TCP congestion control, queue management, SDN and ML for networks; 1 accepted paper; built an app used by 1 in 3 IIT Mandi students.
+\textbf{Networking software engineer:} TCP congestion control, router queue management, ns-3 (C++) and real-time WebRTC; 1 accepted paper, 1 under review; app used by 1 in 3 IIT Mandi students.
 \fi
 
 % ======================= EDUCATION =======================
 \section{Education}
 \entry{Indian Institute of Technology (IIT) Mandi}{2025–2027 (expected)}
-      {M.Tech (Research), School of Computing and Electrical Engineering \;|\; CGPA: \TODO{exact, as on transcript}}{Mandi, India}
-\entry{\TODO{B.Tech college}}{\TODO{years}}
-      {B.Tech, \TODO{branch} \;|\; CGPA: \TODO{exact}}{\TODO{city}}
+      {M.Tech (Research), School of Computing and Electrical Engineering \;|\; CGPA: 7.63/10}{Mandi, India}
+\entry{Cochin University of Science and Technology (CUSAT)}{2021–2025}
+      {B.Tech, Electronics and Communication Engineering \;|\; CGPA: 8.01/10}{Kochi, India}
 
 % ======================= RESEARCH =======================
 \section{Research Experience}
 \entry{Graduate Researcher, NetSys Research Group, IIT Mandi}{2025–Present}
       {Advisor: Dr Sreelakshmi Manjunath \;|\; Machine learning for TCP congestion control and router queues}{Mandi, India}
 
-% ---- the two projects; order depends on variant ----
-\newcommand{\mambats}{%
-\project{Passive per-flow TCP congestion-window inference with state-space models (MambaTS)}{Paper under review}
-\begin{itemize}
-  \item Recovered the congestion windows (CWND) of \textbf{60 concurrent TCP flows passively at a single router} by adapting MambaTS, a selective state-space (Mamba) model in PyTorch, to 10 router-side packet features, without knowing any flow's protocol or RTT.
-  \item On CUBIC, gave the best R\textsuperscript{2} and RMSE at every RTT, with \textbf{about 2x lower RMSE than Random Forest and 4x lower than a Kalman filter}; \textbf{up to 29\% higher R\textsuperscript{2} than LSTM} at unseen RTTs; \textbf{25\% better} loss-event detection (Jaccard index) on BBR.
-  \item Generalised across NewReno, CUBIC and BBR and to held-out RTTs (140–550 ms) with a \textbf{7.9 MB model, 2,200x smaller than Random Forest}; built the ns-3.43 (C++) simulation and Python dataset pipeline (\textbf{24K training, 7K test windows}).
-\end{itemize}}
-
-\newcommand{\esnaqm}{%
+\newcommand{\aqm}{%
 \project{Reservoir computing-based Active Queue Management (AQM) for TCP}{Accepted, MINDS @ COMSNETS 2027}
 \begin{itemize}
-  \item Designed an \textbf{echo state network} that infers TCP's hidden multiplicative-decrease factor from aggregate router traffic, with a \textbf{mean absolute error of 0.046 in under 40 ms per estimate} after 28 s of single-core training.
-  \item Used the estimate to re-tune a control-theoretic, stability-based ECN-marking threshold every 50 s; deployable from a Software-Defined Networking (SDN) controller through an OpenFlow meter or P4 register.
-  \item Achieved the \textbf{lowest queuing delay and end-to-end latency at every RTT from 30 to 300 ms} against DropTail, ARED, CoDel and DCTCP-K, at \textbf{near-full link utilisation}, in ns-3 with mixed DCTCP, UDP and CUBIC traffic.
+  \item Built an \textbf{echo state network} in NumPy that infers TCP's hidden multiplicative-decrease factor from router traffic alone (\textbf{MAE 0.046} on held-out traces, under 40 ms per estimate), and used it to re-tune a stability-based ECN/drop threshold every 50 s, deployable from an SDN controller.
+  \item Cut mean router queueing delay \textbf{2.1–7.6x versus ARED at equal throughput} (within 0.6\%) and up to \textbf{108x versus DropTail}, over 10 RTTs (30–300 ms) and 5 seeds in ns-3 with DCTCP, UDP and CUBIC traffic.
+\ifml\else
+  \item Scaled the evaluation to \textbf{1,750 parking-lot simulations} (7 TCP variants incl. BBRv1/v2, two bottlenecks): lowest queue delay in \textbf{139 of 140} settings; sped up the controller's packet-trace reader \textbf{29–36x} for 1–10 Gb/s runs.
+\fi
 \end{itemize}}
 
-\ifml \mambats \esnaqm \else \esnaqm \mambats \fi
+\newcommand{\detector}{%
+\project{Switch-local congestion detector from queue autocorrelation}{Research prototype, 2026}
+\begin{itemize}
+  \item Cut congestion-detection delay from \textbf{about 15 s to 0.37 s} versus the published rule, with \textbf{F1 0.998 and zero false alarms} on 3,552 held-out ns-3 runs, by sizing the analysis window to buffer drain time so one setting works from 100 Mb/s to 10 Gb/s.
+\end{itemize}}
+
+\newcommand{\mambats}{%
+\project{Passive per-flow TCP congestion-window inference with state-space models}{Under review, IEEE ICASSP 2027}
+\begin{itemize}
+  \item Recovered the congestion windows (CWND) of \textbf{60 concurrent TCP flows at a single router} from 10 packet-header features, by adapting MambaTS, a selective state-space (Mamba) model in PyTorch: \textbf{R\textsuperscript{2} 0.977 versus a 0.687 linear baseline}.
+  \item On CUBIC, gave \textbf{about 2x lower RMSE than Random Forest and 4x lower than a Kalman filter}; generalised to an \textbf{unseen RTT at R\textsuperscript{2} 0.982} under mixed CUBIC/NewReno, UDP and short-flow traffic.
+\ifml
+  \item Benchmarked six baselines (LSTM, PatchTST, iTransformer, DLinear, Random Forest, Kalman) with feature ablations: \textbf{2.67 ms GPU inference} per 180-flow window in a \textbf{7.9 MB model, 2,200x smaller} than Random Forest.
+  \item Audited a prior Random Forest estimator and showed its deployable (recursive) error was \textbf{185x} its reported score because of data leakage and teacher forcing, by rebuilding its ns-3 to scikit-learn training pipeline on Slurm.
+\else
+  \item Built the ns-3.43 (C++) simulation and Python/Slurm pipeline on two HPC clusters; the model runs at \textbf{2.67 ms inference latency} per 180-flow window and is \textbf{2,200x smaller} than Random Forest.
+\fi
+\end{itemize}}
+
+\ifml \mambats \aqm \detector \else \aqm \mambats \detector \fi
 
 % ======================= PUBLICATIONS =======================
 \section{Publications}
 \begin{itemize}
-  \item \textbf{Rishikesh T P} and S. Manjunath, “Reservoir computing-based adaptive queue management for networks carrying TCP flows,” \textit{MINDS Workshop, COMSNETS 2027}, Bengaluru. \textbf{Accepted.}
-  \item \textbf{Rishikesh T P} \TODO{co-authors}, “\TODO{MambaTS paper title},” \textit{\TODO{venue}}. \textbf{Under review.}
+  \item \textbf{Rishikesh T P} and S. Manjunath, “Reservoir computing-based adaptive queue management for networks carrying TCP flows,” \textit{MINDS Workshop, COMSNETS 2027}, Bengaluru. \textbf{Accepted; presented as speaker, January 2027.}
+  \item \textbf{Rishikesh T P}, S. Manjunath and P. Rajan, “Sequence models for TCP state estimation in network middleboxes,” \textit{IEEE ICASSP 2027}. \textbf{Under review.}
 \end{itemize}
 
 % ======================= PROJECTS =======================
 \section{Projects}
 \project{iitmandi.app: anonymous campus super-app (built and launched solo)}{\href{https://iitmandi.app/}{iitmandi.app}}
 \begin{itemize}
-  \item Reached \textbf{700+ installs (about 1 in 3 IIT Mandi students) and about 300 daily active users} with an installable progressive web app (PWA) of \textbf{15+ tools}: live bus tracker, cab pooling, marketplace, course reviews, timetable and communities. Stack: JavaScript, HTML, CSS, \TODO{backend}.
-\end{itemize}
-\project{Campus World: 3D web game of the IIT Mandi campus}{\href{https://iitmandi.app/world}{iitmandi.app/world}}
-\begin{itemize}
-  \item Built a browser-based 3D open world on Copernicus Sentinel-2 satellite terrain, with motorbike and paraglider controls, missions and \textbf{48 collectibles}; built with \TODO{3D engine}.
+  \item Reached \textbf{700+ installs (about 1 in 3 IIT Mandi students) and about 300 daily active users} with a progressive web app (PWA) of 15+ tools: forum, DMs, live bus tracker, timetable and marketplace, on Cloudflare Pages, Firebase and Supabase (PostgreSQL).
+\ifml
+  \item Built Ask Campus, an LLM assistant that streams answers over SSE and fails over across \textbf{5 LLM providers} (incl. Gemini, Groq, Workers AI), with guardrails, rate limits and a 100-prompt evaluation harness in Python.
+\else
+  \item Built real-time multiplayer for a 3D campus game: \textbf{18-byte binary frames} over WebRTC DataChannels to the 12 nearest peers, a Cloudflare Durable Objects relay for strict NATs, and token-bucket rate limits; \textbf{9.4 cm p95} position error.
+\fi
 \end{itemize}
 
 % ======================= SKILLS =======================
 \section{Technical Skills}
 \ifml
-\textbf{Machine learning:} PyTorch \;|\; scikit-learn \;|\; state-space models (Mamba) \;|\; LSTM \;|\; echo state networks \;|\; Random Forest \;|\; Kalman filtering \;|\; time-series forecasting\\
-\textbf{Languages:} Python \;|\; C++ \;|\; C \;|\; JavaScript \;|\; Bash\\
-\textbf{Networking:} TCP/IP \;|\; TCP congestion control (NewReno, CUBIC, BBR, DCTCP) \;|\; active queue management \;|\; ECN \;|\; SDN \;|\; ns-3\\
+\textbf{Machine learning:} PyTorch \;|\; scikit-learn \;|\; NumPy \;|\; pandas \;|\; state-space models (Mamba) \;|\; LSTM \;|\; Transformers (PatchTST, iTransformer) \;|\; echo state networks \;|\; Random Forest \;|\; Kalman filter\\
+\textbf{Languages:} Python \;|\; C++ \;|\; JavaScript \;|\; SQL \;|\; Bash\\
+\textbf{Networking:} TCP/IP \;|\; TCP congestion control (NewReno, CUBIC, BBR, DCTCP) \;|\; active queue management \;|\; ECN \;|\; ns-3\\
+\textbf{Tools:} Linux \;|\; Git \;|\; Slurm/HPC (NVIDIA DGX B200) \;|\; LaTeX \;|\; Cloudflare Workers\\
 \else
-\textbf{Networking:} TCP/IP \;|\; TCP congestion control (NewReno, CUBIC, BBR, DCTCP) \;|\; active queue management (RED, CoDel, PIE) \;|\; ECN \;|\; SDN (OpenFlow, P4) \;|\; ns-3 \;|\; Wireshark\\
-\textbf{Languages:} C \;|\; C++ \;|\; Python \;|\; JavaScript \;|\; Bash\\
-\textbf{Machine learning:} PyTorch \;|\; scikit-learn \;|\; state-space models (Mamba) \;|\; LSTM \;|\; echo state networks \;|\; Kalman filtering\\
+\textbf{Networking:} TCP/IP \;|\; TCP congestion control (NewReno, CUBIC, BBR, DCTCP) \;|\; active queue management (RED, CoDel, PIE) \;|\; ECN \;|\; ns-3 \;|\; WebRTC \;|\; WebSockets\\
+\textbf{Languages:} C++ \;|\; Python \;|\; JavaScript \;|\; SQL \;|\; Bash\\
+\textbf{Machine learning:} PyTorch \;|\; scikit-learn \;|\; NumPy \;|\; pandas \;|\; state-space models (Mamba) \;|\; LSTM \;|\; echo state networks\\
+\textbf{Tools:} Linux \;|\; Git \;|\; Slurm/HPC \;|\; Cloudflare Workers \;|\; PostgreSQL \;|\; LaTeX\\
 \fi
-\textbf{Tools:} Linux \;|\; Git \;|\; LaTeX \;|\; progressive web apps \;|\; AI-assisted development\\
-\textbf{Relevant coursework:} \TODO{e.g. Computer Networks, Operating Systems, Algorithms, Machine Learning}
+\textbf{Relevant coursework:} Convex Optimization \;|\; \TODO{other courses, e.g. Computer Networks, Data Structures and Algorithms}
 
-% ======================= ACHIEVEMENTS =======================
-\section{Achievements and Talks}
-Speaker, MINDS Workshop at COMSNETS 2027, Bengaluru (January 2027) \;|\; \TODO{award or scholarship}
 
 \end{document}

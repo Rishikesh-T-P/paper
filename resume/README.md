@@ -17,14 +17,9 @@ sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texl
 
 ## Placeholders to fill (red `[TODO: …]` on the page)
 1. Phone number and GitHub URL.
-2. M.Tech CGPA, **exactly as on the transcript**, with no rounding.
-3. B.Tech college, branch, years, city and CGPA.
-4. MambaTS paper: co-authors, title and venue.
-5. iitmandi.app backend or database, and the Campus World 3D engine (e.g. Three.js).
-6. Relevant coursework you actually took. Add *Data Structures and Algorithms* and *Operating Systems* if true, because networking JDs screen for them.
-7. An award, scholarship or TA duty. If you have none, delete the TODO.
+2. Other courses you took. Add *Computer Networks*, *Data Structures and Algorithms* and *Operating Systems* if true, because networking job descriptions screen for them.
 
-**Prune skills you can't defend for 5 minutes at a whiteboard.** The checker lists skills that no bullet backs up: TCP/IP, Wireshark, Bash, scikit-learn, Linux, Git. Keep each one only if you can explain how you used it.
+Grades, CUSAT details, the ICASSP paper and all project numbers are filled in. `SELECTION.md` explains which work was chosen, where each number comes from, and which claims were removed.
 
 Do **not** add a JEE or GATE rank or score; the AIPC 2026–27 directive asks IIT students to remove them.
 

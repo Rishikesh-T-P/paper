@@ -11,7 +11,7 @@ import pdfplumber
 from pypdf import PdfReader
 
 HEADINGS = ["Education", "Research Experience", "Publications", "Projects",
-            "Technical Skills", "Achievements and Talks"]
+            "Technical Skills"]
 STOP = set("""a an the and or of for to in on with by from as at is are be this that
 we you your our will can able strong experience knowledge understanding skills good
 work working team role years year using use plus etc job candidate""".split())

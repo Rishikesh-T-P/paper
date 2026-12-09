@@ -74,9 +74,9 @@
 \end{center}
 \vspace{-2pt}
 \ifml
-\textbf{ML engineer for networked systems:} sequence models (Mamba, LSTM, echo state networks) on network time series, with rigorous held-out evaluation; 1 accepted paper and 1 under review at IEEE ICASSP 2027.
+\textbf{Machine learning engineer for networked systems:} sequence models (Mamba, LSTM, echo state networks) for network time series, evaluated on held-out conditions; an accepted workshop paper and a conference paper under review.
 \else
-\textbf{Networking software engineer:} TCP congestion control, router queue management, ns-3 (C++) and WebRTC; 1 accepted paper, 1 under review at IEEE ICASSP 2027; built an app used by 1 in 3 IIT Mandi students.
+\textbf{Networking software engineer:} TCP congestion control, router queue management, ns-3 (C++) and WebRTC; an accepted workshop paper, a conference paper under review, and a campus app in wide use at IIT Mandi.
 \fi
 
 % ======================= EDUCATION =======================
@@ -94,33 +94,33 @@
 \newcommand{\aqm}{%
 \project{Reservoir computing-based Active Queue Management (AQM) for TCP}{Accepted, MINDS @ COMSNETS 2027}
 \begin{itemize}
-  \item Cut mean queueing delay \textbf{2.1–7.6\texttimes{} versus ARED} at equal throughput (within 0.6\%) and up to 108\texttimes{} versus DropTail, across 10 RTTs (30–300 ms) and 5 seeds in ns-3 with DCTCP, UDP and CUBIC flows.
-  \item Built an echo state network in NumPy that infers TCP's hidden decrease factor from router traffic alone (\textbf{MAE 0.046}, under 40 ms per estimate) and re-tunes a stability-based ECN threshold every 50 s, designed to run on an SDN controller.
+  \item Reduced the mean queueing delay at the router relative to \textbf{ARED, CoDel and DropTail} at comparable or higher throughput, over a range of round-trip times in ns-3, owing to a threshold co-designed with TCP parameters of the end hosts.
+  \item Designed an \textbf{echo state network} that infers TCP's multiplicative-decrease factor, a parameter opaque to the network, from traffic sampled passively at the router, and used it to re-tune a stability-based ECN-marking threshold suited to SDN.
 \ifml\else
-  \item Replaced sender-side cwnd with a router-side estimate from packet captures (pcap) via Little's law, at \textbf{0.35-packet} mean threshold error versus 0.475 for a fixed window, validated on held-out seeds.
-  \item Scaled the evaluation to \textbf{1,750 parking-lot simulations} over 7 TCP variants (incl. BBRv1/v2): lowest queue delay in 139 of 140 settings; vectorised the controller's trace reader 29–36\texttimes{} for 1–10 Gb/s runs.
+  \item Estimated the average congestion window at the router from \textbf{packet captures (pcap)} using Little's law, thereby removing the need to instrument the end hosts, and validated the estimate on held-out simulation seeds.
+  \item Extended the evaluation to a \textbf{parking-lot topology}, several TCP variants including BBR, and higher link speeds, and vectorised the controller's packet-trace processing so that such runs remain tractable.
 \fi
 \end{itemize}}
 
 \newcommand{\mambats}{%
 \project{Passive per-flow TCP congestion-window inference with state-space models}{Under review, IEEE ICASSP 2027}
 \begin{itemize}
-  \item Recovered the congestion windows of \textbf{60 concurrent TCP flows} at one router from 10 packet-header features by adapting MambaTS, a selective state-space model in PyTorch: R\texttwosuperior{} 0.977 versus a 0.687 linear baseline.
-  \item Achieved \textbf{about 2\texttimes{} lower RMSE than Random Forest} and 4\texttimes{} lower than a Kalman filter on CUBIC; generalised to an unseen RTT at R\texttwosuperior{} 0.982 under mixed CUBIC/NewReno, UDP and short-flow traffic.
+  \item Recovered the congestion windows of \textbf{concurrent TCP flows passively at a single router} from packet-header features by adapting MambaTS, a selective state-space model, in PyTorch, without any input from the end hosts.
+  \item Achieved lower estimation error than \textbf{Random Forest and Kalman-filter} baselines on CUBIC, and the model is seen to generalise to round-trip times unseen in training under mixed TCP, UDP and short-flow traffic.
 \ifml
-  \item Benchmarked six baselines (LSTM, PatchTST, iTransformer, DLinear, Random Forest, Kalman) with feature ablations, and profiled \textbf{2.67 ms GPU inference} per 180-flow window in a 7.9 MB model, 2,200\texttimes{} smaller than Random Forest.
-  \item Audited a prior Random Forest estimator by rebuilding its ns-3 to scikit-learn training pipeline on Slurm; its deployable error was \textbf{185\texttimes{} its reported score}, owing to data leakage and teacher forcing.
+  \item Benchmarked LSTM, PatchTST, iTransformer, DLinear, Random Forest and Kalman baselines with \textbf{feature ablations} and latency and model-size profiling, which identified in-flight bytes as the feature that drives generalisation.
+  \item Audited a prior Random Forest estimator and showed that its deployable error far exceeds its reported error, owing to \textbf{data leakage and teacher forcing}, by rebuilding its ns-3 to scikit-learn training pipeline on Slurm.
 \else
-  \item Built the ns-3.43 (C++) simulation and Python/Slurm pipeline on two Linux HPC clusters; the model runs at \textbf{2.67 ms} inference latency per 180-flow window and is 2,200\texttimes{} smaller than the Random Forest baseline (17.5 GB).
+  \item Built the \textbf{ns-3 (C++) simulation} and Python/Slurm pipeline on Linux HPC clusters; the resulting model is far smaller than the Random Forest baseline and meets a per-segment inference-latency budget.
 \fi
 \end{itemize}}
 
 \newcommand{\detector}{%
 \project{Switch-local congestion detector from queue autocorrelation}{Research prototype, 2026}
 \begin{itemize}
-  \item Cut congestion-detection delay \textbf{from about 15 s to 0.37 s} versus the published rule, with F1 0.998 and zero false alarms on 3,552 held-out ns-3 runs; one buffer-scaled window works from 100 Mb/s to 10 Gb/s.
+  \item Developed a congestion detector whose analysis window is tied to the \textbf{buffer drain time}, so that a single setting is seen to hold across link speeds; it detects congestion far earlier than the published rule, with no false alarms on held-out runs.
 \ifml
-  \item Built the labelled dataset of \textbf{13,392 intervals} (7 TCP types, 2 topologies, 3 link speeds) with labels from offered load, not the queue; tuned on seeds 1–5 and froze parameters before testing on seeds 6–10.
+  \item Built a \textbf{labelled dataset} spanning several TCP variants, topologies and link speeds, with labels drawn from the offered load rather than the queue, and tuned and tested the detector on disjoint simulation seeds.
 \fi
 \end{itemize}}
 
@@ -130,11 +130,11 @@
 \section{Projects}
 \project{iitmandi.app: anonymous campus super-app (built and launched solo)}{\href{https://iitmandi.app/}{iitmandi.app}}
 \begin{itemize}
-  \item Reached \textbf{700+ installs} (about 1 in 3 IIT Mandi students) and about 300 daily active users with a 15-tool progressive web app: forum, DMs, live bus tracker, timetable and marketplace, on Cloudflare, Firebase and Supabase.
+  \item Built and launched a \textbf{progressive web app} adopted by a large share of IIT Mandi students, with a forum, direct messages, a live bus tracker, timetable and marketplace, on Cloudflare, Firebase and Supabase.
 \ifml
-  \item Built Ask Campus, an LLM assistant that streams answers over SSE and fails over across \textbf{5 LLM providers} (incl. Gemini, Groq), with guardrails, rate limits and a 100-prompt evaluation harness in Python.
+  \item Built Ask Campus, an \textbf{LLM assistant} that streams answers over SSE and fails over across several LLM providers, with guardrails, rate limits and a prompt-based evaluation harness in Python.
 \else
-  \item Built real-time multiplayer for a 3D campus game: \textbf{18-byte binary frames} over WebRTC DataChannels to the 12 nearest peers, a Cloudflare WebSocket relay for strict NATs and token-bucket rate limits.
+  \item Built real-time multiplayer for a 3D campus game with compact \textbf{binary state frames over WebRTC} DataChannels to nearby peers, a Cloudflare WebSocket relay for peers behind strict NATs, and token-bucket rate limiting.
 \fi
 \end{itemize}
 

@@ -115,15 +115,6 @@ def main():
     for want in ["linkedin.com/in/", "github.com/", "mailto:", "tel:"]:
         hard &= ok(any(want in (u or "") for u in links), f"clickable link: {want}")
 
-    # 5. every bullet carries a number
-    bullets = re.split(r"\n\s*•", raw)[1:]
-    bullets = [re.sub(r"\s+", " ", b.split("\n\n")[0]) for b in bullets]
-    no_num = [b[:70] for b in bullets if not re.search(r"\d", b) and "“" not in b]
-    if no_num:
-        warn(f"{len(no_num)} bullet(s) without a number: {no_num}")
-    else:
-        ok(True, f"all {len(bullets)} bullets carry a number")
-
     # 6. unfilled placeholders
     todos = re.findall(r"\[TODO:[^\]]*\]", raw)
     if todos:

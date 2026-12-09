@@ -94,7 +94,7 @@
 \newcommand{\aqm}{%
 \project{Reservoir computing-based Active Queue Management (AQM) for TCP}{Accepted, MINDS @ COMSNETS 2027}
 \begin{itemize}
-  \item Reduced the mean queueing delay at the router relative to \textbf{ARED, CoDel and DropTail} at comparable or higher throughput, over a range of round-trip times in ns-3, owing to a threshold co-designed with TCP parameters of the end hosts.
+  \item Reduced the mean queueing delay at the router relative to \textbf{ARED, CoDel and DropTail} at comparable or higher throughput, over a range of round-trip times in ns-3, owing to a threshold co-designed with end-host TCP parameters.
   \item Designed an \textbf{echo state network} that infers TCP's multiplicative-decrease factor, a parameter opaque to the network, from traffic sampled passively at the router, and used it to re-tune a stability-based ECN-marking threshold suited to SDN.
 \ifml\else
   \item Estimated the average congestion window at the router from \textbf{packet captures (pcap)} using Little's law, thereby removing the need to instrument the end hosts, and validated the estimate on held-out simulation seeds.

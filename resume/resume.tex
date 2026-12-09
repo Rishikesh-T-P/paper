@@ -1,0 +1,147 @@
+% =====================================================================
+%  Résumé of Rishikesh T P: ATS-safe, single column, one page.
+%  Two variants from one source:
+%     Networking SDE (default)
+%     ML Engineer   (compile with \def\MLVARIANT{} before \input)
+%  Build with ./build.sh, which also runs ats_check.py.
+%
+%  ATS rules applied: single column; standard headings; no tables for
+%  layout, no icons, no images; contact details in the body (not in
+%  a page header); text PDF with a full Unicode map; ligatures off,
+%  so "fi"/"ff" extract as plain letters.
+% =====================================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}                 % clean, highly legible serif
+\usepackage[margin=0.45in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = *}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ---------- variant switch ----------
+\newif\ifml
+\ifdefined\MLVARIANT \mltrue \fi
+
+% ---------- metadata (read by some ATS) ----------
+\hypersetup{
+  pdfauthor={Rishikesh T P},
+  pdftitle={Rishikesh T P - Resume},
+  pdfsubject={\ifml ML Engineer\else Networking Software Engineer\fi},
+  pdfkeywords={TCP, congestion control, active queue management, SDN, ns-3, machine learning, PyTorch, Mamba, IIT Mandi}
+}
+
+% ---------- placeholders still to fill (red so none is missed) ----------
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+% ---------- layout ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedright
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-6pt}\rule{\linewidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\setlist[itemize]{leftmargin=13pt,itemsep=0pt,topsep=1pt,parsep=0pt,label=\textbullet}
+
+% Entry: Title \hfill Dates  /  Subtitle \hfill Place
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\\
+  \textit{#3}\hfill \textit{#4}\par\vspace{1pt}}
+% Sub-project heading inside an entry
+\newcommand{\project}[2]{\vspace{2pt}\textbf{#1}\hfill\textit{#2}\par}
+
+\begin{document}
+
+% ======================= HEADER =======================
+\begin{center}
+  {\LARGE\bfseries Rishikesh T P}\\[3pt]
+  M.Tech (Research), Indian Institute of Technology (IIT) Mandi\\[1pt]
+  \small
+  \TODO{+91 phone} \;|\;
+  \href{mailto:s25020@students.iitmandi.ac.in}{s25020@students.iitmandi.ac.in} \;|\;
+  \href{https://www.linkedin.com/in/rishikesh-t-p-68086512a/}{linkedin.com/in/rishikesh-t-p-68086512a} \;|\;
+  \TODO{github.com/username} \;|\;
+  \href{https://iitmandi.app/}{iitmandi.app}
+\end{center}
+\vspace{-2pt}
+\ifml
+\textbf{ML engineer for networked systems:} sequence models (Mamba, LSTM, echo state networks) on network data; 1 accepted paper; built an app used by 1 in 3 IIT Mandi students.
+\else
+\textbf{Networking software engineer:} TCP congestion control, queue management, SDN and ML for networks; 1 accepted paper; built an app used by 1 in 3 IIT Mandi students.
+\fi
+
+% ======================= EDUCATION =======================
+\section{Education}
+\entry{Indian Institute of Technology (IIT) Mandi}{2025–2027 (expected)}
+      {M.Tech (Research), School of Computing and Electrical Engineering \;|\; CGPA: \TODO{exact, as on transcript}}{Mandi, India}
+\entry{\TODO{B.Tech college}}{\TODO{years}}
+      {B.Tech, \TODO{branch} \;|\; CGPA: \TODO{exact}}{\TODO{city}}
+
+% ======================= RESEARCH =======================
+\section{Research Experience}
+\entry{Graduate Researcher, NetSys Research Group, IIT Mandi}{2025–Present}
+      {Advisor: Dr Sreelakshmi Manjunath \;|\; Machine learning for TCP congestion control and router queues}{Mandi, India}
+
+% ---- the two projects; order depends on variant ----
+\newcommand{\mambats}{%
+\project{Passive per-flow TCP congestion-window inference with state-space models (MambaTS)}{Paper under review}
+\begin{itemize}
+  \item Recovered the congestion windows (CWND) of \textbf{60 concurrent TCP flows passively at a single router} by adapting MambaTS, a selective state-space (Mamba) model in PyTorch, to 10 router-side packet features, without knowing any flow's protocol or RTT.
+  \item On CUBIC, gave the best R\textsuperscript{2} and RMSE at every RTT, with \textbf{about 2x lower RMSE than Random Forest and 4x lower than a Kalman filter}; \textbf{up to 29\% higher R\textsuperscript{2} than LSTM} at unseen RTTs; \textbf{25\% better} loss-event detection (Jaccard index) on BBR.
+  \item Generalised across NewReno, CUBIC and BBR and to held-out RTTs (140–550 ms) with a \textbf{7.9 MB model, 2,200x smaller than Random Forest}; built the ns-3.43 (C++) simulation and Python dataset pipeline (\textbf{24K training, 7K test windows}).
+\end{itemize}}
+
+\newcommand{\esnaqm}{%
+\project{Reservoir computing-based Active Queue Management (AQM) for TCP}{Accepted, MINDS @ COMSNETS 2027}
+\begin{itemize}
+  \item Designed an \textbf{echo state network} that infers TCP's hidden multiplicative-decrease factor from aggregate router traffic, with a \textbf{mean absolute error of 0.046 in under 40 ms per estimate} after 28 s of single-core training.
+  \item Used the estimate to re-tune a control-theoretic, stability-based ECN-marking threshold every 50 s; deployable from a Software-Defined Networking (SDN) controller through an OpenFlow meter or P4 register.
+  \item Achieved the \textbf{lowest queuing delay and end-to-end latency at every RTT from 30 to 300 ms} against DropTail, ARED, CoDel and DCTCP-K, at \textbf{near-full link utilisation}, in ns-3 with mixed DCTCP, UDP and CUBIC traffic.
+\end{itemize}}
+
+\ifml \mambats \esnaqm \else \esnaqm \mambats \fi
+
+% ======================= PUBLICATIONS =======================
+\section{Publications}
+\begin{itemize}
+  \item \textbf{Rishikesh T P} and S. Manjunath, “Reservoir computing-based adaptive queue management for networks carrying TCP flows,” \textit{MINDS Workshop, COMSNETS 2027}, Bengaluru. \textbf{Accepted.}
+  \item \textbf{Rishikesh T P} \TODO{co-authors}, “\TODO{MambaTS paper title},” \textit{\TODO{venue}}. \textbf{Under review.}
+\end{itemize}
+
+% ======================= PROJECTS =======================
+\section{Projects}
+\project{iitmandi.app: anonymous campus super-app (built and launched solo)}{\href{https://iitmandi.app/}{iitmandi.app}}
+\begin{itemize}
+  \item Reached \textbf{700+ installs (about 1 in 3 IIT Mandi students) and about 300 daily active users} with an installable progressive web app (PWA) of \textbf{15+ tools}: live bus tracker, cab pooling, marketplace, course reviews, timetable and communities. Stack: JavaScript, HTML, CSS, \TODO{backend}.
+\end{itemize}
+\project{Campus World: 3D web game of the IIT Mandi campus}{\href{https://iitmandi.app/world}{iitmandi.app/world}}
+\begin{itemize}
+  \item Built a browser-based 3D open world on Copernicus Sentinel-2 satellite terrain, with motorbike and paraglider controls, missions and \textbf{48 collectibles}; built with \TODO{3D engine}.
+\end{itemize}
+
+% ======================= SKILLS =======================
+\section{Technical Skills}
+\ifml
+\textbf{Machine learning:} PyTorch \;|\; scikit-learn \;|\; state-space models (Mamba) \;|\; LSTM \;|\; echo state networks \;|\; Random Forest \;|\; Kalman filtering \;|\; time-series forecasting\\
+\textbf{Languages:} Python \;|\; C++ \;|\; C \;|\; JavaScript \;|\; Bash\\
+\textbf{Networking:} TCP/IP \;|\; TCP congestion control (NewReno, CUBIC, BBR, DCTCP) \;|\; active queue management \;|\; ECN \;|\; SDN \;|\; ns-3\\
+\else
+\textbf{Networking:} TCP/IP \;|\; TCP congestion control (NewReno, CUBIC, BBR, DCTCP) \;|\; active queue management (RED, CoDel, PIE) \;|\; ECN \;|\; SDN (OpenFlow, P4) \;|\; ns-3 \;|\; Wireshark\\
+\textbf{Languages:} C \;|\; C++ \;|\; Python \;|\; JavaScript \;|\; Bash\\
+\textbf{Machine learning:} PyTorch \;|\; scikit-learn \;|\; state-space models (Mamba) \;|\; LSTM \;|\; echo state networks \;|\; Kalman filtering\\
+\fi
+\textbf{Tools:} Linux \;|\; Git \;|\; LaTeX \;|\; progressive web apps \;|\; AI-assisted development\\
+\textbf{Relevant coursework:} \TODO{e.g. Computer Networks, Operating Systems, Algorithms, Machine Learning}
+
+% ======================= ACHIEVEMENTS =======================
+\section{Achievements and Talks}
+Speaker, MINDS Workshop at COMSNETS 2027, Bengaluru (January 2027) \;|\; \TODO{award or scholarship}
+
+\end{document}

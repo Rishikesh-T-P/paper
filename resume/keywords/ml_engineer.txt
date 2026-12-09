@@ -1,0 +1,22 @@
+# Terms from ML-engineer / applied-scientist new-grad JDs (2026).
+Python
+PyTorch
+scikit-learn
+machine learning
+deep learning|neural network|state-space|LSTM
+time-series|time series
+LSTM
+Random Forest
+sequence model|sequence models
+model
+training
+inference
+dataset|data pipeline|pipeline
+generalis|generaliz
+ablation
+RMSE
+evaluation|evaluate|baseline|against
+C++
+Linux
+Git
+publication|paper

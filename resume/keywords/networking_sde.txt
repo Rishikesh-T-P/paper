@@ -1,0 +1,26 @@
+# Must-have and nice-to-have terms from Cisco/Juniper/Arista/Nokia new-grad
+# networking software JDs (2026). One term per line; "a|b" = either matches.
+C
+C++
+Python
+Linux
+TCP/IP
+TCP
+congestion control
+SDN|Software-Defined Networking
+P4
+OpenFlow
+ECN
+queue|queuing|queueing
+router
+packet
+ns-3
+Wireshark
+Git
+data structures|Data Structures and Algorithms
+operating systems
+computer networks
+debugging
+simulation
+latency
+throughput|utilisation|utilization

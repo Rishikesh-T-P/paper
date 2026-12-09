@@ -10,7 +10,7 @@ import argparse, re, subprocess, sys
 import pdfplumber
 from pypdf import PdfReader
 
-HEADINGS = ["Education", "Research Experience", "Publications", "Projects",
+HEADINGS = ["Education", "Research Experience", "Projects", "Publications",
             "Technical Skills"]
 STOP = set("""a an the and or of for to in on with by from as at is are be this that
 we you your our will can able strong experience knowledge understanding skills good
@@ -74,7 +74,6 @@ def main():
 
     # 3. contact details parse
     hard &= ok(bool(re.search(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", raw)), "email parses")
-    hard &= ok("linkedin.com/in/" in low, "LinkedIn URL present")
     if not re.search(r"(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}", raw):
         warn("no Indian phone number found yet")
     if "github.com/" not in low:

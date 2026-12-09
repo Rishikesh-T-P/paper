@@ -15,11 +15,12 @@ sudo apt-get install -y texlive-latex-recommended texlive-fonts-recommended texl
 ```
 `build.sh` compiles both variants and runs `ats_check.py` on each. You can also build on Overleaf: upload `resume.tex`. For the ML variant, add `\def\MLVARIANT{}` as the first line.
 
-## Placeholders to fill (red `[TODO: …]` on the page)
-1. Phone number and GitHub URL.
-2. Other courses you took. Add *Computer Networks*, *Data Structures and Algorithms* and *Operating Systems* if true, because networking job descriptions screen for them.
+## Status
+There are no placeholders left. Contact details, grades, both papers and every project number are filled in. `SELECTION.md` gives the source of each number and lists the claims that were removed.
 
-Grades, CUSAT details, the ICASSP paper and all project numbers are filled in. `SELECTION.md` explains which work was chosen, where each number comes from, and which claims were removed.
+**Relevant coursework is left out on purpose.** Research and projects already prove the skills a course list would claim. Add 3–4 courses (e.g. Computer Networks, Operating Systems, Data Structures and Algorithms) only for a job description that screens for them. A commented-out line at the end of `resume.tex` is ready for that.
+
+`ats_check.py` also fails the build if a wrapped line ends with only one or two words, or if the phone number, email, LinkedIn or GitHub link is not clickable.
 
 Do **not** add a JEE or GATE rank or score; the AIPC 2026–27 directive asks IIT students to remove them.
 

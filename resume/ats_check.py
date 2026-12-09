@@ -95,6 +95,27 @@ def main():
         sizes = sorted({round(c["size"], 1) for c in pdf.pages[0].chars})
     hard &= ok(not hidden, f"no hidden or tiny text (font sizes: {sizes})")
 
+    # 4b. orphan lines: a wrapped line holding only one or two short words
+    with pdfplumber.open(a.pdf) as pdf:
+        pg = pdf.pages[0]
+        lines = {}
+        for w in pg.extract_words(extra_attrs=["fontname", "size"]):
+            if w["size"] < 8:   # superscripts such as the 2 in R²
+                continue
+            lines.setdefault(round(w["top"] / 2), []).append(w)
+        orphans = []
+        for key in sorted(lines):
+            ws = sorted(lines[key], key=lambda w: w["x0"])
+            txt = " ".join(w["text"] for w in ws)
+            width = ws[-1]["x1"] - ws[0]["x0"]
+            bold = all("Bold" in w["fontname"] for w in ws)
+            if not bold and width < 0.22 * pg.width and ws[0]["x0"] > 40:
+                orphans.append(txt)
+        links = [an.get("uri") for an in (pg.annots or []) if an.get("uri")]
+    hard &= ok(not orphans, f"no orphan lines {orphans}")
+    for want in ["linkedin.com/in/", "github.com/", "mailto:", "tel:"]:
+        hard &= ok(any(want in (u or "") for u in links), f"clickable link: {want}")
+
     # 5. every bullet carries a number
     bullets = re.split(r"\n\s*•", raw)[1:]
     bullets = [re.sub(r"\s+", " ", b.split("\n\n")[0]) for b in bullets]

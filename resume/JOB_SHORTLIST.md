@@ -1,0 +1,40 @@
+# Indeed shortlist, 10 Dec 2026
+
+Searched Indeed India through the Indeed connector and read 18 postings in full. Applying is your step: click the title, sign in to Indeed and attach the PDF named in the row. Postings change daily, so check the role is still open first.
+
+**Read this first.** You graduate in 2027. Most open full-time roles want someone who can join now with 1+ years of experience. Few postings fit a final-year M.Tech exactly, so the main route is still IIT Mandi CnPC on-campus hiring plus company graduate programmes (for example Code with Cisco FY27 on careers.cisco.com, not on Indeed). Before applying off-campus, check the CnPC policy on off-campus offers.
+
+## Tier A: apply (fresher-friendly, or experience is flexible)
+
+| Role | Company, place | Résumé | Why it fits | Gap to address in the cover note |
+|---|---|---|---|---|
+| [Junior C++ Developer](https://to.indeed.com/aay6kblk7v88) | Tradelab, Bengaluru (posted 7 Sep) | Networking SDE | 0–2 yrs, freshers with strong projects welcome; C++, TCP/IP, Linux, Git | DSA, OOP, multithreading not shown; posting is three months old |
+| [Machine Learning Intern (PPO track)](https://to.indeed.com/aaht78sht4yn) | Enterpret, Bengaluru | ML Engineer | Wants one system owned end to end plus rigorous evaluation: iitmandi.app and the held-out evaluation of MambaTS | LLM-centred; lead with Ask Campus. Needs full-time onsite, so check it fits your M.Tech schedule |
+| [Associate Engineer – Edge AI](https://to.indeed.com/aazwjq4844yr) | Aptiv / Wind River, Karnataka | ML Engineer | Python, Linux, AI coding tools, interest in the networking stack, on-device inference latency (your per-segment latency budget) | Asks 1–3 yrs; no Rust or embedded Linux |
+
+## Tier B: stretch (strong domain match, but asks 1–4 yrs)
+
+| Role | Company, place | Résumé | Why it fits | Main gap |
+|---|---|---|---|---|
+| [Software Engineer, C8000v virtual router](https://to.indeed.com/aa8jwqhcbst7) | Cisco, Bengaluru | Networking SDE | C/C++, TCP/IP, Linux, Python; routing platform | 1–3 yrs; BGP/OSPF/VLAN, YANG/NETCONF, Kubernetes. The same role is also listed at [this link](https://to.indeed.com/aam96nwt2zvn), so apply once |
+| [Systems/Software Engineer (Networking, Linux, C, C++)](https://to.indeed.com/aa9fd7mynsxs) | HPE, Bengaluru | Networking SDE | Networking, Linux, C++, testing and debugging | 2–4 yrs |
+| [Software Engineer, pyATS](https://to.indeed.com/aa62jxk97ks9) | Cisco, Bengaluru | Networking SDE | Python, network automation, TCP/IP | 2–4 yrs Python; test-framework focus |
+| [Engineer, NMS AI](https://to.indeed.com/aarn4qq6fmlj) | Tejas Networks, Bengaluru | ML Engineer | Telecom domain plus LLM applications (Ask Campus, provider failover) | 1–3 yrs; vLLM, Ollama, LangGraph, RAG are mandatory |
+| [Machine Learning Engineer, RL for network systems](https://to.indeed.com/aa8z2pw4xysq) | Avesha, Bengaluru | ML Engineer | ML for distributed networks, the closest topic match to your research | 3+ yrs, RL, Kubernetes; posted Feb 2026, likely closed |
+| [Software Engineer III, Datacenter Networking](https://to.indeed.com/aaf29bch6snn) | Google Cloud, Bengaluru | Networking SDE | QoS and switch software; Master's preferred | 2 yrs embedded C/C++; a long shot |
+
+## Skipped (experience far above a fresher)
+
+Cisco AI control plane (7+ yrs), Cisco DC networking test (3 yrs), Opplane network development (2+ yrs, IPsec/VXLAN), Harman time-series ML (5+), Wipro research engineer (5–8), Phenom ML (4–7), Empower AI/ML (3+).
+
+## Keyword check of your résumé against three JDs
+
+`ats_check.py --jd` raw top-term coverage: Tradelab 20%, Cisco C8000v 20%, Aptiv Edge AI 32%. The tool counts every frequent word, including filler such as "freshers" and "welcome", so the percentages understate the fit. Missing terms you can honestly add, but only if a project supports them:
+- "data structures", "algorithms", "debugging", "Linux" (already in skills; mention it in a bullet), "multithreading" (only if the ns-3/Slurm pipeline used it)
+- Do **not** add BGP/OSPF/VLAN/YANG/Kubernetes/Rust: nothing on the page supports them, and an interviewer will probe them.
+
+## Better sources than Indeed for your profile
+
+- Cisco Code with Cisco FY27 and University Hiring roles at careers.cisco.com
+- Arista, Juniper (HPE), Nokia, Ericsson, Qualcomm, Samsung R&D graduate pages
+- Research roles: Microsoft Research India, TCS Research, IISc/IIT project positions (the publications count more there)

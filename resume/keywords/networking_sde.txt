@@ -24,3 +24,9 @@ debugging
 simulation
 latency
 throughput|utilisation|utilization
+object-oriented programming|OOP
+multithreading|concurrency
+routing
+BGP
+OSPF
+VLAN

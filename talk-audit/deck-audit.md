@@ -375,3 +375,19 @@ Layout:
 
 References: all 23 match the paper; [20] (ns-3) is listed but not cited on any slide.
 All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 130/100 Mbps, 2 ms, 65 pairs, 55/5/5, surges, 1000 s, 50–1000 s, five seeds, 40 s/50 s/H, floor 5, BDP/7, Table I, eqs (1)–(9), result claims) match.
+
+## Part 19 — Part 18 fixes applied (v47; item 5 kept by the user)
+
+- model: eq. (1) cites [10] only.
+- problem: "An earlier TCP-aware AQM [13]" (slide and notes).
+- latency: title "Lowest latency, similar completion time" (matches paper and takeaway 03).
+- kiviat: "area depends on axis order" removed (slide and notes).
+- pipeline: card B "MAE 0.046"; footnote adds "MAE: mean absolute error".
+- codesign: "drop/mark if"; legend shortened to one line ("τ: RTT … long-lived AIMD traffic (1)").
+- queues: "(ECN)" instead of "(ECN bit)".
+- router: Little's-law legend split into two clean lines.
+- b2-embed: legend as two lines; no line starts with ":".
+- threshold: trailing β is now the MathJax image.
+- setup: title cites ns-3 [20].
+- tput, latency: plots shrunk slightly (476→456 px; FCT 555→530 px) so captions clear the footer by ~23 px.
+- Kept: the user's 2 px nudge on the esn-how title. Checks clean; budget 10:50; no slide got denser.

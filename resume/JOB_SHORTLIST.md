@@ -38,3 +38,16 @@ Cisco AI control plane (7+ yrs), Cisco DC networking test (3 yrs), Opplane netwo
 - Cisco Code with Cisco FY27 and University Hiring roles at careers.cisco.com
 - Arista, Juniper (HPE), Nokia, Ericsson, Qualcomm, Samsung R&D graduate pages
 - Research roles: Microsoft Research India, TCS Research, IISc/IIT project positions (the publications count more there)
+
+## Update 12 Dec: AI-datacentre networking roles open to freshers
+
+| Role | Company | Experience | Why it fits |
+|---|---|---|---|
+| [Software Engineer](https://to.indeed.com/aa2wqlmkn6y6) | Nexthop AI (AI-datacentre switches, well funded), Bengaluru | "all experience levels" | Names **congestion control**, packet processing and SONiC for AI workloads. The closest match to your research. |
+| [Software Engineer, routing protocols (DSE PI-Common)](https://to.indeed.com/aak9yvkn2mdn) | Cisco, Bengaluru | **0–3 yrs** | C/C++, OS, networking fundamentals; OSPF/BGP are a plus |
+| [Cloud Platform Engineer Intern](https://to.indeed.com/aagwpvscc26k) | SambaNova (AI chips), Bengaluru | Student, M.S. preferred | 12-week summer internship; TCP/IP, Linux, Python; return offers possible |
+| [Software Engineer, Routing (DSE)](https://to.indeed.com/aaqx4rnlh7pl) | Cisco, Bengaluru | Master's + 1–3 yrs (stretch) | Its preferred skills list "**QoS and congestion control**", which is exactly your topic |
+
+Not open to freshers: Cisco Industrial IoT AI (3–6 yrs), Arista AI-datacentre network engineer (5–8 yrs), Fireworks AI systems (PhD new grad).
+
+Skills these postings keep asking for: RDMA/RoCEv2, PFC/ECN/DCQCN, NCCL, SONiC. Your ECN/DCTCP/AQM work is the foundation of DCQCN, so you are one small project away from showing this on the résumé.

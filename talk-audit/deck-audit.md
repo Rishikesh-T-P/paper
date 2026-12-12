@@ -355,3 +355,23 @@ Checked the exported web page (HTML) against the live deck.
 - Slide transitions (fade), keyboard navigation, offline use: work. Offline, IBM Plex falls back to a similar monospace font.
 - Fixed: cover label "Bottleneck" wrapped to two lines in the export. Widened to 190 px with no-wrap (centre unchanged). The user's 9 px title nudge on the cover is kept.
 - Not fixable from the deck: arrival entrances (rise, fade, plot wipe) are not carried into the web-page export; the Slides format plays motion in Present only. Slides open complete in the export; nothing is hidden or lost.
+
+## Part 18 — PDF export audit against the paper (v44, report only)
+
+Paper PDF (39d7530d) is word-for-word identical to talk-audit/paper.txt. Deck PDF: 29 pages, current version (cover label on one line), all click reveals shown, no notes.
+
+Content vs paper:
+1. Slide 5: eq. (1) cited "[10], [15]"; the paper cites only [10] for (1) ([15] is for the MD function's role).
+2. Slide 4: "Our earlier TCP-aware AQM [13]"; paper says "One such mechanism [13]"; presenter is not an author of [13].
+3. Slide 14 title "Lowest or on-par latency" vs paper "lowest end-to-end latency at all RTTs" and takeaway 03 "lowest … latency": inconsistent.
+4. Slide 16: "area depends on axis order" is not in the paper.
+5. Slide 17 line 02: "no manual tuning" is not in the paper; T_B and ESN settings were chosen by sweeps.
+6. Slide 8 card B: "error 0.046" — paper names it MAE.
+7. Slide 6 says "mark if"; slide 3 and paper say drop or mark. Slide 3 "(ECN bit)": "bit" not in paper.
+
+Layout:
+8. Slides 13, 14: bottom captions sit ~8 px above the footer rule.
+9. Slide 6 legend wraps leaving "in (1)" alone; slide 7 legend splits τ̄(t) from "mean RTT"; slide 20 starts a line with ": leak rate"; slide 10 trailing β renders small.
+
+References: all 23 match the paper; [20] (ns-3) is listed but not cited on any slide.
+All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 130/100 Mbps, 2 ms, 65 pairs, 55/5/5, surges, 1000 s, 50–1000 s, five seeds, 40 s/50 s/H, floor 5, BDP/7, Table I, eqs (1)–(9), result claims) match.

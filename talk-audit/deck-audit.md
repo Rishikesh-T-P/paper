@@ -391,3 +391,10 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - setup: title cites ns-3 [20].
 - tput, latency: plots shrunk slightly (476→456 px; FCT 555→530 px) so captions clear the footer by ~23 px.
 - Kept: the user's 2 px nudge on the esn-how title. Checks clean; budget 10:50; no slide got denser.
+
+## Part 20 — Threshold-equation backup (v53)
+
+- New backup b3-threshold, after the ESN-equations backup: (01) f(q_th) = LHS of (2) with β̂_trial; (02) for w* ≥ Cτ, f(q_th) = q_th β̂_trial Cτ κ^(q_th+1), κ = 0.9, as in [13]; (03) new q_th = smallest integer with f(q_th) ≤ π/2, searched up from 5, bounded by the buffer size. Footnote: w* = mean of c_s, C = per-flow capacity of the output link, τ = measured minimum RTT averaged across flows. All from Sec. III-A of the paper.
+- All symbols are MathJax images (6 new assets). Three steps, no clicks; backups do not change the progress bar.
+- Threshold-updates slide notes now point to this backup.
+- Synced 12 of the user's editor edits (codesign, kiviat, latency, model, pipeline, problem, queues, router, setup, threshold, tput, b2-embed) before editing; none overwritten.

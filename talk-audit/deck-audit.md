@@ -345,3 +345,13 @@ Every title fits on one line. No other content changed.
 - **pipeline**: a 26 px footnote, "SDN: software-defined networking · ESN: echo state network".
 - **setup**: "Adaptive RED (ARED) [22]", as worded in the paper.
 - **Checks**: clean; budget 10:50; nothing reaches the footer.
+
+## Part 17 — Export cross-check (v44)
+
+Checked the exported web page (HTML) against the live deck.
+
+- Loops (SMIL): packet flows, queue, router, ESN network, threshold rings, set-up, thanks: all run; counts match the deck.
+- Click steps: identical on all 18 main slides (pipeline 4, ESN 3, adapt 2, the rest 0 or 1).
+- Slide transitions (fade), keyboard navigation, offline use: work. Offline, IBM Plex falls back to a similar monospace font.
+- Fixed: cover label "Bottleneck" wrapped to two lines in the export. Widened to 190 px with no-wrap (centre unchanged). The user's 9 px title nudge on the cover is kept.
+- Not fixable from the deck: arrival entrances (rise, fade, plot wipe) are not carried into the web-page export; the Slides format plays motion in Present only. Slides open complete in the export; nothing is hidden or lost.

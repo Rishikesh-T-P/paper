@@ -445,3 +445,16 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Backup "ESN equations (3)–(7)" removed (all on main slides); thanks list and s5 description updated; s2 description mentions deployment.
 - 20 main slides; prog widths round(1664·i/20); budget 11:45; cover checkpoints 5:15 / 7:00 / 10:40, hard stop 11:20.
 - New assets: ctcp, cst, eq9, bhatt.
+
+## Part 25 — Story-flow audit applied; training slide rebuilt (v60, artifact version 63)
+
+- M1: "β varies over time" card moved from the router slide to the threshold slide (shown with the timeline as the reason to recompute). Router: no clicks, ~0:20; threshold ~0:50.
+- M2/M3: training slide now shows "Downsample by D = 25", defines x_i, m = 9, ℓ = 1; (4) re-rendered in bold to match (3).
+- S1: ESN slide step 01 now "Estimate β from a time series that it shapes" (no fourth "β hidden").
+- S2: codesign link "it shapes the cwnd sawtooth over time".
+- S3: training notes refer back ("as we saw") instead of repeating the trough-to-peak reason.
+- S4: "mean absolute error 0.046" spelled out; RMSE moved to notes.
+- N1: Phase C eyebrows "Estimation (1/2)" (router) and "Estimation (2/2)" (deployment), matching the pipeline card.
+- Training slide layout: three columns (01 Prepare inputs (3), (4) · 02 Reservoir state (5) · 03 Ridge readout (6)), each with its picture above its equations; columns 02, 03 and the result card on clicks (3). (5) on two lines. Animations: sliding window, stacking states, pulsing readout; no keyTimes.
+- Budget 11:50; cover checkpoints 5:15 / 7:05 / 10:45, hard stop 11:20.
+- New assets: eq5b, eq4b, xi.

@@ -398,3 +398,13 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - All symbols are MathJax images (6 new assets). Three steps, no clicks; backups do not change the progress bar.
 - Threshold-updates slide notes now point to this backup.
 - Synced 12 of the user's editor edits (codesign, kiviat, latency, model, pipeline, problem, queues, router, setup, threshold, tput, b2-embed) before editing; none overwritten.
+
+## Part 21 — Method restructured as pipeline phases A–D (v55; Rishi's feedback)
+
+- New main order (18 slides): cover, queues, problem, model, codesign, pipeline, data (new, Phase A), esn-how (Phase B), esn-train (new, Phase B), router (Phase C), threshold (Phase D), setup, adapt, tput, latency, system, takeaways, thanks. The pipeline overview now comes before the router, and the router slide leads straight into the threshold slide.
+- data: why synthetic traces are needed, how they are generated (fluid model (1), Compound TCP forms [18], random congestion events), and the corpus (600 segments, 25 β points in [0.05, 0.95]). The figure is an illustration with shared cut times and a sweeping time cursor; Table I values are in the notes.
+- esn-how: three steps (input (3), reservoir state (5), readout (7)), each with a plain-words line; notes define the ESN and the reservoir state.
+- esn-train: which weights change (A and W_in random and never updated; W_out found once by ridge regression (6)); r_t is what updates at each step; animation of states stacking into R and one solve; 28 s, MAE 0.046, RMSE 0.093; normalisation (4) with stored μ, σ.
+- router: a horizontal Phase C flow (hosts → measurements → Little's law (8) → trained ESN → β̂_trial); the click explains why β drifts [16].
+- Time cuts: outline and Kiviat moved to backups (the Kiviat result is now one sentence in the system notes); pipeline 0:45→0:30 (2 clicks); router 0:50→0:35; esn-how 1:00→0:45. Budget 10:35.
+- Progress bars, sections, links and cover checkpoints updated. New assets: r_t, y_t. Checks clean; no editor edits since v53.

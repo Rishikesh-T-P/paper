@@ -489,3 +489,17 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - deck.css: added `.fragment.dim.visible{opacity:.4}.fragment.dim.current-fragment{opacity:1}`.
 - Timing: slide ~1:10; total 11:55; cover checkpoints 5:20 / 7:10 / 10:50.
 - Checks: chk.py clean, no keyTimes/calcMode, footnote ends above the footer, no img inside p, frames rendered at every click state.
+
+## Part 29 — presenter and MINDS-audience role-play, applied in v68
+- M1: speaker script trimmed from 1,827 to 1,466 spoken words (123 wpm over 11:55); trimmed detail moved to "If asked" (queues, problem, ESN, training data, ESN training, router, deployment, threshold).
+- M2: cover hard stop moved to 11:30 (the plan reaches takeaways at 11:25).
+- S1: slide 9 column 03 no longer dims; it stays bright with the result numbers.
+- S3: pipeline C pointer → "Estimation (2 slides)".
+- S4: thank-you Q&A pointers now name slides by title (deployment slide; the gap slide's title).
+- A1: slide 9 error given its scale: "β in [0.05, 0.95]".
+- A2: deployment row 1 merged to three boxes: Trace (8) → Mean-scale (9) → "Downsample, embed (3), normalise (4)" as in training.
+- A3: full title "multiplicative-decrease (MD)" wrapped (1,808 px), so the title stays and the MD legend line moved above AI.
+- A4: set-up metrics line expands FCT.
+- A6: τ (minimum RTT, in (2)) vs τ̄ (mean RTT, in (8)) added to threshold notes and the Q&A list.
+- Not applied, awaiting the user: S2 (slide 9 retitle), A5 ("radar chart" caption).
+- Checks: chk.py clean, budget 11:55, no keyTimes/calcMode, changed slides rendered.

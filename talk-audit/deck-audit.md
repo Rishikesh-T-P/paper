@@ -509,3 +509,5 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Fig. 2a band labels redrawn as "7 / 9 / 7 Mbps per source" (new asset qth_src); caption now "shaded: UDP surges of all 5 sources".
 - ESN training, readout picture: labels R and 1 under the state block and bias column, a bracket under both with R̃ = [R | 1] (new asset Rtdef); footnote adds "P: β label of each row"; click-3 note explains the bias column and P (paper, eq. (6)).
 - Checks: chk.py clean, budget 11:55; both slides rendered.
+
+- v71: adaptation click line simplified to "UDP surges to 45 % of the link: the 30 ms threshold drops 74 %, then recovers"; exact values (19 → 5 → 18) stay in the notes.

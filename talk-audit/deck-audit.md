@@ -419,3 +419,18 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Spoken links: problem → "the router estimates it itself, with reservoir computing"; codesign → "β shapes the sawtooth the router sees"; data → "the sawtooth from the model"; setup → "the ESN never saw DCTCP; this is the real test".
 - thanks: backup numbers corrected (threshold equation 22 added; outline 28; references 29–32); slide pointers fixed.
 - cover: checkpoints and hard stops recomputed; live cuts are throughput, then Kiviat.
+
+## Part 23 — ESN before the pipeline, no forward references (v58; checked against guide-ppt)
+
+- Order 5–10: stability condition → echo state network (general) → pipeline (compact) → A: data → B: training → C: router. Slides 1–5 and 10–19 unchanged; 19 main slides; budget 11:10.
+- Gap (slide 3): one-click chain "AQM stability needs TCP's parameters [10]–[12] → They live in the end hosts → The router cannot see them"; [13] as one small line.
+- Stability condition: removed the repeated threshold-policy line (slide 2 already has it).
+- ESN slide made general: h2 "An ESN keeps a fading memory; only its readout is trained". Input written as y_t (window of recent samples); no β, m or (3). Legend defines A, W_in, α_L, W_out and R̃ on the slide. Diagram label "input time series". Why card: "[16]; a modest corpus suffices". β̂ kept (user's choice).
+- Pipeline: "Idea" strip removed; h2 "Train the ESN offline; use it at the router".
+- Training slide: h2 "One regression on the synthetic corpus fits the readout". Steps: (3) with m = 9 and the trough-to-peak reason → states R → ridge (6). Weights table removed. Rows/pulse animation rebuilt without keyTimes (skill player rule).
+- Router: card is general, using the paper's wording (traffic mix changes; some variants vary their cut); DCTCP is now explained only on the set-up slide.
+- Threshold: legend no longer repeats β̂_trial.
+- Set-up: corrected "access links set the RTT" to "their delay sets the RTT" (paper: propagation delay); UDP "2 Mbps each", "surges per source"; new line "ESN · trained on Compound TCP traces · tested here on DCTCP".
+- Threshold adaptation: "Other AQMs: a fixed threshold or a fixed setpoint · ours moves with the traffic" (paper: ARED/DCTCP-K fixed thresholds; CoDel/PIE fixed setpoint); surges per UDP source.
+- Kiviat click no longer repeats the title; takeaways 05 removed and 01 reworded; latency notes no longer point ahead.
+- Thanks Q&A notes list backups by title (skill rule). Cover checkpoints updated. New asset: R̃.

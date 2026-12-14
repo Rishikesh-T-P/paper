@@ -511,3 +511,10 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Checks: chk.py clean, budget 11:55; both slides rendered.
 
 - v71: adaptation click line simplified to "UDP surges to 45 % of the link: the 30 ms threshold drops 74 %, then recovers"; exact values (19 → 5 → 18) stay in the notes.
+
+## Part 31 — story-led speaker notes, v73
+- All 20 main slides: notes rewritten to say only what the slide does not (meaning, "so what", bridge); no equations or symbols read aloud; one thread: the router is blind to β → teach it to see β → does it work?
+- Notes layout: time and clicks, one or two "Say" lines per click, then the existing "If asked" lines (kept for Q&A). Picture/Technical/Link narration removed.
+- Spoken script about 1,000 words. Budget 10:10 (1:50 buffer); cover checkpoints 4:45 / 6:15 / 9:15; hard stop at 10:30. Cut list unchanged.
+- Wording that is the presenter's framing, not the paper's, approved by the user: "the same dance", "Remember β: the whole talk is about it", "Does it survive a packet simulator?", "The honest price", "First worry", "Next, we take on the learning-based AQMs".
+- Checks: chk.py clean (click counts match).

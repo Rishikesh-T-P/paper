@@ -470,3 +470,14 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Budget 11:40; cover checkpoints 5:05 / 6:55 / 10:35, hard stop 11:20.
 
 - v65: ESN slide step 01 rebuilt as a row (text, β image, text) — the editor rejects an <img> inside a <p>. Scanned all slides: no other image sits inside a text block.
+
+## Part 27 — Training-slide animations tied to the equations; clearer "needs memory"; takeaways fill the slide (artifact version 66)
+
+- Training slide, one loop per column, each acting out its equation (no keyTimes; steps 0.7–0.8 s):
+  - 01 (3), (4): a 9-sample window lights up on the downsampled trace → one row of bars Y_e[i] → centred and scaled bars Y_n → window steps on (9 s).
+  - 02 (5): dot y_t enters through W_in → nodes dim (the 1 − α_L term) → nodes respond (rings; tanh via A) → new orange row r_t drops into R (11.2 s).
+  - 03 (6): R gains a bias column of 1s (R̃) → P (β labels) beside it → arrow to "one solve" → W_out box highlights (6.4 s).
+  - Labels are the equations' symbols (maths images); column 02 adds "y_t: row t of Y_n". ~1:05.
+- ESN slide 02: "β sets how deep each cut is; that shows only over a stretch of samples" (refers back to the model slide).
+- Takeaways: 38 px items, Scope/Next directly below, block centred; no new content.
+- Budget 11:50; checkpoints 5:15 / 7:05 / 10:45.

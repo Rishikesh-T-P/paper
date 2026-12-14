@@ -468,3 +468,5 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Takeaways 01: "An ESN, trained once offline on synthetic traces, estimates β from router data alone."
 - Router: flow boxes taller (260 px).
 - Budget 11:40; cover checkpoints 5:05 / 6:55 / 10:35, hard stop 11:20.
+
+- v65: ESN slide step 01 rebuilt as a row (text, β image, text) — the editor rejects an <img> inside a <p>. Scanned all slides: no other image sits inside a text block.

@@ -434,3 +434,14 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Threshold adaptation: "Other AQMs: a fixed threshold or a fixed setpoint · ours moves with the traffic" (paper: ARED/DCTCP-K fixed thresholds; CoDel/PIE fixed setpoint); surges per UDP source.
 - Kiviat click no longer repeats the title; takeaways 05 removed and 01 reworded; latency notes no longer point ahead.
 - Thanks Q&A notes list backups by title (skill rule). Cover checkpoints updated. New asset: R̃.
+
+## Part 24 — Plain ESN slide, equations at training, new Deployment slide (v59)
+
+- ESN slide: no equations. Title "An ESN reads a hidden parameter from a time series"; steps The task → What it needs (memory) → The ESN (fixed reservoir, trained readout, one regression); diagram labels "fixed", "trained", "reservoir: memory". Why card kept.
+- Training data: adds i(w) = αw(t)^(k−1), d(w) = βw(t) (Compound TCP [18]).
+- Training: now holds (3), (4), (5), (6) with symbol legends; results card moved under the diagram; 3 clicks.
+- Router: ends at the average cwnd trace c_s(t) (Little's law); title "The router rebuilds the average cwnd from packets"; ESN boxes moved out.
+- New slide "deploy" (Phase C · Deployment): c_s (8) → mean-scale (9) → downsample D = 25 → embed (3) → normalise (4) with stored μ, σ ("as in training") → trained ESN → β̂(t) (7) → time-mean in [0.05, 0.95] → β̂_trial (click; under 40 ms). Eq. (9) shown below. Paper: Sec. III-B, Fig. 1 Phase C.
+- Backup "ESN equations (3)–(7)" removed (all on main slides); thanks list and s5 description updated; s2 description mentions deployment.
+- 20 main slides; prog widths round(1664·i/20); budget 11:45; cover checkpoints 5:15 / 7:00 / 10:40, hard stop 11:20.
+- New assets: ctcp, cst, eq9, bhatt.

@@ -520,3 +520,7 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Checks: chk.py clean (click counts match).
 
 - v74: training-data card reworded: "β changes only how deep each cut is, not when it happens. So one training set covers any TCP that cuts its window by a fraction".
+
+## Part 32 — fewer clicks, v75
+- Main-talk clicks 20 → 12. ESN: 3 → 1 (points 02–03 always visible; "Why an ESN?" on click). Adaptation: 2 → 1 (both lines together). Deployment, set-up, throughput, latency, Kiviat: 1 → 0. Pipeline kept at 1 (user's choice); ESN training kept at 4.
+- Notes merged accordingly (click lines folded into "Say"); chk.py clean, budget 10:10.

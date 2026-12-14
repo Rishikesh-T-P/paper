@@ -503,3 +503,9 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - A6: τ (minimum RTT, in (2)) vs τ̄ (mean RTT, in (8)) added to threshold notes and the Q&A list.
 - Not applied, awaiting the user: S2 (slide 9 retitle), A5 ("radar chart" caption).
 - Checks: chk.py clean, budget 11:55, no keyTimes/calcMode, changed slides rendered.
+
+## Part 30 — surge percentages and R̃ definition, v70
+- Threshold adaptation: click line now "9 Mbps per UDP source, so UDP takes 45 % of the link: at 30 ms the threshold falls 74 %, 19 → 5 packets, then recovers to 18". 45 % = 5 sources × 9 Mbps / 100 Mbps (paper: each UDP source's rate rises). Threshold values read exactly from the vector data of Fig. 2a (one seed; integer packets): 30 ms 19→5→18; 150 ms 40→35→39 (−12.5 %); 300 ms 48→43→48 (−10 %). The paper's text gives no percentages; notes say so.
+- Fig. 2a band labels redrawn as "7 / 9 / 7 Mbps per source" (new asset qth_src); caption now "shaded: UDP surges of all 5 sources".
+- ESN training, readout picture: labels R and 1 under the state block and bias column, a bracket under both with R̃ = [R | 1] (new asset Rtdef); footnote adds "P: β label of each row"; click-3 note explains the bias column and P (paper, eq. (6)).
+- Checks: chk.py clean, budget 11:55; both slides rendered.

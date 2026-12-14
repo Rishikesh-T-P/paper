@@ -518,3 +518,5 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Spoken script about 1,000 words. Budget 10:10 (1:50 buffer); cover checkpoints 4:45 / 6:15 / 9:15; hard stop at 10:30. Cut list unchanged.
 - Wording that is the presenter's framing, not the paper's, approved by the user: "the same dance", "Remember β: the whole talk is about it", "Does it survive a packet simulator?", "The honest price", "First worry", "Next, we take on the learning-based AQMs".
 - Checks: chk.py clean (click counts match).
+
+- v74: training-data card reworded: "β changes only how deep each cut is, not when it happens. So one training set covers any TCP that cuts its window by a fraction".

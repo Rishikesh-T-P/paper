@@ -458,3 +458,13 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Training slide layout: three columns (01 Prepare inputs (3), (4) · 02 Reservoir state (5) · 03 Ridge readout (6)), each with its picture above its equations; columns 02, 03 and the result card on clicks (3). (5) on two lines. Animations: sliding window, stacking states, pulsing readout; no keyTimes.
 - Budget 11:50; cover checkpoints 5:15 / 7:05 / 10:45, hard stop 11:20.
 - New assets: eq5b, eq4b, xi.
+
+## Part 26 — Lighter ESN, pipeline map, calm training slide (artifact version 64)
+
+- ESN slide: definition line removed; diagram enlarged to 900 px; plain labels "input time series", "fixed, random: the memory", "trained readout"; 12 node flickers removed (only the sliding window moves); three one-line points (Task · Needs memory · ESN [17]) and the "Why an ESN?" card; ~0:40, 3 clicks.
+- Pipeline: SDN expansion moved under its header; each card has a grey pointer to its slides (Training data · Training · Router, Deployment · Threshold updates).
+- Training slide: one thin static picture per column (corpus → windows; reservoir → R; R̃, P → W_out); definitions cut to one line per column; all animation removed; λ defined; ~0:55, 3 clicks. M1: link now names "The router rebuilds the average cwnd from packets".
+- Threshold adaptation: plot enlarged to 576×650 (limited by its tall aspect ratio).
+- Takeaways 01: "An ESN, trained once offline on synthetic traces, estimates β from router data alone."
+- Router: flow boxes taller (260 px).
+- Budget 11:40; cover checkpoints 5:05 / 6:55 / 10:35, hard stop 11:20.

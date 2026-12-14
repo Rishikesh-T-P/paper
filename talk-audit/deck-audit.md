@@ -408,3 +408,14 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - router: a horizontal Phase C flow (hosts → measurements → Little's law (8) → trained ESN → β̂_trial); the click explains why β drifts [16].
 - Time cuts: outline and Kiviat moved to backups (the Kiviat result is now one sentence in the system notes); pipeline 0:45→0:30 (2 clicks); router 0:50→0:35; esn-how 1:00→0:45. Budget 10:35.
 - Progress bars, sections, links and cover checkpoints updated. New assets: r_t, y_t. Checks clean; no editor edits since v53.
+
+## Part 22 — ESN defined on the slide; story links; no redundancy (v57)
+
+- Synced the user's editor change first: Kiviat moved back into the main talk (after system). Restored its progress bar and notes; it is live cut 2. Main talk: 19 slides; budget 11:25 (the user accepts up to about 12 min).
+- pipeline: new "Idea" strip: β shapes the cwnd sawtooth, so an echo state network (ESN) can learn to read it from the router's trace. The phase cards are now plain one-line descriptions. Removed the numbers repeated on later slides (28 s, MAE, 40 ms, 50 s) and the two summary cards. 1 click.
+- esn-how: title "What is an echo state network?"; definition line "A recurrent neural network [17]: a fixed, random reservoir and a trained linear readout"; new click "Why an ESN? Reservoir models have tracked time-varying parameters [16]; training is one regression". Removed the diagram legend, which the training slide repeated. 3 clicks.
+- [16] and the LSTM/transformer reasoning now appear only on the ESN slide. Removed from the router card and the training notes.
+- router: the click card now reads "β drifts … so one estimate is not enough", leading into Phase D.
+- Spoken links: problem → "the router estimates it itself, with reservoir computing"; codesign → "β shapes the sawtooth the router sees"; data → "the sawtooth from the model"; setup → "the ESN never saw DCTCP; this is the real test".
+- thanks: backup numbers corrected (threshold equation 22 added; outline 28; references 29–32); slide pointers fixed.
+- cover: checkpoints and hard stops recomputed; live cuts are throughput, then Kiviat.

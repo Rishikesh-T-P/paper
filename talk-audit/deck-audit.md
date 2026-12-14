@@ -481,3 +481,11 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - ESN slide 02: "β sets how deep each cut is; that shows only over a stretch of samples" (refers back to the model slide).
 - Takeaways: 38 px items, Scope/Next directly below, block centred; no new content.
 - Budget 11:50; checkpoints 5:15 / 7:05 / 10:45.
+
+## Part 28 — slide 9 (esn-train) minimal rebuild, v67
+- Focus by dimming over 4 clicks: on arrival the title, three empty frames and headings (01 Embed + normalise, 02 Reservoir, 03 Readout) are the road map; clicks 1–3 light one column each and dim the earlier ones to 40 %; click 4 shows two result numbers (28 s on one CPU core · 0.046 mean absolute error, unseen segments).
+- Pictures sit in 528×244 frames with thin grey arrows between them; per-column legends were replaced by one 26 px grey footnote line (D, x_i, m, ℓ, μ, σ, y_t, α_L, λ).
+- Orange is kept only for new things (the window, the newest r_t row, W_out); Y_n bars are now slate, the y_t dot ink and the node rings grey.
+- deck.css: added `.fragment.dim.visible{opacity:.4}.fragment.dim.current-fragment{opacity:1}`.
+- Timing: slide ~1:10; total 11:55; cover checkpoints 5:20 / 7:10 / 10:50.
+- Checks: chk.py clean, no keyTimes/calcMode, footnote ends above the footer, no img inside p, frames rendered at every click state.

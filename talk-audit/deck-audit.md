@@ -524,3 +524,5 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 ## Part 32 — fewer clicks, v75
 - Main-talk clicks 20 → 12. ESN: 3 → 1 (points 02–03 always visible; "Why an ESN?" on click). Adaptation: 2 → 1 (both lines together). Deployment, set-up, throughput, latency, Kiviat: 1 → 0. Pipeline kept at 1 (user's choice); ESN training kept at 4.
 - Notes merged accordingly (click lines folded into "Say"); chk.py clean, budget 10:10.
+
+- v76 takeaways: order is now estimate β → threshold "re-tuned periodically" → "Light enough for deployment at a router." → ns-3 results; loss line removed from the slide (still said aloud: "for slightly more loss"); notes updated.

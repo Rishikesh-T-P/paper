@@ -532,3 +532,5 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Clicks 4 → 3: column 01 shows on arrival; click 1 = column 02 (plus a faded overlay over column 01, since the format turns :has() into fixed classes); click 2 = column 03; click 3 = result numbers.
 - Notes: merged arrival line; new "If asked (why not R̃⁻¹P)" answer: R̃ is tall, so least squares with a ridge penalty; the ones column is the bias (intercept).
 - chk.py now counts fragments sharing a data-fragment-index as one click. Built on the page-saved version 1797317479-3012 (identical to local).
+
+- v87 cover: removed the slide-only background (#ECE8DF) so the cover uses the deck paper colour like every other slide; kept the user's title nudge (translate 0 9px). Built on the live page-saved cover.

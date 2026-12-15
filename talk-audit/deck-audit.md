@@ -526,3 +526,9 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - Notes merged accordingly (click lines folded into "Say"); chk.py clean, budget 10:10.
 
 - v76 takeaways: order is now estimate β → threshold "re-tuned periodically" → "Light enough for deployment at a router." → ns-3 results; loss line removed from the slide (still said aloud: "for slightly more loss"); notes updated.
+
+## Part 33 — slide 9 readout label and 3 clicks, v85
+- Readout picture: "one solve" replaced by the maths label "solve R̃ W_out ≈ P" (asset solveRWP), so R̃ and P beside an arrow can't be read as a product R̃·P. P column and arrow now always visible (no fade); only the bias column and the W_out outline still loop.
+- Clicks 4 → 3: column 01 shows on arrival; click 1 = column 02 (plus a faded overlay over column 01, since the format turns :has() into fixed classes); click 2 = column 03; click 3 = result numbers.
+- Notes: merged arrival line; new "If asked (why not R̃⁻¹P)" answer: R̃ is tall, so least squares with a ridge penalty; the ones column is the bias (intercept).
+- chk.py now counts fragments sharing a data-fragment-index as one click. Built on the page-saved version 1797317479-3012 (identical to local).

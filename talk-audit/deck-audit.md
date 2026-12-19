@@ -534,3 +534,18 @@ All other numbers and claims (28 s, 40 ms, 0.046/0.093, 600, 875, 2.1 s, 2084, 1
 - chk.py now counts fragments sharing a data-fragment-index as one click. Built on the page-saved version 1797317479-3012 (identical to local).
 
 - v87 cover: removed the slide-only background (#ECE8DF) so the cover uses the deck paper colour like every other slide; kept the user's title nudge (translate 0 9px). Built on the live page-saved cover.
+
+## Part 34 — Annotated-PDF changes (v90)
+
+Applied from the reviewer's annotated PDF (pages 1–7) plus the relevance concern:
+- Cover: author line as in the paper, "Rishikesh T P and Sreelakshmi Manjunath", speaker bold and underlined; "with Dr" removed.
+- Short references at the bottom of every citing slide (queues, problem, gap, model, codesign, esn-how, data, setup, takeaways): first author et al., "title", short venue, year. Full lists stay on the reference backups. ECN definition moved into the queues reference block.
+- New slide "gap" (after problem): "This work lets the router learn what it cannot see". The gap row with [10]–[13]; a click reveals "This work" in plain words, no references or symbols. Problem slide now lists existing AQMs only, retitled "Existing AQMs are hand-tuned, static or heavy", 0 clicks.
+- Model legend w, p, τ and the codesign condition line τ, C, w* are MathJax images. Single-letter variables inside sentences (β, μ, σ, λ, ℓ, D, m, t, P, d, w) use a serif-italic `.mi` span so they match the maths font without breaking line wrap.
+- Codesign title: "Choosing the AQM threshold needs the hidden MD parameter"; equation 0.85× with the "stable ⇒ short queue" line beside it; old translate offsets removed.
+- esn-how: "Echo State Network [17]"; diagram 0.955× to fit the references.
+- Pipeline: "At the router" (SDN removed); SDN now only as a Q&A line on the thank-you slide, from the paper's Sec. III text.
+- Takeaway 01: "The router learns the hidden TCP setting itself; the end hosts don't have to report it."
+- Notes: bridge lines on pipeline, setup and takeaways; threshold notes drop SDN.
+- 21 main slides, plan 10:30 (1:30 buffer), 12 clicks; checkpoints 5:05 / 6:35 / 9:35, hard stop 10:50.
+- Wording not in the paper, to confirm: gap slide title and "This work" boxes; problem title; takeaway 01; note bridges; "et al." in place of "et. al.".

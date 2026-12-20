@@ -549,3 +549,11 @@ Applied from the reviewer's annotated PDF (pages 1–7) plus the relevance conce
 - Notes: bridge lines on pipeline, setup and takeaways; threshold notes drop SDN.
 - 21 main slides, plan 10:30 (1:30 buffer), 12 clicks; checkpoints 5:05 / 6:35 / 9:35, hard stop 10:50.
 - Wording not in the paper, to confirm: gap slide title and "This work" boxes; problem title; takeaway 01; note bridges; "et al." in place of "et. al.".
+
+## Part 35 — Speaker notes rewritten for logical flow (v91)
+
+- Every main slide's Say/Click lines rewritten so each opens with the question the previous slide raised (why queues → how AQMs set the threshold → what is missing → which setting → why it matters → how to estimate it → steps A–D → does it work → summary).
+- No citation numbers or pointers to other slides in any spoken line; "If asked" lines kept for Q&A.
+- Cover opening: "Good morning … joint work with Dr Sreelakshmi Manjunath … In this talk, the router learns it."
+- esn-how 0:35 → 0:40 (need → what it is → how it works; click: why it suits). Plan 10:35 (1:25 buffer); checkpoints 5:10 / 6:40 / 9:40, hard stop 10:55. About 1,070 spoken words.
+- Wording is mine (analogies such as "echoing around the links", the step-by-step bridges); facts are from the paper.

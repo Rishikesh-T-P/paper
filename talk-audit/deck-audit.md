@@ -557,3 +557,10 @@ Applied from the reviewer's annotated PDF (pages 1–7) plus the relevance conce
 - Cover opening: "Good morning … joint work with Dr Sreelakshmi Manjunath … In this talk, the router learns it."
 - esn-how 0:35 → 0:40 (need → what it is → how it works; click: why it suits). Plan 10:35 (1:25 buffer); checkpoints 5:10 / 6:40 / 9:40, hard stop 10:55. About 1,070 spoken words.
 - Wording is mine (analogies such as "echoing around the links", the step-by-step bridges); facts are from the paper.
+
+## Part 36 — Classical AQM examples; UDP surges (v100)
+
+- problem: "Classical AQMs, e.g. RED [22], DCTCP-K [1]" — both from the paper (ARED's reference names RED; DCTCP-K is the paper's fixed-threshold baseline). Refs [1], [22] added; abbreviations moved into the reference block; notes mention both. The paper's introduction itself names no classical example: the choice is mine, to confirm.
+- setup: UDP node reads "rate surges over time" (paper: each source rises from 2 Mbps to 4–10 Mbps in two or three surges).
+- model: legend "w: average congestion window (cwnd)" — cwnd was defined only in the problem footnote, which no longer has it.
+- Built on the live version 1797869089-1198 (includes the user's cover logo nudge).

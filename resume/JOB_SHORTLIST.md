@@ -75,3 +75,12 @@ Research years are not industry years. On every form, enter industry experience 
 | Earlier list | HPE, Cisco pyATS, Tejas, Aptiv Edge AI, Google DC Networking | 1–4 yrs | Varies | See Tier B above |
 
 Not eligible even with 2 yrs: Uber Scientist II (2+ yrs **industry** after an MS), Amazon MLE II (3+ non-internship), Microsoft SWE 2 Azure Network Device Health (5+; but the team is a perfect topic match, so target it through Microsoft new-grad hiring), Cytiva Research AI (4+), HPE AI research (PhD + 5).
+
+## Update 23 Dec (second pass): posted 9–21 Dec
+
+| Role | Company | Posted | Résumé | Fit | Watch out |
+|---|---|---|---|---|---|
+| [Software Engineer, Class of 2027](https://to.indeed.com/aaqn9qmv6kzj) | Bank of America (BA Continuum), Mumbai | 12 Dec | Networking SDE | **Freshers only, 2027 batch, M.Tech allowed, CGPA 6+**; C++/Python, Linux; tracks include network security, SRE, AI/ML | Majors listed: CS/CE/IT/MnC/DSAI. Your M.Tech is in the School of Computing and Electrical Engineering, so apply and state the school name exactly |
+| [ML Intern (6 months, chance of a full-time offer)](https://to.indeed.com/aacc7dlhfzww) | Entrupy, Bengaluru (remote or hybrid) | 9 Dec | ML Engineer | Bachelor's or Master's students; PyTorch, probability, linear algebra; "market-competitive" pay | Computer-vision work; 6 months needs advisor approval |
+
+Checked, not eligible: Cisco Enterprise Switching (5–8 yrs), Cisco Cygnus CI/CD (5–6 yrs Python), Everseen Applied AI (3–5 yrs), The Hartford Agentic AI (4+), Ericsson validation (6+).

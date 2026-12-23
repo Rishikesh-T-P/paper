@@ -30,12 +30,17 @@
 % ---------- variant switch ----------
 \newif\ifml
 \ifdefined\MLVARIANT \mltrue \fi
+\newif\ifgen            % general software engineer (e.g. bank / large-company graduate hiring)
+\ifdefined\GENVARIANT \gentrue \fi
+\newif\ifaskcampus      % show the Ask Campus LLM bullet
+\ifml \askcampustrue \fi
+\ifgen \askcampustrue \fi
 
 % ---------- metadata (read by some ATS) ----------
 \hypersetup{
   pdfauthor={Rishikesh T P},
   pdftitle={Rishikesh T P - Resume},
-  pdfsubject={\ifml ML Engineer\else Networking Software Engineer\fi},
+  pdfsubject={\ifml ML Engineer\else\ifgen Software Engineer\else Networking Software Engineer\fi\fi},
   pdfkeywords={TCP, congestion control, active queue management, ns-3, C++, Python, PyTorch, Mamba, WebRTC, IIT Mandi}
 }
 
@@ -75,9 +80,11 @@
 \vspace{-2pt}
 \ifml
 \textbf{Machine learning engineer for networked systems:} sequence models (Mamba, LSTM, echo state networks) for network time series, evaluated on held-out conditions; an accepted workshop paper and a conference paper under review.
+\else\ifgen
+\textbf{Software engineer:} full-stack JavaScript, C++ and Python on Linux; built and runs, alone, a campus app in daily use at IIT Mandi, including an LLM assistant; research in machine learning for networked systems, with an accepted workshop paper and a conference paper under review.
 \else
 \textbf{Networking software engineer:} TCP congestion control, router queue management, ns-3 (C++) and WebRTC; an accepted workshop paper, a conference paper under review, and a campus app in wide use at IIT Mandi.
-\fi
+\fi\fi
 
 % ======================= EDUCATION =======================
 \section{Education}
@@ -96,10 +103,10 @@
 \begin{itemize}
   \item Reduced the mean queueing delay at the router relative to \textbf{ARED, CoDel and DropTail} at comparable or higher throughput, over a range of round-trip times in ns-3, owing to a threshold co-designed with end-host TCP parameters.
   \item Designed an \textbf{echo state network} that infers TCP's multiplicative-decrease factor, a parameter opaque to the network, from traffic sampled passively at the router, and used it to re-tune a stability-based ECN-marking threshold suited to SDN.
-\ifml\else
+\ifml\else\ifgen\else
   \item Estimated the average congestion window at the router from \textbf{packet captures (pcap)} using Little's law, thereby removing the need to instrument the end hosts, and validated the estimate on held-out simulation seeds.
   \item Extended the evaluation to a \textbf{parking-lot topology}, several TCP variants including BBR, and higher link speeds, and vectorised the controller's packet-trace processing so that such runs remain tractable.
-\fi
+\fi\fi
 \end{itemize}}
 
 \newcommand{\mambats}{%
@@ -131,9 +138,10 @@
 \project{iitmandi.app: anonymous campus super-app (built and launched solo)}{\href{https://iitmandi.app/}{iitmandi.app}}
 \begin{itemize}
   \item Built and launched a \textbf{progressive web app} adopted by a large share of IIT Mandi students, with a forum, direct messages, a live bus tracker, timetable and marketplace, on Cloudflare, Firebase and Supabase.
-\ifml
+\ifaskcampus
   \item Built Ask Campus, an \textbf{LLM assistant} that streams answers over SSE and fails over across several LLM providers, with guardrails, rate limits and a prompt-based evaluation harness in Python.
-\else
+\fi
+\ifml\else
   \item Built real-time multiplayer for a 3D campus game with compact \textbf{binary state frames over WebRTC} DataChannels to nearby peers, a Cloudflare WebSocket relay for peers behind strict NATs, and token-bucket rate limiting.
 \fi
 \end{itemize}
@@ -152,13 +160,19 @@
 \textbf{Languages:} Python\sep C++\sep JavaScript\sep SQL\sep Bash\\
 \textbf{Networking:} TCP/IP\sep congestion control (NewReno, CUBIC, BBR, DCTCP)\sep AQM\sep ECN\sep ns-3\\
 \textbf{Tools:} Linux\sep Git\sep Slurm/HPC (NVIDIA DGX B200)\sep LaTeX\sep Cloudflare Workers\\
+\else\ifgen
+\textbf{Languages:} C++\sep Python\sep JavaScript\sep SQL\sep Bash\\
+\textbf{CS fundamentals:} Data structures and algorithms\sep object-oriented programming\sep computer networks (TCP/IP)\\
+\textbf{Full-stack web:} WebRTC\sep WebSockets\sep server-sent events\sep Cloudflare Workers\sep Firebase\sep Supabase/PostgreSQL\\
+\textbf{AI/ML:} PyTorch\sep scikit-learn\sep NumPy\sep pandas\sep LLM integration\\
+\textbf{Tools:} Linux\sep Git\sep Slurm/HPC\sep LaTeX\\
 \else
 \textbf{Networking:} TCP/IP\sep routing and switching (BGP, OSPF, VLAN)\sep congestion control (CUBIC, BBR, DCTCP)\sep AQM\sep ECN\sep ns-3\sep pcap\sep WebRTC\\
 \textbf{Languages:} C++\sep Python\sep JavaScript\sep SQL\sep Bash\\
 \textbf{CS fundamentals:} Data structures and algorithms\sep object-oriented programming\sep multithreading and concurrency\\
 \textbf{Machine learning:} PyTorch\sep scikit-learn\sep NumPy\sep pandas\sep state-space models (Mamba)\sep LSTM\\
 \textbf{Tools:} Linux\sep Git\sep Slurm/HPC\sep Cloudflare Workers\sep PostgreSQL\sep LaTeX\\
-\fi
+\fi\fi
 % Optional: add 3-4 courses only if they add keywords not shown above, e.g.
 % \textbf{Relevant coursework:} Computer Networks\sep Operating Systems\sep Data Structures and Algorithms
 

@@ -10,5 +10,7 @@ build() {  # $1 = output name, $2 = TeX prefix
 }
 build Rishikesh_TP_Resume_NetworkingSDE ""
 build Rishikesh_TP_Resume_MLEngineer '\def\MLVARIANT{}'
+build Rishikesh_TP_Resume_SoftwareEngineer '\def\GENVARIANT{}'
 python3 ats_check.py out/Rishikesh_TP_Resume_NetworkingSDE.pdf --keywords keywords/networking_sde.txt
 python3 ats_check.py out/Rishikesh_TP_Resume_MLEngineer.pdf --keywords keywords/ml_engineer.txt
+python3 ats_check.py out/Rishikesh_TP_Resume_SoftwareEngineer.pdf --keywords keywords/networking_sde.txt

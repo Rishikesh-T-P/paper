@@ -84,3 +84,16 @@ Not eligible even with 2 yrs: Uber Scientist II (2+ yrs **industry** after an MS
 | [ML Intern (6 months, chance of a full-time offer)](https://to.indeed.com/aacc7dlhfzww) | Entrupy, Bengaluru (remote or hybrid) | 9 Dec | ML Engineer | Bachelor's or Master's students; PyTorch, probability, linear algebra; "market-competitive" pay | Computer-vision work; 6 months needs advisor approval |
 
 Checked, not eligible: Cisco Enterprise Switching (5–8 yrs), Cisco Cygnus CI/CD (5–6 yrs Python), Everseen Applied AI (3–5 yrs), The Hartford Agentic AI (4+), Ericsson validation (6+).
+
+## Update 23 Dec: targeted search (Nexthop, NVIDIA, Cisco routing, AI-infra startups)
+
+| Role | Where | Experience | Status | Résumé |
+|---|---|---|---|---|
+| [Cisco Software Engineer (Evergreen), India, job 2015359](https://careers.cisco.com/global/en/job/CISCISGLOBAL2015359EXTERNALENGLOBAL/Software-Engineer-Evergreen-Full-Time-India-Engineering-UHR) | India (mainly Bengaluru), hybrid | 0 years | Evergreen pipeline; open status not confirmed | Networking SDE |
+| [Cisco Software Engineer, Routing Protocols](https://jobs.cisco.com/jobs/ProjectDetail/Software-Engineer-Routing-Protocols-1-to-3-years/1443883) | India | 1+ years | Old listing (2025); probably closed | Networking SDE |
+| [NVIDIA System Software Engineer, New College Grad 2027](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/System-Software-Engineer---New-College-Grad-2027_JR2031573) | Location not confirmed (likely US) | New grad | Open | Networking SDE |
+| [NVIDIA C++ Software Engineer, Infrastructure Tools, NCG 2027](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/C---Software-Engineer--Infrastructure-Tools---New-College-Grad-2027_JR2027431) | Location not confirmed | New grad | Open | Networking SDE |
+| [Nexthop AI careers](https://nexthopai.bamboohr.com/careers) | Bengaluru office | India roles seen: 3–5+ yrs; new-grad role is Santa Clara | Check in a browser | Networking SDE |
+
+Not eligible: NVIDIA Bengaluru networking roles (5+ yrs); Sarvam AI infra/performance/platform roles (3–5+ yrs).
+Leads to check: Yotta (Shakti Cloud), E2E Networks (GPU cloud), Together AI and Nebius in Bengaluru.

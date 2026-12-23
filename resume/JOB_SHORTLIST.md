@@ -51,3 +51,12 @@ Cisco AI control plane (7+ yrs), Cisco DC networking test (3 yrs), Opplane netwo
 Not open to freshers: Cisco Industrial IoT AI (3–6 yrs), Arista AI-datacentre network engineer (5–8 yrs), Fireworks AI systems (PhD new grad).
 
 Skills these postings keep asking for: RDMA/RoCEv2, PFC/ECN/DCQCN, NCCL, SONiC. Your ECN/DCTCP/AQM work is the foundation of DCQCN, so you are one small project away from showing this on the résumé.
+
+## Update 23 Dec: new finds
+
+| Role | Company | Résumé | Fit | Watch out |
+|---|---|---|---|---|
+| [AI Research Intern](https://to.indeed.com/aagrtxnqvhks) | Proofpoint (cybersecurity MNC), Hyderabad, posted 3 Dec | ML Engineer | Current students; LLMs, AI agents, research mindset, reliable AI workflows: Ask Campus plus your papers | Focus is agentic AI for security; the stipend isn't stated ("competitive compensation") |
+| [SDE-I (campus hiring)](https://to.indeed.com/aaxq6tj4nmxv) | Bluphlux, Hyderabad | Networking SDE | M.Tech eligible; DSA, OS, networks, plus ML/DL "a strong plus" | Posted July, may be closed; pay set by assessment |
+
+Checked and not eligible: Rubrik CPD Winter Intern (CGPA 8+), Zycus Software Intern 2027 (B.Tech only, 80% in 10th, 12th and B.Tech, Java), Cisco ML Engineer Hyderabad (3+ yrs), Airbus SWE (4–7 yrs), Google ML Infrastructure early career (PhD only).

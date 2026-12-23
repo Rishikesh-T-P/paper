@@ -60,3 +60,18 @@ Skills these postings keep asking for: RDMA/RoCEv2, PFC/ECN/DCQCN, NCCL, SONiC. 
 | [SDE-I (campus hiring)](https://to.indeed.com/aaxq6tj4nmxv) | Bluphlux, Hyderabad | Networking SDE | M.Tech eligible; DSA, OS, networks, plus ML/DL "a strong plus" | Posted July, may be closed; pay set by assessment |
 
 Checked and not eligible: Rubrik CPD Winter Intern (CGPA 8+), Zycus Software Intern 2027 (B.Tech only, 80% in 10th, 12th and B.Tech, Java), Cisco ML Engineer Hyderabad (3+ yrs), Airbus SWE (4–7 yrs), Google ML Infrastructure early career (PhD only).
+
+## Update 23 Dec: roles asking for 1–3 years (apply honestly)
+
+Research years are not industry years. On every form, enter industry experience as **0**. Describe the research role (2025–present) as research or relevant experience. "Relevant experience" can include research; "non-internship professional" or "industry" experience cannot.
+
+| Role | Company | Asks | Research counts? | Fit |
+|---|---|---|---|---|
+| [Applied Scientist, International ML](https://to.indeed.com/aag8mqyx988z) | Amazon, Bengaluru | Basic: programming + SQL; **publications preferred** | No years stated | Best stretch; posted June, check it's open |
+| [Software Engineer, Routing (DSE)](https://to.indeed.com/aaqx4rnlh7pl) | Cisco, Bengaluru | Master's + 1–3 yrs "related" | Possibly | QoS and congestion control preferred |
+| [Software Engineer, C8000v](https://to.indeed.com/aa8jwqhcbst7) | Cisco, Bengaluru | 1–3 yrs | Possibly | C/C++, TCP/IP, Linux |
+| [Network Development Engineer](https://to.indeed.com/aa24cqhcwmcy) | NetBrain, Hyderabad | 2–4 yrs Python; BGP/OSPF/QoS | Unlikely | Network automation; posted May |
+| [SWE – C++, Network Security](https://to.indeed.com/aawwsl9dfn7y) | Ivanti, Bengaluru | 2+ yrs networking/security appliances | Unlikely | C++, Python, TCP/IP; needs IPsec/SSL-VPN |
+| Earlier list | HPE, Cisco pyATS, Tejas, Aptiv Edge AI, Google DC Networking | 1–4 yrs | Varies | See Tier B above |
+
+Not eligible even with 2 yrs: Uber Scientist II (2+ yrs **industry** after an MS), Amazon MLE II (3+ non-internship), Microsoft SWE 2 Azure Network Device Health (5+; but the team is a perfect topic match, so target it through Microsoft new-grad hiring), Cytiva Research AI (4+), HPE AI research (PhD + 5).

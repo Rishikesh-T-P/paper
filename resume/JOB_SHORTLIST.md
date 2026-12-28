@@ -156,3 +156,20 @@ Not eligible: Ericsson SWE (4-6 yrs), Nokia IP Routing (3-10) and Broadband (4-8
 
 Rubrik CPD Winter Intern (current CGPA 8+), Visa Singapore (needs existing Singapore work rights), Arista India software roles (listed mid-senior; the ones read ask 3-15 yrs or prior product work), HPE Network Validation (4-7 yrs), Cisco routing 23 Nov (Master's + 1-3 yrs; already listed as a stretch), Graviton C++ (3-5 yrs), AlphaGrep DevOps (monitoring shifts), Teradyne ML (3+), State Street and Zycus (B.Tech only), Microsoft apprenticeship (2026 Bachelor's), Amazon 6-month SDE intern (page read says 2028 graduates).
 Not checked: NVIDIA and HPE job systems refused automated searches; TikTok, ByteDance and Standard Chartered graduate roles in Singapore were seen but not read.
+
+## Update 28 Dec (last batch): added after reading eight more listing sources
+
+**Top addition: Google DeepMind India, closes 31 Jan 2027.**
+
+| Role | Where | Eligibility | Résumé | Source and notes |
+|---|---|---|---|---|
+| [Google Pre-Doctoral Researcher, University Graduate, 2027 Starts](https://www.google.com/about/careers/applications/jobs/results/131764895048704710-predoctoral-researcher-university-graduate-2027-starts-fixedterm-contract) | Bengaluru (DeepMind India) | STEM Bachelor's; Python or C/C++; ML research experience, publications count | ML Engineer | Company page. 24-month contract. Needs one PDF (projects, publications, research, references, statement of purpose up to 500 words, graduation date MM/YY) and a transcript. **Apply by 31 Jan 2027** |
+| [Thales Embedded Software Intern](https://careers.thalesgroup.com/global/en/job/TGPTGWGLOBALR0347902EXTERNALENGLOBAL/Embedded-Software-Intern) | Bengaluru | M.Tech, Electronics & Communication | Networking SDE | Company page, 16 Nov. C/C++, DSA, microcontroller basics. Pay and PPO not stated |
+| [Thales Software Intern](https://careersat.tech/jobs/thales-software-intern) | Bengaluru | Master's, electronics accepted | Software Engineer | Job site, 10 Nov |
+| [ION Software Developer, 2027 Leadership Development Program](https://jobs.lever.co/ion/6f66cbb4-c882-4234-b84e-68baea56e1ea) | Noida, Mumbai, Pune, Hyderabad, Gurugram | 2027 graduate programme; no degree or CGPA rule stated | Software Engineer | Company page |
+| [Stripe Software Engineer, New Grad, Dublin](https://stripe.com/jobs/search?gh_jid=8130881) and [Bucharest](https://stripe.com/jobs/search?gh_jid=8130922) | Ireland, Romania | Master's by summer 2027 in CS "or a directly related field" | Software Engineer | Company page. Stretch on degree and languages (Java, Ruby, JavaScript, Scala, Go). Visa not stated |
+| [Tieto Junior Software Engineer, 5G RAN](https://jobs.smartrecruiters.com/Tieto2/744000166913671-junior-software-engineer-5g-ran-tieto-tech-consulting-m-f-d-?oga=true) | Bengaluru | Marked entry level; requirements are blank | Networking SDE | Company page, 14 Dec. Consultancy; the posting's internal fields name an Ericsson baseband team |
+| [Microsoft Applied Sciences Intern](https://careersat.tech/jobs/microsoft-corporation-applied-sciences-intern) | Bengaluru, Hyderabad, Gurugram | One academic term must remain after the internship | ML Engineer | Job site, 26 Oct; it reports Rs 80,000-120,000 a month |
+
+Leads, eligibility not read: Cisco Software Engineer [2034672](https://cisco.wd5.myworkdayjobs.com/en-US/cisco_careers/job/Bangalore-India/Software-Engineer_2034672-1) (about 3 days old), KLA [C++/Linux Associate](https://kla.wd1.myworkdayjobs.com/en-US/search/job/Chennai-India/Software-Engineer--C----Linux----Associate--Software-Development_2636502), Amazon SDE I [10611128](https://www.amazon.jobs/en/jobs/10611128), Harmonic, Juspay, Wayfair ML Intern, and the full list at https://careersat.tech/jobs/batch/2027.
+Not a fit: Stripe New Grad Bengaluru (no longer on Stripe's board), GlobalFoundries AI compiler (senior role), Motorola GenAI Intern (Bachelor's students), NK Securities (asks for 2026 graduates).

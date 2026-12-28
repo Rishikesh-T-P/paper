@@ -97,3 +97,18 @@ Checked, not eligible: Cisco Enterprise Switching (5–8 yrs), Cisco Cygnus CI/C
 
 Not eligible: NVIDIA Bengaluru networking roles (5+ yrs); Sarvam AI infra/performance/platform roles (3–5+ yrs).
 Leads to check: Yotta (Shakti Cloud), E2E Networks (GPU cloud), Together AI and Nebius in Bengaluru.
+
+## Update 28 Dec: Qualcomm, Ericsson, Nokia, HPE and similar
+
+| Role | Where | Experience | Résumé | Notes |
+|---|---|---|---|---|
+| [Qualcomm 2027 Campus Hire, Engineer SW (3094022)](https://careers.qualcomm.com/careers/job/446719783573) | Hyderabad, Bengaluru, Chennai, Noida | Freshers, 2027 batch, Master's accepted | Networking SDE | Eligibility and "apply by 8 Mar 2027" come from [careersat.tech](https://careersat.tech/jobs/qualcomm-2027-campus-hire-engineer-sw); the official page exists but its text could not be read |
+| [Qualcomm Associate Engineer, WLAN Firmware](https://to.indeed.com/aazwyzdd4gyr) | Bengaluru | None stated | Networking SDE | ECE accepted; C/C++, OS, networking basics; posted 30 Oct |
+| [Qualcomm Engineer (Software)](https://to.indeed.com/aasg2hkgk4cz) | Bengaluru | None stated | Networking SDE | Junior duties, "works under supervision"; posted 12 Nov |
+| [HPE Networking Software Engineer, Data Plane (1219753-1)](https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Bengaluru-Karntaka-India/Networking-Software-Engineer---Data-Plane_1219753-1) | Bengaluru | Unclear | Networking SDE | M.Tech listed; stretch, wants hands-on C/C++ networking |
+| [HPE Intern (1211844)](https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Bengaluru-Karntaka-India/Intern_1211844) | Bengaluru, hybrid | 2026/2027 batch, Master's accepted | Networking SDE | Stipend and duration not disclosed |
+| [Dell Graduate Intern (D11709)](https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/D11709) | Bengaluru | 2026-2029 batches | Software Engineer | Stipend estimated by careersat.tech at 25k-42k a month |
+
+Closed: Cisco "Code with Cisco" FY27 (2016168) and Cisco 2031151 (the user had already applied).
+Weak match: [Nokia Applied R&D Engineer SW](https://to.indeed.com/aar9rbw2hczt), up to 3 yrs, Java and Spring Boot mandatory.
+Not eligible: Ericsson SWE (4-6 yrs), Nokia IP Routing (3-10) and Broadband (4-8), Arista (5+), HPE System SW (2-4), Broadcom (2-4+ with M.Tech), Tejas (1-3 and 2-7).

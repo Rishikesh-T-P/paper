@@ -112,3 +112,47 @@ Leads to check: Yotta (Shakti Cloud), E2E Networks (GPU cloud), Together AI and 
 Closed: Cisco "Code with Cisco" FY27 (2016168) and Cisco 2031151 (the user had already applied).
 Weak match: [Nokia Applied R&D Engineer SW](https://to.indeed.com/aar9rbw2hczt), up to 3 yrs, Java and Spring Boot mandatory.
 Not eligible: Ericsson SWE (4-6 yrs), Nokia IP Routing (3-10) and Broadband (4-8), Arista (5+), HPE System SW (2-4), Broadcom (2-4+ with M.Tech), Tejas (1-3 and 2-7).
+
+## Update 28 Dec: full audit
+
+"Company page" means the posting was read on the employer's own job system; "Indeed" means the full posting was read there; "job site" means only a third-party page was read, so confirm the details before applying.
+
+**Dates to watch:** UIDAI internship closes 4 Jan 2027. Microsoft Research India fellows: last year opened 7 Jan and closed 15 Feb. NEC PhD closes 15 Jan 2027. Qualcomm campus hire closes 8 Mar 2027 (job site).
+
+### Full-time, India
+
+| Role | Where | Eligibility | Résumé | Source and notes |
+|---|---|---|---|---|
+| [Qualcomm 2027 Campus Hire, System Engineer](https://to.indeed.com/aabtzmykntqr) | Bengaluru | Bachelor's minimum, no years asked | Networking SDE | Indeed, 30 Sep; simulation and algorithm work, close to the ns-3 research |
+| [KLA Software Engineer](https://to.indeed.com/aajkcntypns4) | Chennai | MTech with 0 years | Software Engineer | Indeed, 5 Nov; C#/.NET, C++, Angular |
+| [SixSense AI Engineer](https://careers.sixsense.ai/jobs/8915762-ai-engineer) | Bengaluru | 0-2 yrs, freshers welcome | ML Engineer | Job site, 21 Dec; image, tabular and time-series models |
+| [Vertex Software Engineer I](https://vertexinc.wd1.myworkdayjobs.com/VertexInc/job/Hyderabad-India/Software-Engineer-I_JR102879-1?source=LinkedIn) | Hyderabad | 0-2 yrs, 2025-2027 batches, M.Tech | Software Engineer | Job site |
+
+### Abroad
+
+| Role | Where | Eligibility | Résumé | Source and notes |
+|---|---|---|---|---|
+| [Arista Software Engineer Graduate 2026/2027](https://jobs.smartrecruiters.com/AristaNetworks/744000168502639-software-engineer-graduate-2026-2027) | Dublin | Master's accepted, no years asked | Networking SDE | Company page, reposted 22 Dec; C/C++, Go, Python, BGP/OSPF, switch chips. Visa support not stated |
+| [Metabit Market Data Connectivity Engineer, 27 New Grad](https://to.indeed.com/aatv7bzrfzjd) | Singapore | Master's, Electronics named | Networking SDE | Indeed, 14 Oct; C++, Python, PCAP parsing, TCP/UDP; no finance experience needed. Visa not stated |
+| [Tower Research Software Engineer C++, Graduate](https://to.indeed.com/aacjqdbk4xg6) | Singapore | Bachelor's; asks for a prior C++ internship | Networking SDE | Indeed, 9 Dec; stretch |
+
+### Internships
+
+| Role | Where | Eligibility | Résumé | Source and notes |
+|---|---|---|---|---|
+| [SambaNova Cloud Platform Engineer Intern](https://sambanova.ai/sambanova-available-positions/?gh_jid=6271382004) | Bengaluru | Current M.S. students | Networking SDE | Company page, 4 Dec; AI inference infrastructure. Asks for Docker, Kubernetes and Terraform exposure. Pay and PPO not stated |
+| [PayPal Machine Learning, AI Intern](https://to.indeed.com/aax2k7ys29v6) | Chennai | Students, no experience needed | ML Engineer | Indeed, 22 Dec; 3 months; LLMs, PyTorch. Pay and PPO not stated |
+| [UIDAI Technology Centre internship](https://career.uidai.gov.in/en) | Bengaluru | M.Tech accepted | ML Engineer | Job site; **closes 4 Jan**; one site reports Rs 40,000 a month; PPO not promised |
+| [Harman Students/Trainees](https://jobsearch.harman.com/en_US/careers/JobDetail/Students-Trainees/33596) | Bengaluru | 2027 batch, M.Tech, electronics | Software Engineer | Job site; pay not stated |
+
+### Research
+
+| Role | Where | Eligibility | Notes |
+|---|---|---|---|
+| [Microsoft Research India, Research Fellow](https://www.microsoft.com/en-us/research/academic-program/research-fellows-program-at-microsoft-research-india/) | Bengaluru | MTech; other backgrounds, electronics included, accepted; must have graduated by joining | Company page. 1-2 years. 2027 dates not posted yet. Referrals are not considered; recommendation letters matter |
+| [NEC Laboratories Europe, PhD in GenAI for mobile networks](https://euraxess.ec.europa.eu/jobs/484228) | Heidelberg | Master's degree | Job site. Fully funded, closes 15 Jan. Ask whether finishing the M.Tech in 2027 is acceptable |
+
+### Checked, not a fit
+
+Rubrik CPD Winter Intern (current CGPA 8+), Visa Singapore (needs existing Singapore work rights), Arista India software roles (listed mid-senior; the ones read ask 3-15 yrs or prior product work), HPE Network Validation (4-7 yrs), Cisco routing 23 Nov (Master's + 1-3 yrs; already listed as a stretch), Graviton C++ (3-5 yrs), AlphaGrep DevOps (monitoring shifts), Teradyne ML (3+), State Street and Zycus (B.Tech only), Microsoft apprenticeship (2026 Bachelor's), Amazon 6-month SDE intern (page read says 2028 graduates).
+Not checked: NVIDIA and HPE job systems refused automated searches; TikTok, ByteDance and Standard Chartered graduate roles in Singapore were seen but not read.

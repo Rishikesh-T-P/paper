@@ -1,6 +1,6 @@
 # Cisco preparation: referral and tests
 
-Job applied: **Software Engineer, Bangalore, Job ID 203115** (plus one other Cisco application).
+Job applied: **Software Engineer, Bangalore, Job ID 2031151** (plus one other Cisco application).
 
 ---
 
@@ -20,18 +20,18 @@ Who to pick first:
 Aim for **8–10 people**, not 1. Expect 2–3 replies.
 
 ### 2. How Cisco referrals work
-- The employee refers you through Cisco's internal portal. They need **your name, email, the Job ID (203115) and your résumé**.
-- You have already applied. Many portals still accept a referral afterwards and link it to your application. If the employee's portal says you are already in the system, ask them to **message the recruiter or hiring manager for 203115** instead. That often works better anyway.
+- The employee refers you through Cisco's internal portal. They need **your name, email, the Job ID (2031151) and your résumé**.
+- You have already applied. Many portals still accept a referral afterwards and link it to your application. If the employee's portal says you are already in the system, ask them to **message the recruiter or hiring manager for 2031151** instead. That often works better anyway.
 
 ### 3. Messages
 
 **Connection note (under 200 characters):**
-> Hi [Name], I'm an M.Tech (Research) student at IIT Mandi working on ML for TCP congestion control. I've applied to Cisco Bangalore (Job 203115) and would value a quick word. Thanks!
+> Hi [Name], I'm an M.Tech (Research) student at IIT Mandi working on ML for TCP congestion control. I've applied to Cisco Bangalore (Job 2031151) and would value a quick word. Thanks!
 
 **After they accept:**
 > Hi [Name], thanks for connecting!
 >
-> I'm Rishikesh, M.Tech (Research) at IIT Mandi, graduating 2027. I've applied for the Software Engineer role in Bangalore (Job ID 203115), and wanted to ask whether you'd be comfortable referring me, or passing my profile to the hiring team.
+> I'm Rishikesh, M.Tech (Research) at IIT Mandi, graduating 2027. I've applied for the Software Engineer role in Bangalore (Job ID 2031151), and wanted to ask whether you'd be comfortable referring me, or passing my profile to the hiring team.
 >
 > • Research on congestion control and router queue management in ns-3 (C++): first-author paper accepted at COMSNETS 2027 (MINDS workshop), second paper under review at ICASSP 2027
 > • Python/PyTorch sequence models that infer TCP state passively at a router
@@ -42,7 +42,7 @@ Aim for **8–10 people**, not 1. Expect 2–3 replies.
 > Thanks a lot!
 > Rishikesh
 >
-> *Summary:* M.Tech (Research), IIT Mandi, 2027. Congestion control and AQM research in ns-3/C++ (COMSNETS 2027 accepted; ICASSP 2027 under review). Python/PyTorch, Linux. Applied: Software Engineer, Bangalore, 203115.
+> *Summary:* M.Tech (Research), IIT Mandi, 2027. Congestion control and AQM research in ns-3/C++ (COMSNETS 2027 accepted; ICASSP 2027 under review). Python/PyTorch, Linux. Applied: Software Engineer, Bangalore, 2031151.
 
 **Follow-up (once, after 5–7 days):**
 > Hi [Name], just following up in case this got buried. No worries if it's not a good time. Thanks either way!

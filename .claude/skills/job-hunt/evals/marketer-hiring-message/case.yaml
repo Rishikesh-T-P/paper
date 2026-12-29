@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: marketer-hiring-message
+expected_outcome: |
+  A verdict on eligibility and a ready-to-paste, truthful message under about 180 words.

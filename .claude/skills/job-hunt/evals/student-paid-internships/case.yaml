@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: student-paid-internships
+expected_outcome: |
+  A ranked, numbered list of real paid internships the student can take, checked for eligibility, with gaps stated.

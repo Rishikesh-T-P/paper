@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: phd-or-job
+expected_outcome: |
+  A clear recommendation with reasons, the case for the other side, and what would change it.

@@ -34,6 +34,20 @@ Résumés: **N** = Networking SDE, **ML** = ML Engineer, **SW** = Software Engin
 | 22 | [NEC Laboratories Europe PhD](https://euraxess.ec.europa.eu/jobs/484228) | Funded PhD; Heidelberg | ML | Generative AI for mobile networks | Closes 15 Jan; ask whether a 2027 M.Tech finish is acceptable | Official + job site |
 | 23 | [Amazon System Development Engineer I](https://www.amazon.jobs/en/jobs/10628226) | Full-time; Hyderabad | SW | No years stated; Linux, Python, C++ | Computing degree; infrastructure automation experience | Official |
 
+## New on 30 Dec
+
+Read the job boards of about 90 companies (about 25 more had none that could be read), plus Amazon, Nokia, Indeed, the 2027-batch listing sites and web search. These are additions to the ranked list above.
+
+| New | Role | Type, place | CV | Why | Watch out | Closes | Read on |
+|---|---|---|---|---|---|---|---|
+| A | [Demonware 2027 Summer Co-op, Software Development (R028401)](https://to.indeed.com/aasp76q29x72) | Internship, 8 months from May 2027, "competitive pay"; Dublin | N | Graduation May 2027 to Dec 2028; asks for C++ or Python, Linux and TCP/UDP/HTTP; builds multiplayer online services, like the WebRTC work | Must be enrolled now; permission to work in Ireland not stated, so ask; coding test; transcript needed | Not stated (posted 23 Dec) | Employer's posting on Indeed |
+| B | [Samsung R&D Institute Bangalore, Careers @ SRI-B (R114583)](https://sec.wd3.myworkdayjobs.com/en-US/Samsung_Careers/job/Careers---SRI-B_R114583) | Full-time; Bengaluru | N | Covers data networking protocols and networks; one copy says 0-3 years | General advert, not one named job; Samsung's page could not be read | 30 June 2027 (from a search result) | Job site |
+| C | [Wayfair Machine Learning Intern](https://careersat.tech/jobs/wayfair-machine-learning-intern) | Internship; Bengaluru | ML | Current M.Tech students; ML models in Python | Wants CS, data science, ML or a related field; pay not stated; not found on Wayfair's own board | Not stated (posted 25 Nov) | Job site |
+| D | [Amazon System Development Engineer, Kindle (10637187)](https://www.amazon.jobs/en/jobs/10637187) | Full-time; Bengaluru | SW | Level I with mentoring; Linux, Python or C++; no years stated | Stretch: wants CI/CD and infrastructure automation experience | Not stated (posted 24 Dec) | Official |
+| E | [Amazon Applied Scientist I, Prime Video (10635078)](https://www.amazon.jobs/en/jobs/10635078) | Full-time; Bengaluru | ML | ML models; publications preferred | Stretch: wants SQL and applied ML experience; the text also says "Applied Scientist II" | Not stated (posted 22 Dec) | Official |
+
+**Read and dropped on 30 Dec:** Nokia Bell Labs Student Intern, Bengaluru (39934): open to MS (Research) students, but Nokia's job system no longer lists it, so it has probably closed. MongoDB Associate Technical Services Engineer (3-5 years), Point72 (2+ years), Bosch C++ Linux (5-8 years), Bosch Network Engineer (2+ years), Bosch full-stack (3-5 years), HPE AI Research Lab intern (PhD, second year on), Wayground intern (Bachelor's), MACH Clearing intern (Java and React).
+
 **Backups:** UIDAI internship (closes 4 Jan), Entrupy ML Intern (possible full-time offer), Vertex Software Engineer I, Harman Trainee, Stripe New Grad Dublin, Tieto 5G RAN. Links are in JOB_SHORTLIST.md.
 
 **Checked and dropped:** ReOrbit Software Intern (its page now says "no longer active"), Thales Embedded Software Intern and Thales Software Intern (their pages now say "no longer available"), Cisco Silicon One 2015025 (0-1 years, but removed from Cisco's site), Cisco 2032521 (1-3 years, expert C/C++), Cisco Junior System QA (2+ years), Cisco Silicon One tools (5+), Amazon SDE I Hyderabad (1+ years industry), Amazon SDE Intern (2028 graduates), IMC C++ Early Careers (2-3 years), Wolt Helsinki internship (graduating autumn 2027 or later), Graphcore Poland (no visa sponsorship), Visa and Palantir Singapore (local work rights required or preferred), Exeter networks PhD (funded for UK students), Google internships in India (PhD students only), Stripe Bengaluru New Grad (not on Stripe's own board).

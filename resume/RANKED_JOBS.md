@@ -48,6 +48,22 @@ Read the job boards of about 90 companies (about 25 more had none that could be 
 
 **Read and dropped on 30 Dec:** Nokia Bell Labs Student Intern, Bengaluru (39934): open to MS (Research) students, but Nokia's job system no longer lists it, so it has probably closed. MongoDB Associate Technical Services Engineer (3-5 years), Point72 (2+ years), Bosch C++ Linux (5-8 years), Bosch Network Engineer (2+ years), Bosch full-stack (3-5 years), HPE AI Research Lab intern (PhD, second year on), Wayground intern (Bachelor's), MACH Clearing intern (Java and React).
 
+## New on 31 Dec
+
+Tried about 130 more companies (about 90 had no readable board), rechecked the earlier ones for jobs posted since 29 Dec (none suitable), and searched Amazon, HPE, Indeed, 2027-batch listing sites and the web.
+
+| New | Role | Type, place | CV | Why | Watch out | Closes | Read on |
+|---|---|---|---|---|---|---|---|
+| F | [Qualcomm Associate Engineer, WLAN Firmware](https://to.indeed.com/aa2w9lhthcfh) | Full-time; Bengaluru | N | No years stated; ECE named; C/C++, networking and wireless basics | Posted 30 Oct, so check it is still open; no start date given, so ask about joining in 2027 | Not stated | Employer's posting on Indeed |
+| G | [HPE Networking Software Engineer, Data Plane (1219753)](https://careers.hpe.com/us/en/job/1219753/Networking-Software-Engineer-Data-Plane) | Full-time; Bengaluru | N | Master's in electronics accepted; packet forwarding, C/C++, Linux; no years stated | Stretch: wants "strong hands-on" networking development and "extensive" VLAN, 802.1X, LAG | Not stated (posted 21 Dec) | Official |
+| H | [Quest Global Embedded Developer (P-125878)](https://careers.quest-global.com/global/en/job/P-125878/Embedded-Developer) | Full-time; Bengaluru | N | Only asks for C, C++ and Linux experience | Engineering services company; posting gives almost no detail | Not stated (posted 28 Dec) | Official |
+
+**UIDAI internship, checked again 31 Dec:** 21 places in Bengaluru, Rs 40,000 a month reported for M.Tech, CGPA 6.0 or more, closes 4 Jan. Earlier notices ask enrolled students to have the institute forward the application. Official site: https://career.uidai.gov.in/ (could not be read here).
+
+**Watch:** [IISc Centre for Networked Intelligence research internship](https://cni.iisc.ac.in/opportunities/research-intern/): paid, on campus, projects on data-centre transport protocols. Spring 2027 is full; the Summer 2027 form is not open yet, and they ask people not to email.
+
+**Read and dropped on 31 Dec:** Amazon SDE I Intern 10627794 (2028 graduates only), HPE Cloud and SDN Developer and HPE Software Developer (2-4 years), Intel AI Model Optimization Engineer (1-3 years, or a Master's with 2+), Ericsson Network Engineer (8+ years), BT AI Engineer (must have built production AI), Standard Chartered AI Native Engineer (2-3 years), Qualcomm WLAN Engineer (1-2 years of Linux driver work), MERL internships (PhD), Quest Global Junior Associate (page gone), IQVIA SDE 1 (web development, closes 7 Jan), HPE Intern 1211844 (asks for students pursuing a Bachelor's), Johnnette R&D Intern (hardware and STM32).
+
 **Backups:** UIDAI internship (closes 4 Jan), Entrupy ML Intern (possible full-time offer), Vertex Software Engineer I, Harman Trainee, Stripe New Grad Dublin, Tieto 5G RAN. Links are in JOB_SHORTLIST.md.
 
 **Checked and dropped:** ReOrbit Software Intern (its page now says "no longer active"), Thales Embedded Software Intern and Thales Software Intern (their pages now say "no longer available"), Cisco Silicon One 2015025 (0-1 years, but removed from Cisco's site), Cisco 2032521 (1-3 years, expert C/C++), Cisco Junior System QA (2+ years), Cisco Silicon One tools (5+), Amazon SDE I Hyderabad (1+ years industry), Amazon SDE Intern (2028 graduates), IMC C++ Early Careers (2-3 years), Wolt Helsinki internship (graduating autumn 2027 or later), Graphcore Poland (no visa sponsorship), Visa and Palantir Singapore (local work rights required or preferred), Exeter networks PhD (funded for UK students), Google internships in India (PhD students only), Stripe Bengaluru New Grad (not on Stripe's own board).

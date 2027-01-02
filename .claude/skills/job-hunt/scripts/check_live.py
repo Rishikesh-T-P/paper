@@ -74,6 +74,10 @@ def check(url, expect=None):
     except Exception as e:
         return "UNSURE", f"{type(e).__name__}: {str(e)[:80]}"
     text = text_of(page)
+    if re.search(r'"@type"\s*:\s*"JobPosting"', page):
+        # Phenom career sites keep a hidden "has been filled" notice on open jobs too;
+        # a job that is really gone there answers 410 and carries no job data
+        text = re.sub(r"(?i)sorry\W+the job you are trying to appl\w+ for has been filled\W+maybe you would like to consider the categories below", " ", text)
     m = CLOSED.search(text)
     if m:
         return "CLOSED", f"page says: '{m.group(0)}'"
